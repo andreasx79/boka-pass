@@ -1,0 +1,58 @@
+import { 
+  createContext,
+  Dispatch,
+  ReactNode, 
+  SetStateAction, 
+  useContext,
+  useEffect,
+  useState
+} from 'react'
+import { 
+  createTheme,
+  CssBaseline, 
+  ThemeProvider as TP 
+} from '@mui/material'
+import { Theme as ThemeType } from '@emotion/react'
+
+import { useAuth } from './auth'
+
+interface ThemeContext {
+  mode: 'light' | 'dark'
+  setMode: Dispatch<SetStateAction<"light" | "dark">>
+}
+
+const Theme = createContext({} as ThemeContext)
+
+export default function ThemeProvider({ children, theme }: { children: ReactNode; theme?: ThemeType }) {
+  const { user } = useAuth()
+  const [mode, setMode] = useState<'light' | 'dark'>('light')
+  
+  theme = createTheme({
+    palette: {
+      mode,
+      background: mode === 'light'
+        ? {
+          default: '#f6f6f6'
+        } : {
+          default: '#333',
+          paper: '#111'
+        }
+    }
+  })
+
+  useEffect(() => {
+    if (user && user.theme) setMode(user.theme)
+  }, [user])
+
+  return <Theme.Provider value={{
+    mode,
+    setMode
+  }}>
+    <TP theme={theme}>
+      <CssBaseline />
+      {children}
+    </TP>
+  </Theme.Provider>
+}
+
+export const useTheme = () => useContext(Theme)
