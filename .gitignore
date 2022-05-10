@@ -12,6 +12,7 @@ coverage/
 .firebase/
 build/
 temp/
+.firebaserc
 
 # misc
 .DS_Store
