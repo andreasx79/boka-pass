@@ -42,6 +42,7 @@ export default function ThemeProvider({ children, theme }: { children: ReactNode
 
   useEffect(() => {
     if (user && user.theme) setMode(user.theme)
+  // eslint-disable-next-line
   }, [user])
 
   return <Theme.Provider value={{

@@ -64,6 +64,7 @@ export default function App() {
       {routes.map(({ path, element }, key) => 
         <Route key={key} path={path} element={element} />
       )}
+      <Route path="/workout" element={<Workout />} />
       <Route path="/workout/:id" element={<Workout />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

@@ -1,9 +1,15 @@
 import { Add } from "@mui/icons-material";
-import { Box, List, ListItemButton, ListItemIcon, ListItemText, ListSubheader } from "@mui/material";
+import { Box, Divider, List, ListItemButton, ListItemIcon, ListItemText, ListSubheader } from "@mui/material";
+
+import { useAuth } from "../providers/auth";
 
 export default function AccountAdmins() {
-  return (
-    <Box mt={2} mb={8}>
+  const { admin } = useAuth()
+
+  return admin ? <>
+    <Divider />
+
+    <Box mt={2}>
       <List 
         subheader={<ListSubheader disableSticky
           sx={{ backgroundColor: 'transparent' }}
@@ -19,5 +25,5 @@ export default function AccountAdmins() {
         </ListItemButton>
       </List>
     </Box>
-  )
+  </> : null
 }

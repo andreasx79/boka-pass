@@ -79,10 +79,10 @@ export default function Register() {
       </Box>
       
       <FormControl fullWidth sx={{ mt: 2 }} variant="outlined">
-        <InputLabel htmlFor="email">Email</InputLabel>
+        <InputLabel htmlFor="email">E-post</InputLabel>
         <OutlinedInput
           id="email"
-          label="Email"
+          label="E-post"
           value={email}
           onChange={e => setEmail(e.target.value)}
           disabled={loading}
@@ -90,10 +90,10 @@ export default function Register() {
       </FormControl>
 
       <FormControl fullWidth sx={{ mt: 2 }} variant="outlined">
-        <InputLabel htmlFor="password">Password</InputLabel>
+        <InputLabel htmlFor="password">Lösenord</InputLabel>
         <OutlinedInput
           id="password"
-          label="Password"
+          label="Lösenord"
           value={password}
           type={showPassword ? 'text' : 'password'}
           onChange={e => setPassword(e.target.value)}

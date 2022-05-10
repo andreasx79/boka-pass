@@ -7,7 +7,11 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return request.auth.token.admin;
+      return isAuth() && request.auth.token.admin;
+    }
+
+    match /lists/{listId} {
+      allow read: if isAdmin();
     }
 
     match /users/{userId} {
@@ -18,8 +22,7 @@ service cloud.firestore {
     match /workouts/{workoutId} {
 
       allow read: if isAdmin()
-        || isAuth()
-          && request.auth.token.email in resource.data.invites;
+        || (isAuth() && request.auth.token.email in resource.data.invites);
 
       allow create: if isAdmin();
 
@@ -29,7 +32,8 @@ service cloud.firestore {
 
       match /participants/{participantId} {
         allow create: if isAuth()
-          && request.auth.token.email in get(/databases/$(database)/workouts/$(workoutId)).data.invites
+          && request.auth.token.email in get(/databases/$(database)/documents/workouts/$(workoutId)).data.invites
+          && !exists(/databases/$(database)/documents/workouts/$(workoutId)/participants/$(request.auth.uid))
 
         allow delete: if isAuth()
           && request.auth.uid == resource.id;

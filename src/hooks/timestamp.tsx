@@ -1,88 +1,95 @@
 import { Timestamp } from 'firebase/firestore'
-import ts from 'typescript'
 
 interface DateObject {
   day: {
     number: string
     name: string
-  },
+  }
   month: {
     number: string
     name: string
-  },
+  }
   year: {
     short: string
     long: string
   }
+  full: string
+  short: string
 }
 
 function parseDay(day: number) {
   switch (day) {
     case 1:
-      return 'Måndag'
+      return 'Mån'
     case 2:
-      return 'Tisdag'
+      return 'Tis'
     case 3:
-      return 'Onsdag'
+      return 'Ons'
     case 4:
-      return 'Torsdag'
+      return 'Tors'
     case 5:
-      return 'Fredag'
+      return 'Fre'
     case 6:
-      return 'Lördag'
+      return 'Lör'
     default: 
-      return 'Söndag'
+      return 'Sön'
   }
 }
 
 function parseMonth(month: number) {
   switch (month) {
     case 1:
-      return 'februari'
+      return 'feb'
     case 2:
-      return 'mars'
+      return 'mar'
     case 3:
-      return 'april'
+      return 'apr'
     case 4:
       return 'maj'
     case 5:
-      return 'juni'
+      return 'jun'
     case 6:
-      return 'juli'
+      return 'jul'
     case 7:
-      return 'augusti'
+      return 'aug'
     case 8:
-      return 'september'
+      return 'sep'
     case 9:
-      return 'oktober'
+      return 'okt'
     case 10:
-      return 'november'
+      return 'nov'
     case 11:
-      return 'december'
+      return 'dec'
     default: 
-      return 'januari'
+      return 'jan'
   }
 }
 
 export default function useTimestamp(timestamp: Timestamp): DateObject {
   const tsDate = timestamp.toDate()
 
+  const y = tsDate.getFullYear()
+  const m = tsDate.getMonth() < 10 
+    ? `0${tsDate.getMonth() + 1}` 
+    : tsDate.getMonth() + 1
+  const d = tsDate.getDate() < 10
+    ? `0${tsDate.getDate()}`
+    : tsDate.getDate()
+
   return {
     day: {
-      number: tsDate.getDate() < 10 
-        ? '0' + tsDate.getDate().toString() 
-        : tsDate.getDate().toString(),
+      number: tsDate.getDate().toString(),
       name: parseDay(tsDate.getDay())
     },
     month: {
-      number: tsDate.getMonth() < 10 
-        ? '0' + (tsDate.getMonth() + 1).toString() 
-        : (tsDate.getMonth() + 1).toString(),
+      number: (tsDate.getMonth() + 1).toString(),
       name: parseMonth(tsDate.getMonth())
     },
     year: {
       short: tsDate.getFullYear().toString().slice(2),
       long: tsDate.getFullYear().toString()
-    }
+    },
+    full: `${y}-${m}-${d}`,
+    short: `${tsDate.getDate().toString()}/${tsDate.getMonth() + 1} -${tsDate.getFullYear().toString().slice(2)}`
   }
 }
