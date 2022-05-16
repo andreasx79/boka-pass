@@ -5,7 +5,7 @@ import {
   GoogleAuthProvider, 
   signInWithEmailAndPassword, 
   signInWithRedirect,
-  signOut
+  signOut as signOutFirebase
 } from 'firebase/auth'
 
 import { auth } from '..'
@@ -60,10 +60,10 @@ export async function useSignInWithGoogle() {
   return [loading]
 }
 
-export function useSignOut(redirect?: string): [boolean, string] {
+export function useSignOut(redirect?: string): [() => void, boolean, string] {
   const { setUser, setAdmin } = useAuth()
   const navigate = useNavigate()
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
   const clearAuthState = () => {
@@ -72,15 +72,19 @@ export function useSignOut(redirect?: string): [boolean, string] {
     setLoading(false)
   }
 
-  signOut(auth).then(
-    () => {
-      navigate(redirect ? redirect : '/login')
-      clearAuthState()
-    }
-  ).catch(error => {
-    setError(error.message)
-    clearAuthState()
-  })
+  const signOut = () => {
+    setLoading(true)
 
-  return [loading, error]
+    signOutFirebase(auth).then(
+      () => {
+        navigate(redirect ? redirect : '/login')
+        clearAuthState()
+      }
+    ).catch(error => {
+      setError(error.message)
+      clearAuthState()
+    })
+  }
+
+  return [signOut, loading, error]
 }

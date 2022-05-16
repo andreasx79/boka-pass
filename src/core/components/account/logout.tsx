@@ -16,11 +16,7 @@ import Loading from '../../views/loading'
 
 export default function AccountLogout({ onSignout }: { onSignout: () => void}) {
   const [open, set] = useState(false)
-  const [loading, error] = useSignOut()
-
-  const handleLogout = async () => {
-    onSignout()
-  }
+  const [signOut, loading, error] = useSignOut()
 
   if (loading) return <Loading />
 
@@ -56,7 +52,7 @@ export default function AccountLogout({ onSignout }: { onSignout: () => void}) {
       </DialogContent>
       <DialogActions>
         <Button onClick={() => set(false)}>Avbryt</Button>
-        <Button onClick={handleLogout} autoFocus color="error">Logga ut</Button>
+        <Button onClick={signOut} autoFocus color="error">Logga ut</Button>
       </DialogActions>
     </Dialog>
   </>
