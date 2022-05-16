@@ -17,14 +17,12 @@ import {
   SvgIconComponent
 } from '@mui/icons-material'
 
-import { useAuth } from '../providers/auth'
-import Loading from './loading'
-import Login from './login'
-import Forgot from './forgot'
-import Register from './register'
+import { useAuth } from '../core/providers/auth'
 import Home from './home'
-import Account from './account'
 import Workout from './workout'
+import Account from '../core/views/account'
+import NotAuthRoutes from '../core/components/app/not-auth-routes'
+import { isReturnStatement } from 'typescript'
 
 const routes: { 
   path: string 
@@ -37,7 +35,7 @@ const routes: {
 ]
 
 export default function App() {
-  const { loading, error, user } = useAuth()
+  const { error, user } = useAuth()
   const [nav, setNav] = useState(0)
   const { pathname } = useLocation()
 
@@ -46,18 +44,11 @@ export default function App() {
   // eslint-disable-next-line
   }, [pathname])
 
-  if (loading) return <Loading />
-
-  if (error) return <>{error}</>
+  if (error) 
+    return <>{error}</>
   
-  if (!user) return (
-    <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/forgot" element={<Forgot />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="*" element={<Navigate to="/login" replace />} />
-    </Routes>
-  )
+  if (!user)
+    return <NotAuthRoutes />
 
   return <>
     <Routes>

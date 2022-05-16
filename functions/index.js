@@ -94,6 +94,7 @@ exports.listenWorkout = functions.firestore
       }).catch(error => console.log(error))
   })
 
+/*
 exports.listenUserUpdate = functions.firestore
   .document('/users/{userId}').onWrite(async (_, context) => {
     const docRef = admin.firestore().collection('workouts')
@@ -118,3 +119,4 @@ exports.listenUserUpdate = functions.firestore
         return docRef.set(data, { merge: true })
       }).catch(error => console.log(error))
   })
+*/

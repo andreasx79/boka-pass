@@ -10,8 +10,8 @@ import {
 } from 'firebase/auth'
 import { collection, onSnapshot, query, Timestamp, where } from 'firebase/firestore'
 
-import { firestore } from '../firebase'
-import { useAuth } from './auth'
+import { firestore } from '../core'
+import { useAuth } from '../core/providers/auth'
 
 interface WorkoutsContext {
   loading: boolean

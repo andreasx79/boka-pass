@@ -16,6 +16,11 @@ import { Theme as ThemeType } from '@emotion/react'
 
 import { useAuth } from './auth'
 
+interface ThemeProviderProps {
+  children: ReactNode; 
+  theme?: ThemeType 
+}
+
 interface ThemeContext {
   mode: 'light' | 'dark'
   setMode: Dispatch<SetStateAction<"light" | "dark">>
@@ -23,21 +28,28 @@ interface ThemeContext {
 
 const Theme = createContext({} as ThemeContext)
 
-export default function ThemeProvider({ children, theme }: { children: ReactNode; theme?: ThemeType }) {
+export default function ThemeProvider({ 
+  children, 
+  theme 
+}: ThemeProviderProps) {
   const { user } = useAuth()
   const [mode, setMode] = useState<'light' | 'dark'>('light')
   
   theme = createTheme({
-    palette: {
-      mode,
-      background: mode === 'light'
-        ? {
+    palette: mode === 'light'
+      ? {
+        mode,
+        background: {
           default: '#f6f6f6'
-        } : {
+        }
+      }
+      : {
+        mode,
+        background: {
           default: '#333',
           paper: '#111'
         }
-    }
+      }
   })
 
   useEffect(() => {

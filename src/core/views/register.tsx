@@ -22,7 +22,7 @@ import {
   createUserWithEmailAndPassword
 } from '@firebase/auth'
 
-import { auth } from '../firebase'
+import { auth } from '..'
 import Loading from './loading'
 
 export default function Register() {

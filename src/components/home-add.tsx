@@ -2,7 +2,7 @@ import { Add } from "@mui/icons-material";
 import { Box, Fab } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
-import { useAuth } from "../providers/auth";
+import { useAuth } from "../core/providers/auth";
 
 export default function HomeAdd() {
   const { admin } = useAuth()

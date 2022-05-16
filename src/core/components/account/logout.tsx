@@ -1,21 +1,28 @@
-import { Logout } from "@mui/icons-material";
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, IconButton } from "@mui/material";
-import { Box } from "@mui/system";
-import { signOut } from "firebase/auth";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from 'react'
+import { Logout } from '@mui/icons-material'
+import { 
+  Box,
+  Button, 
+  Dialog, 
+  DialogActions, 
+  DialogContent, 
+  DialogContentText, 
+  DialogTitle, 
+  IconButton 
+} from '@mui/material'
 
-import { auth } from "../firebase";
+import { useSignOut } from '../../hooks/auth'
+import Loading from '../../views/loading'
 
 export default function AccountLogout({ onSignout }: { onSignout: () => void}) {
   const [open, set] = useState(false)
-  const navigate = useNavigate()
+  const [loading, error] = useSignOut()
 
   const handleLogout = async () => {
     onSignout()
-    await signOut(auth)
-    navigate('/login')
   }
+
+  if (loading) return <Loading />
 
   return <>
     <Box sx={{

@@ -28,7 +28,7 @@ service cloud.firestore {
 
       allow delete: if isAdmin() 
         || isAuth()
-          && request.auth.uid == resource.data.ownerId;
+          && request.auth.uid == resource.data.admin.uid;
 
       match /participants/{participantId} {
         allow create: if isAuth()

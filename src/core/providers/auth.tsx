@@ -1,6 +1,8 @@
 import { 
   createContext,
+  Dispatch,
   ReactNode, 
+  SetStateAction, 
   useContext,
   useEffect,
   useState
@@ -11,13 +13,15 @@ import {
 } from 'firebase/auth'
 import { doc, onSnapshot } from 'firebase/firestore'
 
-import { auth, firestore } from '../firebase'
+import { auth, firestore } from '..'
+import Loading from '../views/loading'
 
 interface AuthContext {
-  loading: boolean
   error: string | null
   user: User | null
-  admin: boolean
+  admin: boolean,
+  setUser: Dispatch<SetStateAction<User | null>>,
+  setAdmin: Dispatch<SetStateAction<boolean>>
 }
 
 interface User {
@@ -53,7 +57,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
               } as User)
               setLoading(false)
             },
-            error => {
+            _ => {
               setTimeout(() => time < 3 && setTime(time + 1), 3000)
             }
           )
@@ -64,9 +68,8 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
         }
       },
       error => {
-        console.log('asdf')
         setError(error.message)
-        //setLoading(false)
+        setLoading(false)
       }
     )
 
@@ -78,14 +81,15 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   // eslint-disable-next-line
   }, [time])
 
-  return <Auth.Provider value={{
-    loading,
+  return !loading ? <Auth.Provider value={{
     error,
     user,
-    admin
+    admin,
+    setUser,
+    setAdmin
   }}>
     {children}
-  </Auth.Provider>
+  </Auth.Provider> : <Loading />
 }
 
 export const useAuth = () => useContext(Auth)

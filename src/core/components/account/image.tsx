@@ -1,7 +1,14 @@
-import { AdminPanelSettings, NoPhotography } from "@mui/icons-material";
-import { Avatar, Box, colors } from "@mui/material";
+import { 
+  AdminPanelSettings, 
+  NoPhotography 
+} from '@mui/icons-material'
+import { 
+  Avatar, 
+  Box, 
+  colors 
+} from '@mui/material'
 
-import { useAuth } from "../providers/auth";
+import { useAuth } from '../../providers/auth'
 
 export default function AccountImage() {
   const { user, admin } = useAuth()

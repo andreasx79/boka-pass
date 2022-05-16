@@ -1,11 +1,19 @@
-import { DarkMode } from "@mui/icons-material"
-import { Box, List, ListItem, ListItemIcon, ListItemText, ListSubheader, Switch } from "@mui/material"
-import { doc, updateDoc } from "firebase/firestore"
-import { useState } from "react"
-import { firestore } from "../firebase"
+import { useState } from 'react'
+import { DarkMode } from '@mui/icons-material'
+import { 
+  Box, 
+  List, 
+  ListItem, 
+  ListItemIcon, 
+  ListItemText, 
+  ListSubheader, 
+  Switch 
+} from '@mui/material'
+import { doc, updateDoc } from 'firebase/firestore'
 
-import { useAuth } from "../providers/auth"
-import { useTheme } from "../providers/theme"
+import { firestore } from '../..'
+import { useAuth } from '../../providers/auth'
+import { useTheme } from '../../providers/theme'
 
 export default function AccountSettings() {
   const { user } = useAuth()

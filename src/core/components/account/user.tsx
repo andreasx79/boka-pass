@@ -1,10 +1,31 @@
-import { Abc, Edit, Phone } from "@mui/icons-material";
-import { Box, Button, Dialog, DialogActions, dialogActionsClasses, DialogContent, DialogContentText, DialogTitle, IconButton, LinearProgress, List, ListItem, ListItemIcon, ListItemText, ListSubheader, TextField } from "@mui/material";
-import { doc, updateDoc } from "firebase/firestore";
-import { ChangeEvent, useState } from "react";
-import { firestore } from "../firebase";
+import { 
+  ChangeEvent, 
+  useState 
+} from 'react'
+import { 
+  Abc, 
+  Edit, 
+  Phone 
+} from '@mui/icons-material'
+import { 
+  Box, 
+  Button, 
+  Dialog, 
+  DialogActions, 
+  DialogContent, 
+  IconButton, 
+  LinearProgress, 
+  List, 
+  ListItem, 
+  ListItemIcon, 
+  ListItemText, 
+  ListSubheader, 
+  TextField 
+} from '@mui/material'
+import { doc, updateDoc } from 'firebase/firestore'
 
-import { useAuth } from "../providers/auth";
+import { firestore } from '../..'
+import { useAuth } from '../../providers/auth'
 
 export default function AccountUser() {
   const { user } = useAuth()

@@ -1,15 +1,13 @@
 import { 
   Box, 
   Container,
-  Fab,
   Grid,
 } from '@mui/material'
-import { Add } from '@mui/icons-material'
 
 import src from '../assets/ssk.png'
-import Loading from './loading'
+import Loading from '../core/views/loading'
 import HomeWorkout from '../components/home-workout'
-import { useAuth } from '../providers/auth'
+import { useAuth } from '../core/providers/auth'
 import { useWorkouts } from '../providers/workouts'
 import HomeAdd from '../components/home-add'
 

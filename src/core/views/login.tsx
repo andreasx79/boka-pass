@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { Link as RouterLink } from 'react-router-dom'
 import { 
   Alert,
   Box, 
@@ -15,7 +16,7 @@ import {
   OutlinedInput,
   Snackbar
 } from '@mui/material'
-import LoadingButton from '@mui/lab/LoadingButton';
+import LoadingButton from '@mui/lab/LoadingButton'
 import { 
   Visibility, 
   VisibilityOff,
@@ -30,11 +31,10 @@ import {
   signInWithEmailAndPassword,
   signInWithRedirect,
 } from 'firebase/auth'
-import { Link as RouterLink } from 'react-router-dom'
 
-import src from '../assets/ssk.png'
-import { auth } from '../firebase'
-import Loading from './loading';
+import src from '../../assets/ssk.png'
+import { auth } from '..'
+import Loading from './loading'
 
 export default function Login() {
   const [loading, setLoading] = useState<boolean>(false)

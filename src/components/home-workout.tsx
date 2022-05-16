@@ -32,8 +32,8 @@ import {
 
 import useTimestamp from '../hooks/timestamp'
 import { Workout } from "../providers/workouts"
-import { useAuth } from "../providers/auth"
-import { firestore } from "../firebase"
+import { useAuth } from "../core/providers/auth"
+import { firestore } from "../core/"
 
 
 export default function HomeWorkout({ 
@@ -64,6 +64,17 @@ export default function HomeWorkout({
   const u = useTimestamp(updatedAt)
 
   const handleCheck = async () => {
+    /* const { data, error, loading} = useHook({
+      path: '/users',
+      where: [
+        ['uid', '==', '123'],
+        ['public', '==', 'true']
+      ],
+      orderBy: [
+        ['uid', 'asc']
+      ]
+    }) */
+
     setLoading(true)
     const docRef = doc(firestore, 'workouts', id, 'participants', user!.uid)
     if (check) 
