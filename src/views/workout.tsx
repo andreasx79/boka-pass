@@ -143,6 +143,7 @@ export default function Workout() {
 
             <OutlinedInput
               id={`${index}`}
+              type={input.type}
               label={input.label}
               value={input.value}
               onChange={handleChange}

@@ -84,7 +84,7 @@ export default function HomeWorkout({
         uid: user!.uid,
         displayName: user!.displayName,
         email: user!.email,
-        phone: user!.phone,
+        phone: user!.phoneNumber,
         createdAt: Timestamp.now()
       })
   }

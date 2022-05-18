@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { Link as RouterLink } from 'react-router-dom'
 import { 
   ArrowBack, 
   Close, 
@@ -15,51 +17,19 @@ import {
   Snackbar, 
   Typography 
 } from '@mui/material'
-import { useState } from 'react'
-import { Link as RouterLink } from 'react-router-dom'
-import { AuthError, sendPasswordResetEmail } from 'firebase/auth'
 
-import { auth } from '..'
+import { useResetPassword } from '../hooks/auth'
 
 export default function Forgot() {
-  const [loading, setLoading] = useState<boolean>(false)
+  const [sendResetEmail, resetLoading, resetError, clearResetError] = useResetPassword()
   const [email, setEmail] = useState<string>('')
-  const [error, setError] = useState<string>('')
-  const [emailError, setEmailError] = useState<boolean>(false)
 
-  const handleForgotPassword = async () => {
-    setEmailError(false)
-    setLoading(true)
-    try {
-      await sendPasswordResetEmail(auth, email)
-      setLoading(false)
-    } catch (e) {
-      const error = e as AuthError
-      let message: string
-
-      switch (error.code) {
-        case 'auth/missing-email':
-          message = 'Du måste fylla i e-post'
-          setEmailError(true)
-          break
-
-        case 'auth/user-not-found':
-          message = 'E-post finns inte registrerad'
-          setEmailError(true)
-          break
-
-        default:
-          message = 'Någonting gick fel'
-      }
-      
-      setError(message)
-      setLoading(false)
-    }
-  }
+  const handleForgotPassword = async () =>
+    sendResetEmail(email)
 
   return (
     <Container maxWidth="xs">
-      <Box ml={-2}>
+      <Box ml={-1} mt={1}>
         <IconButton 
           component={RouterLink} 
           to="/login"
@@ -88,14 +58,14 @@ export default function Forgot() {
       </Typography>
       
       <FormControl fullWidth sx={{ mt: 2 }} variant="outlined">
-        <InputLabel htmlFor="email" error={emailError}>Email</InputLabel>
+        <InputLabel htmlFor="email" error={!!resetError}>E-post</InputLabel>
         <OutlinedInput
           id="email"
-          label="Email"
+          label="E-post"
           onChange={e => setEmail(e.target.value)}
           onKeyUp={e => e.key === 'Enter' && handleForgotPassword()}
-          disabled={loading}
-          error={emailError}
+          disabled={resetLoading}
+          error={!!resetError}
         />
       </FormControl>
 
@@ -103,9 +73,9 @@ export default function Forgot() {
         <LoadingButton
           fullWidth
           size="large"
-          loading={loading}
+          loading={resetLoading}
           variant="contained"
-          disabled={loading}
+          disabled={resetLoading}
           onClick={handleForgotPassword}
         >
           Skicka
@@ -113,9 +83,9 @@ export default function Forgot() {
       </Box>
 
       <Snackbar 
-        open={error !== ''} 
+        open={!!resetError} 
         autoHideDuration={6000} 
-        onClose={() => setError('')}
+        onClose={clearResetError}
         anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
       >
         <Alert
@@ -125,13 +95,15 @@ export default function Forgot() {
               aria-label="close"
               color="inherit"
               size="small"
-              onClick={() => setError('')}
+              onClick={clearResetError}
             >
               <Close />
             </IconButton>
           }
         >
-          {error}
+          {resetError?.email}
+          {resetError?.password}
+          {resetError?.other}
         </Alert>
       </Snackbar>
     </Container>

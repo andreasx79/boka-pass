@@ -26,21 +26,26 @@ export default function AccountImage() {
         sx={{
           position: 'relative',
           width: 128,
-          height: 128,  
+          height: 128,
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center'
         }}
       >
-        {user!.photoURL
-          ? <img
-              style={{ 
-                width: '100%', 
-                height: '100%',
-                borderRadius: '50%',
-                overflow: 'hidden'
-              }}
-              src={user!.photoURL}
-              alt={user!.displayName ?? 'Unknown'}
-            />
-          : <NoPhotography />
+        {!!user 
+          ? user!.photoURL
+            ? <img
+                style={{ 
+                  width: '100%', 
+                  height: '100%',
+                  borderRadius: '50%',
+                  overflow: 'hidden'
+                }}
+                src={user!.photoURL}
+                alt={user!.displayName ?? 'Unknown'}
+              />
+            : <NoPhotography fontSize='large' />
+          : 'loading'
         }
 
         {admin && <Box sx={{
