@@ -60,12 +60,9 @@ exports.listenWorkout = functions.firestore
   })
 
 /*exports.listenUserUpdate = functions.firestore
-  .document('/users/{userId}').onWrite(async (_, context) => {
-    const docRef = admin.firestore().collection('workouts')
-      .doc()
-      .doc(context.params.userId)
-
-    return docRef.get()
+  .document('/users/{userId}').onWrite(async (_, context) => 
+    admin.firestore().collection('workouts')
+      .get()
       .then(snapshot => {
         const participantsCount = snapshot.size
         const participantsList = []
@@ -83,4 +80,4 @@ exports.listenWorkout = functions.firestore
         const data = { participantsCount, participantsList }
         return docRef.set(data, { merge: true })
       }).catch(error => console.log(error))
-  })*/
+  )*/

@@ -1,25 +1,34 @@
+import { 
+  query as q, 
+  where as w,
+  orderBy as o,
+  limit as l,
+  collection,
+  FieldPath,
+  WhereFilterOp,
+  OrderByDirection
+} from 'firebase/firestore'
 import { useState } from 'react'
-import { Type } from 'typescript'
+import { firestore } from '..'
 
 interface Query {
+  type: 'collection' | 'doc'
+  path: string
   where?: Where[]
   orderBy?: OrderBy[]
   limit?: number
 }
 
 type Where = [
-  string | number | boolean,
-  '<' | '<=' | '==' | '>' | '>='  | '!=' 
-    | 'array-contains' | 'array-contains-any'
-    | 'in' | 'not-in',
-  string | number
+  string | FieldPath,
+  WhereFilterOp,
+  unknown
 ]
 
 type OrderBy = [
-  string | number,
-  'asc' | 'desc'
+  string | FieldPath,
+  OrderByDirection
 ]
-
 
 const asdf: Query = {
   where: [
@@ -28,18 +37,28 @@ const asdf: Query = {
   orderBy: [
     ['help', 'asc']
   ],
-  limit: 5
+  limit: 5,
+  type: 'collection',
+  path: ''
 }
 
-function parseQuery({ where, orderBy, limit }: Query) {
-  return 
+function parseQuery({ where = [], orderBy = [], limit }: Query): any {
+  let args = where.length > 0 ? where.map(i => w(i[0], i[1], i[2]),) : []
+  args = [...args, ...orderBy.length > 0 ? orderBy.map(i => o(i[0], i[1]),) : []]
+  /*let q = query(
+    where.map(i => w(i[0], i[1], i[2]),)
+  )*/
+
+  return q(collection(firestore, '/hello'), ...args)  
 }
 
 
-export async function useGetCollection(type: Type) {
+export async function useGetCollection(type?: any, query?: Query) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [data, setData] = useState({})
+
+  console.log(parseQuery(asdf))
 
   setLoading(true)
 

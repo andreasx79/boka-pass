@@ -16,7 +16,7 @@ import Loading from '../../views/loading'
 
 export default function AccountLogout({ onSignout }: { onSignout: () => void}) {
   const [open, set] = useState(false)
-  const [signOut, loading, error] = useSignOut()
+  const [signOut, loading] = useSignOut()
 
   if (loading) return <Loading />
 
