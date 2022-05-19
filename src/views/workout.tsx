@@ -33,6 +33,7 @@ export default function Workout() {
     return <FirebaseWorkout></FirebaseWorkout>;
   }
 
+  /*
   const handleClear = () => setForm(initialFormState)
 
   return (
@@ -106,4 +107,5 @@ export default function Workout() {
       ))}
     </Container>
   )
+  */
 }

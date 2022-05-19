@@ -13,10 +13,8 @@ const root = ReactDOM.createRoot(
 
 root.render(
   <StrictMode>
-    <Core>
-      <Providers>
-        <App />
-      </Providers>
-    </Core>
+    <Providers>
+      <App />
+    </Providers>
   </StrictMode>
 )
