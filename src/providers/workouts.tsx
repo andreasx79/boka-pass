@@ -1,104 +1,124 @@
-import { 
+import {
   createContext,
-  ReactNode, 
+  ReactNode,
   useContext,
   useEffect,
-  useState
-} from 'react'
-import { 
-  Unsubscribe
-} from 'firebase/auth'
-import { collection, onSnapshot, query, Timestamp, where } from 'firebase/firestore'
+  useState,
+} from "react";
+import { Unsubscribe } from "firebase/auth";
+import {
+  collection,
+  onSnapshot,
+  query,
+  Timestamp,
+  where,
+} from "firebase/firestore";
 
-import { firestore } from '../core'
-import { useAuth } from '../core/providers/auth'
+import { firestore } from "../core";
+import { useAuth } from "../core/providers/auth";
 
 interface WorkoutsContext {
-  loading: boolean
-  error: string | null
-  workouts: Workout[]
+  loading: boolean;
+  error: string | null;
+  workouts: Workout[];
 }
+
+export type Participant = {
+  uid: string;
+  displayName: string;
+  email: string;
+  phone: string;
+};
 
 export interface Workout {
-  id: string
+  id: string;
   admin: {
-    uid: string
-    displayName: string
-    email: string
-    phone: string
-    photoURL: string
-  }
-  body: string
-  createdAt: Timestamp
-  updatedAt: Timestamp
-  date: Timestamp
-  numberOfPlaces: number
-  participantsCount: number
-  participantsList: {
-    uid: string
-    displayName: string
-    email: string 
-    phone: string
-  }[]
-  title: string
+    uid: string;
+    displayName: string;
+    email: string;
+    phone: string;
+    photoURL: string;
+  };
+  body: string;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+  date: Timestamp;
+  startTime: Timestamp;
+  endTime: Timestamp;
+  location: string;
+  collectionTime: number;
+  registrationTime: number;
+  gear: string[];
+  numberOfPlaces: number;
+  participantsCount: number;
+  participantsList: Participant[];
+  invites: string[];
+  title: string;
 }
 
-const Workouts = createContext({} as WorkoutsContext)
+const Workouts = createContext({} as WorkoutsContext);
 
-export default function WorkoutsProvider({ children }: { children: ReactNode }) {
-  const { user, admin } = useAuth()
-  const [loading, setLoading] = useState<boolean>(true)
-  const [error, setError] = useState<string | null>(null)
-  const [workouts, setWorkouts] = useState<Workout[]>([])
+export default function WorkoutsProvider({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const { user, admin } = useAuth();
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+  const [workouts, setWorkouts] = useState<Workout[]>([]);
 
   useEffect(() => {
-    let unsub: Unsubscribe
-    let q
-    setLoading(true)
-    
+    let unsub: Unsubscribe;
+    let q;
+    setLoading(true);
+
     if (user) {
-      if (admin)
-        q = collection(firestore, '/workouts')
+      if (admin) q = collection(firestore, "/workouts");
       else
         q = query(
-          collection(firestore, '/workouts'),
-          where('invites', 'array-contains', user!.email)
-        )
+          collection(firestore, "/workouts"),
+          where("invites", "array-contains", user!.email)
+        );
 
-      setWorkouts([])
-      unsub = onSnapshot(q,
-        snapshot => {
-          const arr: Workout[] = []
-          snapshot.forEach(doc => {
+      setWorkouts([]);
+      unsub = onSnapshot(
+        q,
+        (snapshot) => {
+          const arr: Workout[] = [];
+          snapshot.forEach((doc) => {
             arr.push({
               id: doc.id,
-              ...doc.data()
-            } as Workout)
-          })
-          setWorkouts(arr)
-          setLoading(false)
+              ...doc.data(),
+            } as Workout);
+          });
+          setWorkouts(arr);
+          setLoading(false);
         },
-        error => {
-          setLoading(false)
-          setError(error.message)
+        (error) => {
+          setLoading(false);
+          setError(error.message);
         }
-      )
+      );
     }
-    
-    return () => {
-      unsub && unsub()
-      setWorkouts([])
-    }
-  // eslint-disable-next-line
-  }, [user, admin])
 
-  return <Workouts.Provider value={{
-    loading,
-    error,
-    workouts,
-  }}>
-    {children}
-  </Workouts.Provider>
+    return () => {
+      unsub && unsub();
+      setWorkouts([]);
+    };
+    // eslint-disable-next-line
+  }, [user, admin]);
+
+  return (
+    <Workouts.Provider
+      value={{
+        loading,
+        error,
+        workouts,
+      }}>
+      {children}
+    </Workouts.Provider>
+  );
 }
 
-export const useWorkouts = () => useContext(Workouts)
+export const useWorkouts = () => useContext(Workouts);
