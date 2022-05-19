@@ -51,7 +51,7 @@ export default function AccountUser() {
         open: true,
         type,
         label: 'Ditt telefon nummer',
-        value: user!.phone
+        value: user!.phoneNumber
       })
   }
 
@@ -111,8 +111,8 @@ export default function AccountUser() {
             <Phone />
           </ListItemIcon>
           <ListItemText
-            primary={user!.phone && user!.phone}
-            secondary={!user!.phone && 'Ej angett'}
+            primary={user!.phoneNumber && user!.phoneNumber}
+            secondary={!user!.phoneNumber && 'Ej angett'}
           />
         </ListItem>
       </List>

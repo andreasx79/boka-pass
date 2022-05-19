@@ -2,68 +2,33 @@ const functions = require('firebase-functions')
 const admin = require('firebase-admin')
 admin.initializeApp()
 
-exports.createUser = functions.auth.user().onCreate(({ uid, email, displayName, phone, photoURL }) => {
-  admin.firestore().collection('users').doc(uid).set({
+exports.createUser = functions.auth.user().onCreate(({ uid, email, displayName, phoneNumber, photoURL }) => {
+  admin.database().ref('users/' + uid).set({
     email: email ?? '',
     displayName: displayName ?? '',
-    phone: phone ?? '',
+    phoneNumber: phoneNumber ?? '',
     photoURL: photoURL ?? ''
-  })
-
-  admin.firestore().collection('users')
-    .get()
-    .then(snapshot => {
-      const users = []
-
-      snapshot.forEach(doc => {
-        users.push({
-          uid: doc.id,
-          ...doc.data()
-        })
-      })
-
-      return admin.firestore().collection('lists').doc('users')
-        .set({ users }, { merge: true })
-    }).catch(error => console.log(error))
+  }).catch(e => console.log(e))
 })
 
 exports.deleteUser = functions.auth.user().onDelete(({ uid }) => {
   admin.firestore().collection('users').doc(uid).delete()
   admin.firestore().collection('admins').doc(uid).delete()
-
-  admin.firestore().collection('users')
-    .get()
-    .then(snapshot => {
-      const users = []
-
-      snapshot.forEach(doc => {
-        users.push({
-          uid: doc.id,
-          ...doc.data()
-        })
-      })
-
-      return admin.firestore().collection('lists').doc('users')
-        .set({ users }, { merge: true })
-    }).catch(error => console.log(error))
+  admin.database().ref('users/' + uid).remove()
 })
 
 exports.makeAdmin = functions.https.onCall(({ email }, { auth }) => 
   auth.token.admin && admin.auth().getUserByEmail(email).then(({ uid }) => {
     admin.auth().setCustomUserClaims(uid, { admin: true })
-    const docRef = admin.firestore().collection('users').doc(uid).get()
-
-    return admin.firestore().collection('admins').doc(uid)
-      .set(docRef.data())
+    const userData = admin.database().ref('users').doc(uid).get()
+    return admin.database().ref('admins/' + uid).set(userData)
   }).then(() => { message: `done: ${email} is made an admin` }
   ).catch(error => console.log(error)))
 
 exports.removeAdmin = functions.https.onCall(({ email }, { auth }) => 
   auth.token.admin && admin.auth().getUserByEmail(email).then(({ uid }) => {
     admin.auth().setCustomUserClaims(uid, {})
-
-    return admin.firestore().collection('admins').doc(uid)
-    .delete()
+    return admin.database().ref('admins/' + uid).remove()
   }).then(() => { message: `done: ${email} is removed as admin` }
   ).catch(error => console.log(error)))
 
@@ -94,13 +59,10 @@ exports.listenWorkout = functions.firestore
       }).catch(error => console.log(error))
   })
 
-/*
-exports.listenUserUpdate = functions.firestore
-  .document('/users/{userId}').onWrite(async (_, context) => {
-    const docRef = admin.firestore().collection('workouts')
-      .doc(context.params.userId)
-
-    return docRef.get()
+/*exports.listenUserUpdate = functions.firestore
+  .document('/users/{userId}').onWrite(async (_, context) => 
+    admin.firestore().collection('workouts')
+      .get()
       .then(snapshot => {
         const participantsCount = snapshot.size
         const participantsList = []
@@ -118,5 +80,4 @@ exports.listenUserUpdate = functions.firestore
         const data = { participantsCount, participantsList }
         return docRef.set(data, { merge: true })
       }).catch(error => console.log(error))
-  })
-*/
+  )*/

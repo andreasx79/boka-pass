@@ -10,6 +10,10 @@ import { getDatabase} from 'firebase/database'
 import AuthProvider from './providers/auth'
 import ThemeProvider from './providers/theme'
 
+interface CoreProps {
+  children: ReactNode
+}
+
 const firebaseConfig = {
   apiKey: 'AIzaSyAr4wXckaX8vz-yS38GW8GsIIsmdEex_sg',
   authDomain: 'boka-pass.firebaseapp.com',
@@ -28,13 +32,9 @@ export const functions = getFunctions(app)
 export const firestore = getFirestore(app)
 export const database = getDatabase(app)
 
-interface CoreProvidersProps {
-  children: ReactNode
-}
-
-export default function CoreProviders({
-  children 
-}: CoreProvidersProps) {
+export default function Core({
+  children
+}: CoreProps) {
   return (
     <AuthProvider>
       <ThemeProvider>

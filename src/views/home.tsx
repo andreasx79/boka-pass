@@ -13,7 +13,7 @@ import HomeAdd from '../components/home-add'
 
 export default function Home() {
   const { admin } = useAuth()
-  const { loading, error, workouts } = useWorkouts()
+  const { loading, workouts } = useWorkouts()
 
   if (loading) return <Loading/>
 

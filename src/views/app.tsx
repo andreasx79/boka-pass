@@ -18,11 +18,12 @@ import {
 } from '@mui/icons-material'
 
 import { useAuth } from '../core/providers/auth'
+import Login from '../core/views/login'
+import Forgot from '../core/views/forgot'
+import Register from '../core/views/register'
+import Account from '../core/views/account'
 import Home from './home'
 import Workout from './workout'
-import Account from '../core/views/account'
-import NotAuthRoutes from '../core/components/app/not-auth-routes'
-import { isReturnStatement } from 'typescript'
 
 const routes: { 
   path: string 
@@ -35,7 +36,7 @@ const routes: {
 ]
 
 export default function App() {
-  const { error, user } = useAuth()
+  const { user } = useAuth()
   const [nav, setNav] = useState(0)
   const { pathname } = useLocation()
 
@@ -44,11 +45,13 @@ export default function App() {
   // eslint-disable-next-line
   }, [pathname])
 
-  if (error) 
-    return <>{error}</>
-  
   if (!user)
-    return <NotAuthRoutes />
+    return <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/forgot" element={<Forgot />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="*" element={<Navigate to="/login" replace />} />
+    </Routes>
 
   return <>
     <Routes>
@@ -57,6 +60,7 @@ export default function App() {
       )}
       <Route path="/workout" element={<Workout />} />
       <Route path="/workout/:id" element={<Workout />} />
+      <Route path="/account" element={<Account />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
 

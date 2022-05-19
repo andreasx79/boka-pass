@@ -11,13 +11,12 @@ import {
   onAuthStateChanged,
   Unsubscribe
 } from 'firebase/auth'
-import { doc, onSnapshot } from 'firebase/firestore'
+import { doc, onSnapshot, setDoc } from 'firebase/firestore'
 
 import { auth, firestore } from '..'
 import Loading from '../views/loading'
 
 interface AuthContext {
-  error: string | null
   user: User | null
   admin: boolean,
   setUser: Dispatch<SetStateAction<User | null>>,
@@ -28,7 +27,7 @@ interface User {
   uid: string
   displayName: string
   email: string
-  phone: string
+  phoneNumber: string
   photoURL: string
   theme: 'light' | 'dark'
 }
@@ -37,39 +36,53 @@ const Auth = createContext({} as AuthContext)
 
 export default function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
   const [user, setUser] = useState<User | null>(null)
   const [admin, setAdmin] = useState(false)
-  const [time, setTime] = useState(0)
 
   useEffect(() => {
     let unsub: Unsubscribe
+    let userData: User | null = null
+
     onAuthStateChanged(auth,
-      async user => {
-        if (user) {
-          const { claims: { admin: isAdmin }} = await user.getIdTokenResult()
+      async u => {
+        if (u) {
+          const { claims: { admin: isAdmin }} = await u.getIdTokenResult()
           if (isAdmin) setAdmin(!!isAdmin)
-          unsub = onSnapshot(doc(firestore, '/users', user.uid),
-            snapshot => {
-              setUser({
-                uid: snapshot.id,
-                ...snapshot.data()
-              } as User)
+
+          unsub = onSnapshot(doc(firestore, '/users', u.uid),
+            async snapshot => {
+              if (snapshot.exists())
+                userData = {
+                  uid: snapshot.id,
+                  ...snapshot.data()
+                } as User
+
+              setUser(userData)
               setLoading(false)
             },
-            _ => {
-              setTimeout(() => time < 3 && setTime(time + 1), 3000)
+            async _ => {
+              userData = {
+                uid: u.uid,
+                displayName: u.displayName ?? u.email!,
+                email: u.email!,
+                phoneNumber: u.phoneNumber ?? '',
+                photoURL: u.photoURL ?? '',
+                theme: 'light'
+              }
+
+              await setDoc(doc(firestore, '/users', u.uid), {
+                displayName: u.displayName ?? u.email!,
+                email: u.email!,
+                phoneNumber: u.phoneNumber ?? '',
+                photoURL: u.photoURL ?? '',
+                theme: 'light'
+              })
+
+              setUser(userData)
+              setLoading(false)
             }
           )
-        } else {
-          setUser(null)
-          setAdmin(false)
-          setLoading(false)
-        }
-      },
-      error => {
-        setError(error.message)
-        setLoading(false)
+        } else setLoading(false)
       }
     )
 
@@ -79,17 +92,16 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
       setAdmin(false)
     }
   // eslint-disable-next-line
-  }, [time])
+  }, [])
 
-  return !loading ? <Auth.Provider value={{
-    error,
+  return <Auth.Provider value={{
     user,
     admin,
     setUser,
     setAdmin
   }}>
-    {children}
-  </Auth.Provider> : <Loading />
+    {!loading ? children : <Loading />}
+  </Auth.Provider>
 }
 
 export const useAuth = () => useContext(Auth)

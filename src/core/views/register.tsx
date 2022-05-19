@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import { Link as RouterLink } from 'react-router-dom'
 import { 
+  Alert,
   Box, 
   Container, 
   FormControl, 
@@ -7,30 +9,26 @@ import {
   InputAdornment, 
   InputLabel,
   OutlinedInput, 
+  Snackbar, 
   Typography
 } from '@mui/material'
-import LoadingButton from '@mui/lab/LoadingButton';
+import LoadingButton from '@mui/lab/LoadingButton'
 import { 
   ArrowBack,
+  Close,
   PersonAdd,
   Visibility, 
   VisibilityOff
 } from '@mui/icons-material'
-import { Link as RouterLink } from 'react-router-dom'
-import { 
-  AuthError,
-  createUserWithEmailAndPassword
-} from '@firebase/auth'
 
-import { auth } from '..'
-import Loading from './loading'
+import { useRegisterEmail } from '../hooks/auth'
 
 export default function Register() {
-  const [loading, setLoading] = useState<boolean>(false)
+  const [registerEmail, loadingRegister, errorRegister, clearErrorRegister] = useRegisterEmail()
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
   const [showPassword, setShowPassword] = useState<boolean>(false)
-  const [loadingFullscreen, setLoadingFullscreen] = useState<boolean>(false)
+  const [showPasswordButton, setShowPasswordButton] = useState(false)
 
   const handleShowPassword = () => setShowPassword(!showPassword)
 
@@ -38,23 +36,13 @@ export default function Register() {
     e.preventDefault()
 
   const handleRegisterAccount = async () => {
-    setLoading(true)
     setShowPassword(false)
-    try {
-      await createUserWithEmailAndPassword(auth, email, password)
-      setLoading(false)
-    } catch (e) {
-      const error = e as AuthError
-      console.log(error)
-      setLoading(false)
-    }
+    registerEmail(email, password)
   }
-
-  if (loadingFullscreen) return <Loading />
 
   return (
     <Container maxWidth="xs">
-      <Box ml={-2}>
+      <Box ml={-1} mt={1}>
         <IconButton 
           component={RouterLink} 
           to="/login"
@@ -79,13 +67,14 @@ export default function Register() {
       </Box>
       
       <FormControl fullWidth sx={{ mt: 2 }} variant="outlined">
-        <InputLabel htmlFor="email">E-post</InputLabel>
+        <InputLabel htmlFor="email" error={!!errorRegister}>E-post</InputLabel>
         <OutlinedInput
           id="email"
           label="E-post"
           value={email}
           onChange={e => setEmail(e.target.value)}
-          disabled={loading}
+          disabled={loadingRegister}
+          error={!!errorRegister}
         />
       </FormControl>
 
@@ -96,19 +85,21 @@ export default function Register() {
           label="Lösenord"
           value={password}
           type={showPassword ? 'text' : 'password'}
+          onFocus={() => setShowPasswordButton(true)}
+          onBlur={() => setShowPasswordButton(false)}
           onChange={e => setPassword(e.target.value)}
           onKeyUp={e => e.key === 'Enter' && handleRegisterAccount()}
-          disabled={loading}
-          endAdornment={
+          disabled={loadingRegister}
+          endAdornment={showPasswordButton &&
             <InputAdornment position="end">
               <IconButton
                 aria-label="toggle password visibility"
                 onClick={handleShowPassword}
                 onMouseDown={handleMouseDown}
-                disabled={loading}
+                disabled={loadingRegister}
                 edge="end"
               >
-                {showPassword ? <Visibility /> : <VisibilityOff />}
+                {showPassword ? <VisibilityOff /> : <Visibility />}
               </IconButton>
             </InputAdornment>
           }
@@ -119,14 +110,39 @@ export default function Register() {
         <LoadingButton
           fullWidth
           size="large"
-          loading={loading}
+          loading={loadingRegister}
           variant="contained"
-          disabled={loading}
+          disabled={loadingRegister}
           onClick={handleRegisterAccount}
         >
           Registrera
         </LoadingButton>
       </Box>
+
+      <Snackbar 
+        open={!!errorRegister} 
+        autoHideDuration={6000} 
+        onClose={clearErrorRegister}
+        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+      >
+        <Alert
+          severity="error"
+          action={
+            <IconButton
+              aria-label="close"
+              color="inherit"
+              size="small"
+              onClick={clearErrorRegister}
+            >
+              <Close />
+            </IconButton>
+          }
+        >
+          {errorRegister?.email}
+          {errorRegister?.password}
+          {errorRegister?.other}
+        </Alert>
+      </Snackbar>
     </Container>
   )
 }

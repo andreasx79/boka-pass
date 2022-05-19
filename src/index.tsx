@@ -1,5 +1,6 @@
-import React from 'react'
+import { StrictMode } from 'react'
 import ReactDOM from 'react-dom/client'
+import Core from './core'
 
 import './index.css'
 import Providers from './providers'
@@ -11,9 +12,11 @@ const root = ReactDOM.createRoot(
 )
 
 root.render(
-  <React.StrictMode>
-    <Providers>
-      <App />
-    </Providers>
-  </React.StrictMode>
+  <StrictMode>
+    <Core>
+      <Providers>
+        <App />
+      </Providers>
+    </Core>
+  </StrictMode>
 )

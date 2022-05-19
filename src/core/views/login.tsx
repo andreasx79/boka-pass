@@ -25,26 +25,21 @@ import {
   Google,
   Help
 } from '@mui/icons-material'
-import { 
-  AuthError,
-  GoogleAuthProvider,
-  signInWithEmailAndPassword,
-  signInWithRedirect,
-} from 'firebase/auth'
 
 import src from '../../assets/ssk.png'
-import { auth } from '..'
 import Loading from './loading'
+import { 
+  useSignInEmail, 
+  useSignInGoogle 
+} from '../hooks/auth'
 
 export default function Login() {
-  const [loading, setLoading] = useState<boolean>(false)
-  const [loadingFullscreen, setLoadingFullscreen] = useState<boolean>(false)
-  const [error, setError] = useState<string>('')
+  const [signInEmail, loadingEmail, errorEmail, clearEmailError] = useSignInEmail()
+  const [signInGoogle, loadingGoogle] = useSignInGoogle()
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
+  const [showPasswordButton, setShowPasswordButton] = useState(false)
   const [showPassword, setShowPassword] = useState<boolean>(false)
-  const [emailError, setEmailError] = useState<boolean>(false)
-  const [passwordError, setPasswordError] = useState<boolean>(false)
   const passwordRef = useRef<HTMLInputElement>(null)
 
   const handleShowPassword = () => setShowPassword(!showPassword)
@@ -53,48 +48,11 @@ export default function Login() {
     e.preventDefault()
 
   const handleSignInEmail = async () => {
-    setError('')
-    setEmailError(false)
-    setPasswordError(false)
-    setLoading(true)
     setShowPassword(false)
-
-    try {
-      await signInWithEmailAndPassword(auth, email, password)
-      setLoading(false)
-    } catch (e) {
-      const error = e as AuthError
-      let message: string
-
-      switch (error.code) {
-        case 'auth/invalid-email':
-          message = 'Du har inte skrivit en giltig e-post'
-          setEmailError(true)
-          break
-
-        case 'auth/user-not-found':
-          message = 'E-post kunde inte hittas'
-          setEmailError(true)
-          break
-
-        default:
-          message = 'Någonting gick fel, kontrollera e-post och lösenord'
-      }
-
-      setError(message)
-      setLoading(false)
-    }
-  }
-  
-  const handleSignInGoogle = () => {
-    setLoadingFullscreen(true)
-    const provider = new GoogleAuthProvider()
-    provider.addScope('profile')
-    provider.addScope('email')
-    signInWithRedirect(auth, provider)
+    signInEmail(email, password)
   }
 
-  if (loadingFullscreen) return <Loading />
+  if (loadingGoogle) return <Loading />
 
   return (
     <Container maxWidth="xs">
@@ -115,40 +73,42 @@ export default function Login() {
       </Box>
       
       <FormControl fullWidth variant="outlined">
-        <InputLabel htmlFor="email" error={emailError}>E-post</InputLabel>
+        <InputLabel htmlFor="email" error={!!errorEmail?.email}>E-post</InputLabel>
         <OutlinedInput
           id="email"
           label="E-post"
           value={email}
           onChange={e => setEmail(e.target.value)}
           onKeyUp={e => e.key === 'Enter' && passwordRef.current && passwordRef.current.focus()}
-          disabled={loading}
-          error={emailError}
+          disabled={loadingEmail}
+          error={!!errorEmail?.email}
         />
       </FormControl>
 
       <FormControl fullWidth sx={{ mt: 2 }} variant="outlined">
-        <InputLabel htmlFor="password" error={passwordError}>Lösenord</InputLabel>
+        <InputLabel htmlFor="password" error={!!errorEmail?.password}>Lösenord</InputLabel>
         <OutlinedInput
           ref={passwordRef}
           id="password"
           label="Lösenord"
           value={password}
           type={showPassword ? 'text' : 'password'}
+          onFocus={() => setShowPasswordButton(true)}
+          onBlur={() => setShowPasswordButton(false)}
           onChange={e => setPassword(e.target.value)}
           onKeyUp={e => e.key === 'Enter' && handleSignInEmail()}
-          disabled={loading}
-          error={passwordError}
-          endAdornment={
+          disabled={loadingEmail}
+          error={!!errorEmail?.password}
+          endAdornment={showPasswordButton &&
             <InputAdornment position="end">
               <IconButton
                 aria-label="toggle password visibility"
                 onClick={handleShowPassword}
                 onMouseDown={handleMouseDown}
-                disabled={loading}
+                disabled={loadingEmail}
                 edge="end"
               >
-                {showPassword ? <Visibility /> : <VisibilityOff />}
+                {showPassword ? <VisibilityOff /> : <Visibility />}
               </IconButton>
             </InputAdornment>
           }
@@ -159,9 +119,9 @@ export default function Login() {
         <LoadingButton
           fullWidth
           size="large"
-          loading={loading}
+          loading={loadingEmail}
           variant="contained"
-          disabled={loading}
+          disabled={loadingEmail}
           onClick={handleSignInEmail}
         >
           Logga in
@@ -190,7 +150,7 @@ export default function Login() {
 
           <ListItem 
             disablePadding 
-            onClick={handleSignInGoogle}
+            onClick={signInGoogle}
           >
             <ListItemButton>
               <ListItemIcon>
@@ -203,9 +163,9 @@ export default function Login() {
       </Box>
 
       <Snackbar 
-        open={error !== ''} 
+        open={!!errorEmail} 
         autoHideDuration={6000} 
-        onClose={() => setError('')}
+        onClose={clearEmailError}
         anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
       >
         <Alert
@@ -215,13 +175,15 @@ export default function Login() {
               aria-label="close"
               color="inherit"
               size="small"
-              onClick={() => setError('')}
+              onClick={clearEmailError}
             >
               <Close />
             </IconButton>
           }
         >
-          {error}
+          {errorEmail?.email}
+          {errorEmail?.password}
+          {errorEmail?.other}
         </Alert>
       </Snackbar>
     </Container>
