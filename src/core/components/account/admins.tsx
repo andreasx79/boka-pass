@@ -53,23 +53,23 @@ export default function AccountAdmins() {
         subheader={<ListSubheader disableSticky
           sx={{ backgroundColor: 'transparent' }}
       >Administratörer</ListSubheader>}>
-        <ListItemButton onClick={() => !open && setOpen(!open)}>
-        { !open && <ListItemIcon>
+       {!open &&  <ListItemButton onClick={() => setOpen(!open)}>
+        <ListItemIcon>
             <Add color="primary" />
-          </ListItemIcon> }
+          </ListItemIcon> 
           <ListItemText
             primary="Lägg till administratör"
             color="primary"
-          />
-        </ListItemButton>
+          /> 
+        </ListItemButton>}
       </List>
       <Collapse in={open} timeout="auto" unmountOnExit>
-          <Box mt={2}>
+          <Box>
             <FormControl fullWidth variant="outlined">
               <InputLabel 
                 htmlFor={'Email'}
               >
-                Email
+                Användarens email
               </InputLabel>
               <OutlinedInput
                 id={'Email'}
