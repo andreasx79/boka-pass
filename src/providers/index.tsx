@@ -1,12 +1,18 @@
-import { ReactNode } from 'react'
+import { ReactNode } from "react";
+import LocalizationProvider from "@mui/lab/LocalizationProvider";
+import AdapterDateFns from "@mui/lab/AdapterDateFns";
 
-import Core from '../core'
-import WorkoutsProvider from './workouts'
+import CoreProviders from "../core";
+import WorkoutsProvider from "./workouts";
 
 export default function Providers({ children }: { children: ReactNode }) {
   return (
-    <WorkoutsProvider>
-      {children}
-    </WorkoutsProvider>
-  )
+    <CoreProviders>
+      <LocalizationProvider dateAdapter={AdapterDateFns}>
+        <WorkoutsProvider>
+          {children}
+        </WorkoutsProvider>
+      </LocalizationProvider>
+    </CoreProviders>
+  );
 }

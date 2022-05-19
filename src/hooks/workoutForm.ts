@@ -1,0 +1,114 @@
+import { Workout } from "../providers/workouts";
+import { FormInputs, initWorkout } from "../reducers/workoutReducer";
+import { Timestamp } from "firebase/firestore";
+
+export type FormInput = {
+  error: boolean;
+  input: number | Date | string | string[] | null;
+  message: string;
+};
+
+export type WorkoutFormModel = {
+  [key in FormInputs]: FormInput;
+};
+
+export const updateWorkout = (
+  workoutForm: WorkoutFormModel,
+  workout: Workout
+): Workout => {
+  insertFormInputs(workoutForm, workout);
+  return workout;
+};
+
+export const createWorkout = (workoutForm: WorkoutFormModel): Workout => {
+  const workout = initWorkout;
+  insertFormInputs(workoutForm, workout);
+  return workout;
+};
+
+const insertFormInputs = (workoutForm: WorkoutFormModel, workout: Workout) => {
+  workout.title = workoutForm[FormInputs.title].input as string;
+  workout.body = workoutForm[FormInputs.body].input as string;
+  workout.gear = workoutForm[FormInputs.gear].input as string[];
+  workout.numberOfPlaces = workoutForm[FormInputs.numberOfPlaces]
+    .input as number;
+  workout.participantsCount = workoutForm[FormInputs.participantsCount]
+    .input as number;
+  workout.startTime = Timestamp.fromDate(
+    workoutForm[FormInputs.startTime].input as Date
+  );
+  workout.endTime = Timestamp.fromDate(
+    workoutForm[FormInputs.endTime].input as Date
+  );
+  workout.location = workoutForm[FormInputs.location].input as string;
+  workout.collectionTime = workoutForm[FormInputs.collectionTime]
+    .input as number;
+  workout.registrationTime = workoutForm[FormInputs.registrationTime]
+    .input as number;
+};
+
+export const getInitWorkoutFormModel = (workout?: Workout): any => {
+  const workoutForm: any = {};
+  workoutForm[FormInputs.title] = {
+    error: false,
+    input: workout?.title ?? "",
+    message: "",
+  };
+  workoutForm[FormInputs.body] = {
+    error: false,
+    input: workout?.body ?? "",
+    message: "",
+  };
+  workoutForm[FormInputs.gear] = {
+    error: false,
+    input: workout?.gear ?? [],
+    message: "",
+  };
+  workoutForm[FormInputs.invites] = {
+    error: false,
+    input: workout?.invites ?? [],
+    message: "",
+  };
+  workoutForm[FormInputs.date] = {
+    error: false,
+    input: workout?.date ? workout?.date.toDate() : new Date(),
+    message: "",
+  };
+  workoutForm[FormInputs.numberOfPlaces] = {
+    error: false,
+    input: workout?.numberOfPlaces ?? 0,
+    message: "",
+  };
+  workoutForm[FormInputs.participantsCount] = {
+    error: false,
+    input: workout?.participantsCount ?? 0,
+    message: "",
+  };
+  workoutForm[FormInputs.startTime] = {
+    error: false,
+    input: workout?.startTime.toDate() ?? new Date(),
+    message: "",
+  };
+  workoutForm[FormInputs.endTime] = {
+    error: false,
+    input: workout?.endTime.toDate() ?? new Date(),
+    message: "",
+  };
+  workoutForm[FormInputs.location] = {
+    error: false,
+    input: workout?.location ?? "",
+    message: "",
+  };
+  workoutForm[FormInputs.collectionTime] = {
+    error: false,
+    input: workout?.collectionTime ?? 0,
+    message: "",
+  };
+  workoutForm[FormInputs.registrationTime] = {
+    error: false,
+    input: workout?.registrationTime ?? 0,
+    message: "",
+  };
+
+  return workoutForm as WorkoutFormModel;
+};

@@ -1,85 +1,36 @@
-import { ChangeEvent, FocusEvent, useState } from 'react'
-import { Link as RouterLink, useParams } from 'react-router-dom'
-import { 
-  Box, 
-  Container,
-  FormControl,
-  IconButton,
-  InputLabel,
-  OutlinedInput
-} from '@mui/material'
+import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import FirebaseWorkout from "../components/workout-form/firebase-workout";
 
-import { ArrowBack, Clear } from '@mui/icons-material'
-
-interface FormData {
-  inputs: {
-    label: string
-    type: string
-    value: string
-    blur: boolean
-    valid: boolean
-    validators: any[]
-  }[]
-}
-
-function getTodaysDate() {
-  const date = new Date()
-  const y = date.getFullYear()
-  const m = date.getMonth() < 10 
-    ? `0${date.getMonth() + 1}` 
-    : date.getMonth() + 1
-  const d = date.getDate() < 10
-    ? `0${date.getDate()}`
-    : date.getDate()
-  return `${y}-${m}-${d}`
-}
-
-const initialFormState: FormData = {
-  inputs: [
-    {
-      label: 'Rubrik',
-      type: 'text',
-      value: '',
-      blur: false,
-      valid: true,
-      validators: []
-    },
-    {
-      label: 'När?',
-      type: 'date',
-      value: getTodaysDate(),
-      blur: false,
-      valid: true,
-      validators: []
-    },
-  ]
-}
+import { useAuth } from "../core/providers/auth";
+import { useWorkouts } from "../providers/workouts";
 
 export default function Workout() {
-  const [loading, setLoading] = useState(false)
-  const [form, setForm] = useState<FormData>(initialFormState)
-  const { id } = useParams()
-
-  const handleChange = (e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
-    setForm({
-      ...form,
-      inputs: form.inputs.map((input, index) => 
-        index === +e.target.id  ? {
-          ...input,
-          value: e.target.value
-        } : input)
-    })
-  }
-
-  const handleBlur = (e: FocusEvent<HTMLInputElement | HTMLTextAreaElement, Element>) => {
-    setForm({
-      ...form,
-      inputs: form.inputs.map((input, index) => 
-        index === +e.target.id ? {
-          ...input,
-          blur: true
-        } : input)
-    })
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const { user, admin } = useAuth();
+  const workouts = useWorkouts();
+  console.log(user);
+  console.log(admin);
+  // if (!admin) {
+  //   navigate("/");
+  //   return <div>Redirecting</div>;
+  // }
+  if (id) {
+    if (workouts.loading) {
+      return <div>Loading...</div>;
+    }
+    const foundWorkout = workouts.workouts.find(
+      (workOut) => workOut.id === id && workOut.admin.uid === user?.uid
+    );
+    if (foundWorkout) {
+      return <FirebaseWorkout initWorkout={foundWorkout}></FirebaseWorkout>;
+    } else {
+      navigate("/workout");
+      return <div>Redirecting</div>;
+    }
+  } else {
+    return <FirebaseWorkout></FirebaseWorkout>;
   }
 
   const handleClear = () => setForm(initialFormState)
