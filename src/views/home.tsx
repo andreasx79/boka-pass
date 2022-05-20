@@ -10,6 +10,7 @@ import HomeWorkout from '../components/home-workout'
 import { useAuth } from '../core/providers/auth'
 import { useWorkouts } from '../providers/workouts'
 import HomeAdd from '../components/home-add'
+import cygni from '../assets/cygni-website-logo.png'
 
 export default function Home() {
   const { admin } = useAuth()
@@ -25,10 +26,11 @@ export default function Home() {
         marginY: 4,
       }}>
         <Box sx={{
-          width: 128,
-          height: 128
+          width: 96,
+          height: 96
         }}>
           <img
+            style={{ maxWidth: '100%' }}
             src={src}
             alt="Sunderby Sportklubb"
           />
@@ -42,6 +44,22 @@ export default function Home() {
           </Grid>
         )}
       </Grid>
+      
+      <Box sx={{
+        display: 'flex',
+        justifyContent: 'center',
+        marginTop: 4,
+      }}>
+        <Box sx={{
+          width: 96
+        }}>
+          <img
+            style={{ maxWidth: '100%' }}
+            src={cygni}
+            alt="Cygni part of Accenture"
+          />
+        </Box>
+      </Box>
 
       <Box sx={{ height: admin ? 104 : 72 }} />
 

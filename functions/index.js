@@ -21,7 +21,7 @@ exports.makeAdmin = functions.https.onCall(({ email }, { auth }) =>
   auth.token.admin && admin.auth().getUserByEmail(email).then(({ uid }) => {
     admin.auth().setCustomUserClaims(uid, { admin: true })
     const userData = admin.database().ref('users').doc(uid).get()
-    return admin.database().ref('admins/' + uid).set(userData)
+    admin.database().ref('admins/' + uid).set(userData)
   }).then(() => { message: `done: ${email} is made an admin` }
   ).catch(error => console.log(error)))
 

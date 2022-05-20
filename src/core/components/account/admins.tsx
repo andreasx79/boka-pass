@@ -63,24 +63,26 @@ export default function AccountAdmins() {
           /> 
         </ListItemButton>}
       </List>
+      
       <Collapse in={open} timeout="auto" unmountOnExit>
           <Box>
             <FormControl fullWidth variant="outlined">
               <InputLabel 
-                htmlFor={'Email'}
+                htmlFor="email"
               >
-                Användarens email
+                E-post
               </InputLabel>
               <OutlinedInput
-                id={'Email'}
+                id="email"
                 type={'text'}
-                label={'Email'}
+                label="E-post"
                 value={input}
                 onChange={handleChange}
                 disabled={loading}
               />
             </FormControl>
           </Box>
+
         <Stack mt={2} direction="row" spacing={1} justifyContent="flex-end">
           <Button onClick={handleClose} color="error">Avbryt</Button>
           <Button onClick={handleSave}>Spara</Button>

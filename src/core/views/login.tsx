@@ -32,6 +32,7 @@ import {
   useSignInEmail, 
   useSignInGoogle 
 } from '../hooks/auth'
+import cygni from '../../assets/cygni-website-logo.png'
 
 export default function Login() {
   const [signInEmail, loadingEmail, errorEmail, clearEmailError] = useSignInEmail()
@@ -160,6 +161,22 @@ export default function Login() {
             </ListItemButton>
           </ListItem>
         </List>
+      </Box>
+
+      <Box sx={{
+        display: 'flex',
+        justifyContent: 'center',
+        marginY: 2,
+      }}>
+        <Box sx={{
+          width: 96
+        }}>
+          <img
+            style={{ maxWidth: '100%' }}
+            src={cygni}
+            alt="Cygni part of Accenture"
+          />
+        </Box>
       </Box>
 
       <Snackbar 
