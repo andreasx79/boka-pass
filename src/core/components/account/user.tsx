@@ -68,7 +68,7 @@ export default function AccountUser() {
     if (dialog.type === 'name')
       await updateDoc(docRef, { displayName: dialog.value })
     if (dialog.type === 'phone')
-      await updateDoc(docRef, { phone: dialog.value })
+      await updateDoc(docRef, { phoneNumber: dialog.value })
     setLoading(false)
     handleClose()
   }

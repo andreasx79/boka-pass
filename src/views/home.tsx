@@ -14,7 +14,7 @@ import cygni from '../assets/cygni-website-logo.png'
 
 export default function Home() {
   const { admin } = useAuth()
-  const { loading, workouts } = useWorkouts()
+  const { loading, workouts, workoutDates} = useWorkouts()
 
   if (loading) return <Loading/>
 
@@ -36,15 +36,9 @@ export default function Home() {
           />
         </Box>
       </Box>
-
       <Grid container spacing={2} justifyContent="center">
-        {workouts.map((workout, key) => 
-          <Grid key={key} item xs={12} sm={6} md={4} lg={3}>
-            <HomeWorkout workout={workout} />
-          </Grid>
-        )}
-      </Grid>
-      
+        { workoutDates.map((wDate, key) => <h1>{wDate}</h1>)}
+      </Grid>      
       <Box sx={{
         display: 'flex',
         justifyContent: 'center',
@@ -60,7 +54,6 @@ export default function Home() {
           />
         </Box>
       </Box>
-
       <Box sx={{ height: admin ? 104 : 72 }} />
 
       <HomeAdd />

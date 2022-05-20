@@ -3,8 +3,6 @@ import { deleteDoc, doc, setDoc, Timestamp } from "firebase/firestore"
 import { Link as RouterLink } from "react-router-dom"
 import { 
   Check, 
-  CheckBox, 
-  CheckBoxOutlineBlank, 
   Edit, 
   ExpandLess, 
   ExpandMore, 
@@ -15,6 +13,7 @@ import {
 import {
   Avatar,
   Box,
+  Button,
   Card,
   CardContent,
   CardHeader,
@@ -103,7 +102,7 @@ export default function HomeWorkout({
         avatar={!admin && (
           partArr.includes(user!.uid) ? (
             <Avatar sx={{ 
-              bgcolor: colors.green[400]
+              bgcolor: '#0D00FE'
             }} aria-label="recipe">
               <Check />
             </Avatar>
@@ -124,7 +123,7 @@ export default function HomeWorkout({
           )
         )}
         title={title}
-        subheader={`${d.day.name} den ${d.day.number} ${d.month.name} ${d.year.long}`}
+        subheader={`${d.day.name} ${d.day.number} ${d.month.name} ${d.year.long}`}
         action={
           admin && user!.uid === uid ? (
             <IconButton 
@@ -138,17 +137,9 @@ export default function HomeWorkout({
             loading ? (
               <CircularProgress />
             ) : (
-              <IconButton
-                aria-label="participate"
-                color={check ? 'primary' : 'default'}
-                disabled={participantsCount >= numberOfPlaces}
-                onClick={handleCheck}
-              >
-                {check
-                  ? <CheckBox />
-                  : <CheckBoxOutlineBlank />
-                }
-              </IconButton>
+              check
+                ?   <Button onClick={handleCheck} variant="text" color="error">Avboka</Button>
+                :   <Button onClick={handleCheck} variant="text">Boka</Button>
             )
           )
         }

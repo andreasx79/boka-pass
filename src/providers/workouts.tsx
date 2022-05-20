@@ -21,6 +21,7 @@ interface WorkoutsContext {
   loading: boolean;
   error: string | null;
   workouts: Workout[];
+  workoutDates: string[];
 }
 
 export type Participant = {
@@ -58,6 +59,18 @@ export interface Workout {
 
 const Workouts = createContext({} as WorkoutsContext);
 
+function formatDate(tsDate: Date) {
+  const y = tsDate.getFullYear()
+  const m = tsDate.getMonth() < 10 
+      ? `0${tsDate.getMonth() + 1}` 
+      : tsDate.getMonth() + 1
+    const d = tsDate.getDate() < 10
+      ? `0${tsDate.getDate()}`
+      : tsDate.getDate()
+
+      return `${y}-${m}-${d}`
+}
+
 export default function WorkoutsProvider({
   children,
 }: {
@@ -67,6 +80,7 @@ export default function WorkoutsProvider({
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [workouts, setWorkouts] = useState<Workout[]>([]);
+  const [workoutDates, setWorkoutDates] = useState<string[]>([])
 
   useEffect(() => {
     let unsub: Unsubscribe;
@@ -92,8 +106,13 @@ export default function WorkoutsProvider({
               ...doc.data(),
             } as Workout);
           });
+          const dates = arr
+          .filter((item, index , array) => index === array.findIndex(w => formatDate(item.date.toDate()) === formatDate(w.date.toDate())))
+          .sort((a, b) => a.date > b.date ? 1 : -1)
+          .map(i => formatDate(i.date.toDate()))
           setWorkouts(arr);
           setLoading(false);
+          setWorkoutDates(dates)
         },
         (error) => {
           setLoading(false);
@@ -115,6 +134,7 @@ export default function WorkoutsProvider({
         loading,
         error,
         workouts,
+        workoutDates,
       }}>
       {children}
     </Workouts.Provider>
