@@ -1,7 +1,6 @@
 import { TimePicker } from "@mui/lab";
 import { TextField } from "@mui/material";
-import { Timestamp } from "firebase/firestore";
-import React, { Dispatch } from "react";
+import { Dispatch } from "react";
 import { FormInput } from "../../../hooks/workoutForm";
 import { Action, FormInputs } from "../../../reducers/workoutReducer";
 

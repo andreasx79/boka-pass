@@ -18,7 +18,7 @@ const LogicWorkout = ({ onSubmit, workoutForm, edit }: Props) => {
     setLoading(true);
     await onSubmit(workout)
       .then(() => {
-        console.log("Workout skapad?");
+        console.log("Workout skapad?", workout);
       })
       .catch((err) => {
         console.log("Något fel");

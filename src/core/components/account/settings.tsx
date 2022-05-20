@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { DarkMode } from '@mui/icons-material'
 import { 
   Box, 
+  CircularProgress, 
   List, 
   ListItem, 
   ListItemIcon, 
@@ -41,14 +42,16 @@ export default function AccountSettings() {
           <ListItemText
             primary="Dark mode"
           />
-          <Switch
-            edge="end"
-            onChange={handleDarkMode}
-            checked={mode === 'dark'}
-            inputProps={{
-              'aria-labelledby': 'switch-list-label-wifi',
-            }}
-          />
+          {loading ? <CircularProgress /> : (
+            <Switch
+              edge="end"
+              onChange={handleDarkMode}
+              checked={mode === 'dark'}
+              inputProps={{
+                'aria-labelledby': 'switch-list-label-wifi',
+              }}
+            />
+          )}
         </ListItem>
       </List>
     </Box>

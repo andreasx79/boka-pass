@@ -1,6 +1,6 @@
 import { DatePicker } from "@mui/lab";
 import { TextField } from "@mui/material";
-import React, { Dispatch, useState } from "react";
+import { Dispatch } from "react";
 import { FormInput } from "../../../hooks/workoutForm";
 import { Action, FormInputs } from "../../../reducers/workoutReducer";
 

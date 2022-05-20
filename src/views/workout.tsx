@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import FirebaseWorkout from "../components/workout-form/firebase-workout";
 
