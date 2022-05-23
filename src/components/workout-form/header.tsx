@@ -1,46 +1,77 @@
 import { ArrowBack, Clear, Delete } from "@mui/icons-material";
-import { Grid, IconButton, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+  Grid,
+  IconButton,
+  Typography,
+} from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
-import React, { Dispatch } from "react";
-import { Action, FormInputs } from "../../reducers/workoutReducer";
+import React, { useState } from "react";
 
 type Props = {
   edit: boolean;
-  dispatch: Dispatch<Action>;
+  onDelete: () => void;
 };
 
-const Header = ({ edit, dispatch }: Props) => {
-  return (
-    <Grid
-      container
-      minWidth={100}
-      justifyContent={"space-between"}
-      textAlign="center"
-      paddingBottom={3}>
-      <Grid item xs={2}>
-        <IconButton
-          component={RouterLink}
-          to="/"
-          aria-label="back"
-          size="large">
-          <ArrowBack />
-        </IconButton>
-      </Grid>
-      <Grid item xs={8}>
-        <Typography variant="h4">
-          {edit ? "Redigera pass" : "Skapa pass"}
-        </Typography>
-      </Grid>
+const Header = ({ edit, onDelete }: Props) => {
+  const [open, setOpen] = useState(false);
+  const handleOpen = () => {
+    setOpen(true);
+  };
+  const handleClose = () => {
+    setOpen(false);
+  };
 
-      <Grid item xs={2}>
+  return (
+    <Box minWidth={100} textAlign="center" paddingBottom={3}>
+      <IconButton
+        sx={{ position: "absolute", left: 40, top: 30 }}
+        component={RouterLink}
+        to="/"
+        aria-label="back"
+        size="large">
+        <ArrowBack />
+      </IconButton>
+
+      <Typography variant="h4">
+        {edit ? "Redigera pass" : "Skapa pass"}
+      </Typography>
+
+      {edit ? (
         <IconButton
-          onClick={(e) => dispatch({ type: FormInputs.clear, payload: null })}
-          aria-label="clear"
+          onClick={() => handleOpen()}
+          aria-label="delete"
+          sx={{ position: "absolute", right: 40, top: 30 }}
           size="large">
           <Delete color="error" />
         </IconButton>
-      </Grid>
-    </Grid>
+      ) : null}
+
+      <Dialog
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description">
+        {/* <DialogTitle id="alert-dialog-title">{"Ta bort pass"}</DialogTitle> */}
+        <DialogContent>
+          <DialogContentText id="alert-dialog-description">
+            Vill du ta bort passet? Detta går inte att ångra
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleClose} autoFocus>
+            Ångra
+          </Button>
+          <Button onClick={() => onDelete()}>Ta bort</Button>
+        </DialogActions>
+      </Dialog>
+    </Box>
   );
 };
 
