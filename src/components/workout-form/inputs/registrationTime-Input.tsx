@@ -1,12 +1,13 @@
 import { FormControl, InputLabel, Select, MenuItem } from "@mui/material";
-import React, { Dispatch } from "react";
-import { FormInput } from "../../../hooks/workoutForm";
+import React, { Dispatch, RefObject } from "react";
+import { FormInput } from "../../../lib/workout-form/transformers";
 import { Action, FormInputs } from "../../../reducers/workoutReducer";
 
 type Props = {
   dispatch: Dispatch<Action>;
   loading: boolean;
   registrationTime: FormInput;
+  handleErrorRefs: RefObject<(() => void)[]>;
 };
 
 const RegistrationTimeInput = ({

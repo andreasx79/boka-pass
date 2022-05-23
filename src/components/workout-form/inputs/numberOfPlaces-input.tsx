@@ -1,19 +1,38 @@
-import { FormControl, InputLabel, OutlinedInput } from "@mui/material";
-import React, { Dispatch } from "react";
-import { FormInput } from "../../../hooks/workoutForm";
+import {
+  FormControl,
+  InputLabel,
+  OutlinedInput,
+  TextField,
+} from "@mui/material";
+import React, { Dispatch, RefObject, useState } from "react";
+import { FormInput } from "../../../lib/workout-form/transformers";
 import { Action, FormInputs } from "../../../reducers/workoutReducer";
 
 type Props = {
   dispatch: Dispatch<Action>;
   loading: boolean;
   numberOfPlaces: FormInput;
+  handleErrorRefs: RefObject<(() => void)[]>;
 };
 
-const NumberOfPlacesInput = ({ dispatch, loading, numberOfPlaces }: Props) => {
+const NumberOfPlacesInput = ({
+  handleErrorRefs,
+  dispatch,
+  loading,
+  numberOfPlaces,
+}: Props) => {
+  const [error, setError] = useState(false);
+  const [message, setMessage] = useState("");
+  const handleError = () => {
+    setError(numberOfPlaces.error);
+    setMessage(numberOfPlaces.message);
+  };
+  handleErrorRefs.current?.push(handleError);
+
   return (
     <FormControl fullWidth>
-      <InputLabel htmlFor="numberOfPlaces">Deltagare</InputLabel>
-      <OutlinedInput
+      <InputLabel htmlFor="numberOfPlaces"></InputLabel>
+      <TextField
         disabled={loading}
         inputProps={{
           style: { textAlign: "center" },
@@ -29,6 +48,9 @@ const NumberOfPlacesInput = ({ dispatch, loading, numberOfPlaces }: Props) => {
             payload: e.target.value,
           })
         }
+        onBlur={handleError}
+        error={error}
+        helperText={message}
       />
     </FormControl>
   );

@@ -1,7 +1,7 @@
 import { Autocomplete, Chip, TextField } from "@mui/material";
 import React, { Dispatch, useEffect, useState } from "react";
 import { firestore } from "../../../core";
-import { FormInput } from "../../../hooks/workoutForm";
+import { FormInput } from "../../../lib/workout-form/transformers";
 import { Action, FormInputs } from "../../../reducers/workoutReducer";
 import {
   collection,
@@ -19,7 +19,6 @@ type Props = {
 };
 
 const InvitesInput = ({ dispatch, loading, invites }: Props) => {
-  console.log("asdasdas");
   const [usersLoading, setUsersLoading] = useState(false);
   const [users, setUsers] = useState([]);
   useEffect(() => {

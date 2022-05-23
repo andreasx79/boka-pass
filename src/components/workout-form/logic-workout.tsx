@@ -1,36 +1,65 @@
-import React, { useReducer, useState } from "react";
-import { WorkoutFormModel } from "../../hooks/workoutForm";
-import workoutReducer from "../../reducers/workoutReducer";
+import React, { RefObject, useReducer, useRef, useState } from "react";
+import {
+  FormInput,
+  WorkoutFormModel,
+} from "../../lib/workout-form/transformers";
+import workoutReducer, { FormInputs } from "../../reducers/workoutReducer";
 import ViewWorkout from "./view-workout";
+import { useNavigate } from "react-router-dom";
+import { Workout } from "../../providers/workouts";
+import { validateAll } from "../../lib/workout-form/validators";
 
 type Props = {
-  onSubmit: (workoutForm: WorkoutFormModel) => Promise<any>;
+  onSubmit: (workoutForm: WorkoutFormModel) => Promise<Workout>;
+  onDelete: () => Promise<any>;
   workoutForm: WorkoutFormModel;
   edit: boolean;
 };
 
 //Set up form with default values. Handle submit
-const LogicWorkout = ({ onSubmit, workoutForm, edit }: Props) => {
+const LogicWorkout = ({ onDelete, onSubmit, workoutForm, edit }: Props) => {
+  const handleErrorRefs: RefObject<(() => void)[]> = useRef(new Array());
   const [workout, dispatch] = useReducer(workoutReducer, workoutForm);
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async () => {
     setLoading(true);
-    await onSubmit(workout)
-      .then(() => {
-        console.log("Workout skapad?", workout);
-      })
-      .catch((err) => {
-        console.log("Något fel");
-        console.log(err);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+    const errors = validateAll(workout);
+    handleErrorRefs.current?.forEach((handleError) => {
+      handleError();
+    });
+    if (errors.length > 0) {
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const resWorkout = await onSubmit(workout);
+      navigate(`/workout/${resWorkout.id}`);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    setLoading(true);
+    try {
+      const res = await onDelete();
+      navigate("/");
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <ViewWorkout
+      handleErrorRefs={handleErrorRefs}
+      onDelete={handleDelete}
       onSubmit={handleSubmit}
       dispatch={dispatch}
       edit={edit}

@@ -1,7 +1,16 @@
-import { Container, Paper, Grid, Button } from "@mui/material";
-import React, { Dispatch } from "react";
+import {
+  Container,
+  Paper,
+  Grid,
+  Button,
+  CircularProgress,
+} from "@mui/material";
+import React, { Dispatch, RefObject } from "react";
 import loading from "../../core/views/loading";
-import { WorkoutFormModel } from "../../hooks/workoutForm";
+import {
+  FormInput,
+  WorkoutFormModel,
+} from "../../lib/workout-form/transformers";
 import { Action, FormInputs } from "../../reducers/workoutReducer";
 import BodyInput from "./inputs/body-input";
 
@@ -15,23 +24,35 @@ import RegistrationTimeInput from "./inputs/registrationTime-Input";
 import TimeInput from "./inputs/time-input";
 import TitleInput from "./inputs/title-input";
 import InvitesInput from "./inputs/invites-input";
+import Loading from "../../core/views/loading";
 
 type Props = {
   dispatch: Dispatch<Action>;
   onSubmit: () => void;
+  onDelete: () => void;
   workout: WorkoutFormModel;
   edit: boolean;
   loading: boolean;
+  handleErrorRefs: RefObject<(() => void)[]>;
 };
 
-const ViewWorkout = ({ dispatch, onSubmit, workout, edit, loading }: Props) => {
+const ViewWorkout = ({
+  handleErrorRefs,
+  onDelete,
+  dispatch,
+  onSubmit,
+  workout,
+  edit,
+  loading,
+}: Props) => {
   return (
     <Container maxWidth="xs" sx={{ position: "relative" }}>
       <Paper sx={{ padding: 5 }}>
-        <Header dispatch={dispatch} edit={edit} />
+        <Header onDelete={onDelete} edit={edit} />
         <Grid container spacing={2} flexDirection={"column"}>
           <Grid item>
             <TitleInput
+              handleErrorRefs={handleErrorRefs}
               title={workout[FormInputs.title]}
               dispatch={dispatch}
               loading={loading}
@@ -39,6 +60,7 @@ const ViewWorkout = ({ dispatch, onSubmit, workout, edit, loading }: Props) => {
           </Grid>
           <Grid item>
             <BodyInput
+              handleErrorRefs={handleErrorRefs}
               body={workout[FormInputs.body]}
               dispatch={dispatch}
               loading={loading}
@@ -47,6 +69,7 @@ const ViewWorkout = ({ dispatch, onSubmit, workout, edit, loading }: Props) => {
           <Grid container item spacing={2}>
             <Grid item xs={6}>
               <NumberOfPlacesInput
+                handleErrorRefs={handleErrorRefs}
                 dispatch={dispatch}
                 loading={loading}
                 numberOfPlaces={workout[FormInputs.numberOfPlaces]}
@@ -54,6 +77,7 @@ const ViewWorkout = ({ dispatch, onSubmit, workout, edit, loading }: Props) => {
             </Grid>
             <Grid item xs={6}>
               <DateInput
+                handleErrorRefs={handleErrorRefs}
                 date={workout[FormInputs.date]}
                 dispatch={dispatch}
                 loading={loading}
@@ -61,6 +85,7 @@ const ViewWorkout = ({ dispatch, onSubmit, workout, edit, loading }: Props) => {
             </Grid>
             <Grid item xs={6}>
               <TimeInput
+                handleErrorRefs={handleErrorRefs}
                 type={FormInputs.startTime}
                 dispatch={dispatch}
                 loading={loading}
@@ -70,6 +95,7 @@ const ViewWorkout = ({ dispatch, onSubmit, workout, edit, loading }: Props) => {
             </Grid>
             <Grid item xs={6}>
               <TimeInput
+                handleErrorRefs={handleErrorRefs}
                 type={FormInputs.endTime}
                 dispatch={dispatch}
                 loading={loading}
@@ -79,6 +105,7 @@ const ViewWorkout = ({ dispatch, onSubmit, workout, edit, loading }: Props) => {
             </Grid>
             <Grid item xs={6}>
               <CollectionTimeInput
+                handleErrorRefs={handleErrorRefs}
                 dispatch={dispatch}
                 loading={loading}
                 collectionTime={workout[FormInputs.collectionTime]}
@@ -86,6 +113,7 @@ const ViewWorkout = ({ dispatch, onSubmit, workout, edit, loading }: Props) => {
             </Grid>
             <Grid item xs={6}>
               <RegistrationTimeInput
+                handleErrorRefs={handleErrorRefs}
                 dispatch={dispatch}
                 loading={loading}
                 registrationTime={workout[FormInputs.registrationTime]}
@@ -94,6 +122,7 @@ const ViewWorkout = ({ dispatch, onSubmit, workout, edit, loading }: Props) => {
           </Grid>
           <Grid item>
             <LocationInput
+              handleErrorRefs={handleErrorRefs}
               dispatch={dispatch}
               loading={loading}
               location={workout[FormInputs.location]}
@@ -101,27 +130,37 @@ const ViewWorkout = ({ dispatch, onSubmit, workout, edit, loading }: Props) => {
           </Grid>
           <Grid item>
             <GearInput
+              handleErrorRefs={handleErrorRefs}
               dispatch={dispatch}
               loading={loading}
               gear={workout[FormInputs.gear]}
             />
           </Grid>
-          <Grid item>
+          {/* <Grid item>
             <InvitesInput
               dispatch={dispatch}
               loading={loading}
               invites={workout[FormInputs.invites]}
             />
-          </Grid>
+          </Grid> */}
           <Grid item container justifyContent={"space-between"}>
             <Grid item>
-              <Button variant="outlined" color="error">
+              <Button
+                disabled={loading}
+                variant="outlined"
+                color="error"
+                onClick={(e) =>
+                  dispatch({ type: FormInputs.clear, payload: null })
+                }>
                 Återställ
               </Button>
             </Grid>
             <Grid item>
-              <Button variant="outlined" onClick={(e) => onSubmit()}>
-                Spara
+              <Button
+                disabled={loading}
+                variant="outlined"
+                onClick={(e) => onSubmit()}>
+                {loading ? <CircularProgress /> : "Spara"}
               </Button>
             </Grid>
           </Grid>
