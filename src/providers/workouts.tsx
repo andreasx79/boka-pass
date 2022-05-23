@@ -78,7 +78,7 @@ export default function WorkoutsProvider({
       else
         q = query(
           collection(firestore, "/workouts"),
-          where("invites", "array-contains", user!.email)
+          //where("invites", "array-contains", user!.email)
         );
 
       setWorkouts([]);
