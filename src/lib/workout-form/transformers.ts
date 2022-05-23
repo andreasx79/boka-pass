@@ -1,6 +1,9 @@
-import { Workout } from "../providers/workouts";
-import { FormInputs, initWorkout } from "../reducers/workoutReducer";
+import { add } from "date-fns";
 import { Timestamp } from "firebase/firestore";
+
+import { User } from "../../core/providers/auth";
+import { Workout } from "../../providers/workouts";
+import { FormInputs, initWorkout } from "../../reducers/workoutReducer";
 
 export type FormInput = {
   error: boolean;
@@ -20,9 +23,21 @@ export const updateWorkout = (
   return workout;
 };
 
-export const createWorkout = (workoutForm: WorkoutFormModel): Workout => {
+export const createWorkout = (
+  workoutForm: WorkoutFormModel,
+  user: User,
+  id: string
+): Workout => {
   const workout = initWorkout;
+  workout.id = id;
   insertFormInputs(workoutForm, workout);
+  workout.admin = {
+    uid: user.uid,
+    displayName: user.displayName,
+    email: user.email,
+    phone: user.phoneNumber,
+    photoURL: user.photoURL,
+  };
   return workout;
 };
 
@@ -45,9 +60,12 @@ const insertFormInputs = (workoutForm: WorkoutFormModel, workout: Workout) => {
     .input as number;
   workout.registrationTime = workoutForm[FormInputs.registrationTime]
     .input as number;
+  workout.date = Timestamp.fromDate(workoutForm[FormInputs.date].input as Date);
 };
 
-export const getInitWorkoutFormModel = (workout?: Workout): any => {
+export const getInitWorkoutFormModel = (
+  workout?: Workout
+): WorkoutFormModel => {
   const workoutForm: any = {};
   workoutForm[FormInputs.title] = {
     error: false,
@@ -91,7 +109,7 @@ export const getInitWorkoutFormModel = (workout?: Workout): any => {
   };
   workoutForm[FormInputs.endTime] = {
     error: false,
-    input: workout?.endTime.toDate() ?? new Date(),
+    input: workout?.endTime.toDate() ?? add(new Date(), { hours: 1 }),
     message: "",
   };
   workoutForm[FormInputs.location] = {
