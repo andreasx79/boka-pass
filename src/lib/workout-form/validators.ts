@@ -8,7 +8,7 @@ export const titleValidator = (state: WorkoutFormModel) => {
   if (!title) {
     titleInput.error = true;
     titleInput.message = "Lägg till en rubrik på passet";
-  } else if (!/^[a-zA-Z 0-9]+$/.test(title)) {
+  } else if (!/^[a-öA-Ö 0-9]+$/.test(title)) {
     titleInput.error = true;
     titleInput.message = "Inga specialtecken";
   } else if (title.length > 50) {
@@ -107,7 +107,7 @@ export const startTimeValidator = (state: WorkoutFormModel) => {
 export const locationValidator = (state: WorkoutFormModel) => {
   const locationInput = state[FormInputs.location];
   const location = locationInput.input as string;
-  if (!/^[a-zA-Z 0-9]+$/.test(location)) {
+  if (!/^[a-öA-Ö 0-9]+$/.test(location)) {
     locationInput.error = true;
     locationInput.message = "Inga specialtecken";
   } else if (location.length > 150) {
@@ -123,7 +123,7 @@ export const gearValidator = (state: WorkoutFormModel) => {
   const gearInput = state[FormInputs.gear];
   const gear = gearInput.input as string[];
 
-  const specialChar = gear.find((g) => !/^[a-zA-Z 0-9]+$/.test(g));
+  const specialChar = gear.find((g) => !/^[a-öA-Ö 0-9]+$/.test(g));
   if (specialChar) {
     gearInput.error = true;
     gearInput.message = "Specialtecken i " + specialChar;
