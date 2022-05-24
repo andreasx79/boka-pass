@@ -11,7 +11,6 @@ import {
   onSnapshot,
   query,
   Timestamp,
-  where,
 } from "firebase/firestore";
 
 import { firestore } from "../core";
@@ -95,7 +94,7 @@ export default function WorkoutsProvider({
               ...doc.data(),
             } as Workout);
           });
-          const dates = workouts
+          const dates = arr
           .filter((item, index , array) => index === array.findIndex(w => FormatDate(item.date.toDate()) === FormatDate(w.date.toDate())))
           .sort((a, b) => a.date > b.date ? 1 : -1)
           .map(i => i.date.toDate())
