@@ -1,6 +1,22 @@
 import { Timestamp } from "firebase/firestore";
-import { WorkoutFormModel } from "../hooks/workoutForm";
+import { useCallback } from "react";
+import {
+  createWorkout,
+  FormInput,
+  getInitWorkoutFormModel,
+  WorkoutFormModel,
+} from "../lib/workout-form/transformers";
 import { Workout } from "../providers/workouts";
+import {
+  bodyValidator,
+  dateValidator,
+  endTimeValidator,
+  gearValidator,
+  locationValidator,
+  numberOfPlacesValidator,
+  startTimeValidator,
+  titleValidator,
+} from "../lib/workout-form/validators";
 
 export enum FormInputs {
   title = "TITLE",
@@ -49,7 +65,7 @@ export type Action = {
   payload: number | Date | string | string[] | Workout | null;
 };
 
-export default function workoutFormReducer(
+export default function UseWorkoutFormReducer(
   state: WorkoutFormModel,
   action: Action
 ): WorkoutFormModel {
@@ -57,16 +73,19 @@ export default function workoutFormReducer(
   switch (type) {
     case FormInputs.title:
       state[FormInputs.title].input = payload as string;
+      titleValidator(state);
       return {
         ...state,
       };
     case FormInputs.body:
       state[FormInputs.body].input = payload as string;
+      bodyValidator(state);
       return {
         ...state,
       };
     case FormInputs.gear:
       state[FormInputs.gear].input = payload as string[];
+      gearValidator(state);
       return {
         ...state,
       };
@@ -76,6 +95,7 @@ export default function workoutFormReducer(
         ...state,
       };
     case FormInputs.numberOfPlaces:
+      numberOfPlacesValidator(state);
       state[FormInputs.numberOfPlaces].input = payload as string;
       return {
         ...state,
@@ -84,7 +104,10 @@ export default function workoutFormReducer(
       if (!payload) {
         return state;
       }
+
       state[FormInputs.startTime].input = payload as Date;
+      startTimeValidator(state);
+
       return {
         ...state,
       };
@@ -93,6 +116,7 @@ export default function workoutFormReducer(
         return state;
       }
       state[FormInputs.endTime].input = payload as Date;
+      endTimeValidator(state);
       return {
         ...state,
       };
@@ -100,6 +124,7 @@ export default function workoutFormReducer(
       if (!payload) {
         return state;
       }
+      dateValidator(state);
       state[FormInputs.date].input = payload as Date;
       return {
         ...state,
@@ -115,15 +140,14 @@ export default function workoutFormReducer(
         ...state,
       };
     case FormInputs.location:
+      locationValidator(state);
       state[FormInputs.location].input = payload as string;
       return {
         ...state,
       };
     case FormInputs.clear:
-      return state;
+      return getInitWorkoutFormModel();
     default:
       return state;
   }
 }
-
-export const validators = () => {};

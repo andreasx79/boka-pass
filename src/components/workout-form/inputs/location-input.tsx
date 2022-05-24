@@ -1,22 +1,39 @@
-import { FormControl, InputLabel, OutlinedInput } from "@mui/material";
-import React, { Dispatch } from "react";
-import { FormInput } from "../../../hooks/workoutForm";
+import {
+  FormControl,
+  InputLabel,
+  OutlinedInput,
+  TextField,
+} from "@mui/material";
+import React, { Dispatch, RefObject, useState } from "react";
+import { FormInput } from "../../../lib/workout-form/transformers";
 import { Action, FormInputs } from "../../../reducers/workoutReducer";
 
 type Props = {
   dispatch: Dispatch<Action>;
   loading: boolean;
   location: FormInput;
+  handleErrorRefs: RefObject<(() => void)[]>;
 };
 
-const LocationInput = ({ dispatch, loading, location }: Props) => {
+const LocationInput = ({
+  handleErrorRefs,
+  dispatch,
+  loading,
+  location,
+}: Props) => {
+  const [error, setError] = useState(false);
+  const [message, setMessage] = useState("");
+  const handleError = () => {
+    setError(location.error);
+    setMessage(location.message);
+  };
+  handleErrorRefs.current?.push(handleError);
+
   return (
     <FormControl fullWidth variant="outlined">
-      <InputLabel htmlFor="location" error={false}>
-        Plats
-      </InputLabel>
-
-      <OutlinedInput
+      <InputLabel htmlFor="location" error={false}></InputLabel>
+      <TextField
+        variant="outlined"
         id="location"
         label="plats"
         value={location.input}
@@ -25,7 +42,8 @@ const LocationInput = ({ dispatch, loading, location }: Props) => {
           dispatch({ type: FormInputs.location, payload: e.target.value })
         }
         disabled={loading}
-        error={false}
+        error={error}
+        helperText={message}
       />
     </FormControl>
   );
