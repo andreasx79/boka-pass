@@ -65,11 +65,11 @@ function parseMonth(month: number) {
   }
 }
 
-export function formatDateFull(date: Date) {
+export function FormatDateFull(date: Date) {
   return `${parseDay(date.getDay())} ${date.getDay()} ${parseMonth(date.getDay())} ${date.getFullYear()}`
 }
 
-export function formatDate(date: Date) {
+export function FormatDate(date: Date) {
   const y = date.getFullYear()
   const m = date.getMonth() < 10 
       ? `0${date.getMonth() + 1}` 
@@ -81,7 +81,7 @@ export function formatDate(date: Date) {
       return `${y}-${m}-${d}`
 }
 
-export function getTimeFromDate(date: Date) {
+export function GetTimeFromDate(date: Date) {
   return `${date.getHours()}:${date.getMinutes()}`
 }
 

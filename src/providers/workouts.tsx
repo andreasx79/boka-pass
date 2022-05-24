@@ -16,7 +16,7 @@ import {
 
 import { firestore } from "../core";
 import { useAuth } from "../core/providers/auth";
-import { formatDate } from "../hooks/timestamp";
+import { FormatDate } from "../hooks/timestamp";
 
 interface WorkoutsContext {
   loading: boolean;
@@ -96,7 +96,7 @@ export default function WorkoutsProvider({
             } as Workout);
           });
           const dates = workouts
-          .filter((item, index , array) => index === array.findIndex(w => formatDate(item.date.toDate()) === formatDate(w.date.toDate())))
+          .filter((item, index , array) => index === array.findIndex(w => FormatDate(item.date.toDate()) === FormatDate(w.date.toDate())))
           .sort((a, b) => a.date > b.date ? 1 : -1)
           .map(i => i.date.toDate())
           setWorkouts(arr);

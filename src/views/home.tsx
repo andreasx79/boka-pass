@@ -11,7 +11,7 @@ import { useAuth } from '../core/providers/auth'
 import { useWorkouts } from '../providers/workouts'
 import HomeAdd from '../components/home-add'
 import cygni from '../assets/cygni-website-logo.png'
-import { formatDate, formatDateFull } from '../hooks/timestamp'
+import { FormatDate, FormatDateFull } from '../hooks/timestamp'
 
 export default function Home() {
   const { admin } = useAuth()
@@ -45,9 +45,9 @@ export default function Home() {
         }}>
         { workoutDates.map((wDate, key) => (
          <Grid key={key} container spacing={1} justifyContent="flex-start">
-          <Grid item xs={12}><h3>{formatDateFull(wDate)}</h3> </Grid>
+          <Grid item xs={12}><h3>{FormatDateFull(wDate)}</h3> </Grid>
            { workouts
-          .filter(w => formatDate(w.date.toDate()) === formatDate(wDate))
+          .filter(w => FormatDate(w.date.toDate()) === FormatDate(wDate))
           .sort((a, b) => a.date > b.date ? 1 : -1).map((workout, key) => ( 
           <Grid key={key} item xs={12} sm={6}>
             <HomeWorkout workout={workout} />

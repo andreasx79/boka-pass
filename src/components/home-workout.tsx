@@ -29,7 +29,7 @@ import {
   Typography
 } from "@mui/material"
 
-import useTimestamp, { getTimeFromDate } from '../hooks/timestamp'
+import useTimestamp, { GetTimeFromDate } from '../hooks/timestamp'
 import { Workout } from "../providers/workouts"
 import { useAuth } from "../core/providers/auth"
 import { firestore } from "../core/"
@@ -123,7 +123,7 @@ export default function HomeWorkout({
           )
         )}
         title={<Typography sx={{fontWeight: 'bold', fontSize: '1rem'}}>{title}</Typography>}
-        subheader={<Typography sx={{fontWeight: 'bold', fontSize: '1rem'}}>Kl: {getTimeFromDate(startTime.toDate())}-{getTimeFromDate(endTime.toDate())}</Typography>}
+        subheader={<Typography sx={{fontWeight: 'bold', fontSize: '1rem'}}>Kl: {GetTimeFromDate(startTime.toDate())}-{GetTimeFromDate(endTime.toDate())}</Typography>}
         action={
           admin && user!.uid === uid ? (
             <IconButton 
