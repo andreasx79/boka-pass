@@ -6,8 +6,6 @@ import {
   DialogActions,
   DialogContent,
   DialogContentText,
-  DialogTitle,
-  Grid,
   IconButton,
   Typography,
 } from "@mui/material";
@@ -68,7 +66,7 @@ const Header = ({ edit, onDelete }: Props) => {
           <Button onClick={handleClose} autoFocus>
             Ångra
           </Button>
-          <Button onClick={() => onDelete()}>Ta bort</Button>
+          <Button>Ta bort</Button>
         </DialogActions>
       </Dialog>
     </Box>
