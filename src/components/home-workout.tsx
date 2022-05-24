@@ -29,7 +29,7 @@ import {
   Typography
 } from "@mui/material"
 
-import useTimestamp from '../hooks/timestamp'
+import useTimestamp, { getTimeFromDate } from '../hooks/timestamp'
 import { Workout } from "../providers/workouts"
 import { useAuth } from "../core/providers/auth"
 import { firestore } from "../core/"
@@ -42,7 +42,8 @@ export default function HomeWorkout({
     createdAt, 
     updatedAt,
     body,
-    date,
+    startTime,
+    endTime,
     participantsCount,
     participantsList,
     numberOfPlaces,
@@ -58,7 +59,6 @@ export default function HomeWorkout({
   const [check, setCheck] = useState(false)
   const [open, setOpen] = useState(false)
   const [partArr, setPartArr] = useState<string[]>([])
-  const d = useTimestamp(date)
   const c = useTimestamp(createdAt)
   const u = useTimestamp(updatedAt)
 
@@ -97,7 +97,7 @@ export default function HomeWorkout({
   }, [participantsList])
 
   return (
-    <Card>
+    <Card >
       <CardHeader
         avatar={!admin && (
           partArr.includes(user!.uid) ? (
@@ -122,8 +122,8 @@ export default function HomeWorkout({
             )
           )
         )}
-        title={title}
-        subheader={`${d.day.name} ${d.day.number} ${d.month.name} ${d.year.long}`}
+        title={<Typography sx={{fontWeight: 'bold', fontSize: '1rem'}}>{title}</Typography>}
+        subheader={<Typography sx={{fontWeight: 'bold', fontSize: '1rem'}}>Kl: {getTimeFromDate(startTime.toDate())}-{getTimeFromDate(endTime.toDate())}</Typography>}
         action={
           admin && user!.uid === uid ? (
             <IconButton 
@@ -148,7 +148,6 @@ export default function HomeWorkout({
         <Typography variant="body1">
           {body}
         </Typography>
-
         <Box sx={{ display: 'flex', alignItems: 'center' }} mt={body && 1}>
           <Avatar sx={{ width: 24, height: 24 }} alt={displayName} src={photoURL} />
           <Typography variant="body2" ml={1}>
