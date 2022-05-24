@@ -16,11 +16,13 @@ import {
 
 import { firestore } from "../core";
 import { useAuth } from "../core/providers/auth";
+import { FormatDate } from "../hooks/timestamp";
 
 interface WorkoutsContext {
   loading: boolean;
   error: string | null;
   workouts: Workout[];
+  workoutDates: Date[];
 }
 
 export type Participant = {
@@ -67,6 +69,7 @@ export default function WorkoutsProvider({
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [workouts, setWorkouts] = useState<Workout[]>([]);
+  const [workoutDates, setWorkoutDates] = useState<Date[]>([])
 
   useEffect(() => {
     let unsub: Unsubscribe;
@@ -92,8 +95,13 @@ export default function WorkoutsProvider({
               ...doc.data(),
             } as Workout);
           });
+          const dates = workouts
+          .filter((item, index , array) => index === array.findIndex(w => FormatDate(item.date.toDate()) === FormatDate(w.date.toDate())))
+          .sort((a, b) => a.date > b.date ? 1 : -1)
+          .map(i => i.date.toDate())
           setWorkouts(arr);
           setLoading(false);
+          setWorkoutDates(dates)
         },
         (error) => {
           setLoading(false);
@@ -115,6 +123,7 @@ export default function WorkoutsProvider({
         loading,
         error,
         workouts,
+        workoutDates,
       }}>
       {children}
     </Workouts.Provider>
