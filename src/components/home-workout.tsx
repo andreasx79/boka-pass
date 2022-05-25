@@ -88,6 +88,21 @@ export default function HomeWorkout({
       })
   }
 
+  function getTimeSpan() {
+    let s = GetTimeFromDate(startTime.toDate())
+    const e = GetTimeFromDate(endTime.toDate())
+    const startSplit= s.split(':')
+    const endSplit= e.split(':')
+    const zero = '0'
+
+    if (startSplit[0].length === 1) startSplit[0] = zero.concat(startSplit[0])
+    if (startSplit[1].length === 1) startSplit[1] = zero.concat(startSplit[1])
+    if (endSplit[0].length === 1) endSplit[0] = zero.concat(endSplit[0])
+    if (endSplit[1].length === 1) endSplit[1] = zero.concat(endSplit[1])
+
+    return `Kl ${startSplit[0]}:${startSplit[1]}-${endSplit[0]}:${endSplit[1]}`
+  }
+
   useEffect(() => {
     const arr = participantsList.map(({ uid }) => uid)
     setPartArr(arr)
@@ -123,7 +138,7 @@ export default function HomeWorkout({
           )
         )}
         title={<Typography sx={{fontWeight: 'bold', fontSize: '1rem'}}>{title}</Typography>}
-        subheader={<Typography sx={{fontWeight: 'bold', fontSize: '1rem'}}>Kl: {GetTimeFromDate(startTime.toDate())}-{GetTimeFromDate(endTime.toDate())}</Typography>}
+        subheader={<Typography sx={{fontWeight: 'bold', fontSize: '1rem'}}>{getTimeSpan()}</Typography>}
         action={
           admin && user!.uid === uid ? (
             <IconButton 
