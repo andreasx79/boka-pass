@@ -66,7 +66,7 @@ function parseMonth(month: number) {
 }
 
 export function FormatDateFull(date: Date) {
-  return `${parseDay(date.getDay())} ${date.getDay()} ${parseMonth(date.getDay())} ${date.getFullYear()}`
+  return `${parseDay(date.getDay())} ${date.getDate()} ${parseMonth(date.getDay())} ${date.getFullYear()}`
 }
 
 export function FormatDate(date: Date) {
