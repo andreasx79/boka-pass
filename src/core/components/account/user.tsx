@@ -22,13 +22,15 @@ import {
   ListSubheader, 
   TextField 
 } from '@mui/material'
-import { doc, updateDoc } from 'firebase/firestore'
+import { doc, getDoc, updateDoc } from 'firebase/firestore'
 
 import { firestore } from '../..'
 import { useAuth } from '../../providers/auth'
 
 export default function AccountUser() {
   const { user } = useAuth()
+  const [displayName, setDisplayName] = useState(user?.displayName);
+  const [phoneNumber, setPhoneNumber] = useState(user?.phoneNumber);
   const [loading, setLoading] = useState(false)
   const [dialog, set] = useState({
     open: false,
@@ -43,7 +45,7 @@ export default function AccountUser() {
         open: true,
         type,
         label: 'Ditt fullständiga namn',
-        value: user!.displayName
+        value: displayName!
       })
 
     if (type === 'phone')
@@ -51,7 +53,7 @@ export default function AccountUser() {
         open: true,
         type,
         label: 'Ditt telefon nummer',
-        value: user!.phoneNumber
+        value: phoneNumber!
       })
   }
 
@@ -65,10 +67,16 @@ export default function AccountUser() {
   const handleSave = async () => {
     setLoading(true)
     const docRef = doc(firestore, 'users', user!.uid)
-    if (dialog.type === 'name')
-      await updateDoc(docRef, { displayName: dialog.value })
-    if (dialog.type === 'phone')
-      await updateDoc(docRef, { phoneNumber: dialog.value })
+
+    if (dialog.type === 'name') {
+      setDisplayName(dialog.value);
+      await updateDoc(docRef, { displayName: dialog.value });
+    }
+    if (dialog.type === 'phone') {
+      setPhoneNumber(dialog.value);
+      await updateDoc(docRef, { phoneNumber: dialog.value });
+    }
+
     setLoading(false)
     handleClose()
   }
@@ -96,7 +104,8 @@ export default function AccountUser() {
             <Abc />
           </ListItemIcon>
           <ListItemText
-            primary={user!.displayName ? user!.displayName : 'En angett'}
+            primary={displayName}
+            secondary={!displayName && "Ej angett"}
           />
         </ListItem>
 
@@ -111,8 +120,8 @@ export default function AccountUser() {
             <Phone />
           </ListItemIcon>
           <ListItemText
-            primary={user!.phoneNumber && user!.phoneNumber}
-            secondary={!user!.phoneNumber && 'Ej angett'}
+            primary={phoneNumber}
+            secondary={!phoneNumber && "Ej angett"}
           />
         </ListItem>
       </List>
