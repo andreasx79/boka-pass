@@ -4,10 +4,19 @@ import { Timestamp } from "firebase/firestore";
 import { User } from "../../core/providers/auth";
 import { Workout } from "../../providers/workouts";
 import { FormInputs, initWorkout } from "../../reducers/workoutReducer";
+import { PublicUser } from "../../providers/users";
+
+export type InputTypes =
+  | number
+  | Date
+  | string
+  | string[]
+  | PublicUser[]
+  | null;
 
 export type FormInput = {
   error: boolean;
-  input: number | Date | string | string[] | null;
+  input: InputTypes;
   message: string;
 };
 
@@ -45,6 +54,7 @@ const insertFormInputs = (workoutForm: WorkoutFormModel, workout: Workout) => {
   workout.title = workoutForm[FormInputs.title].input as string;
   workout.body = workoutForm[FormInputs.body].input as string;
   workout.gear = workoutForm[FormInputs.gear].input as string[];
+  workout.coaches = workoutForm[FormInputs.coaches].input as PublicUser[];
   workout.numberOfPlaces = workoutForm[FormInputs.numberOfPlaces]
     .input as number;
   workout.participantsCount = workoutForm[FormInputs.participantsCount]
@@ -82,9 +92,9 @@ export const getInitWorkoutFormModel = (
     input: workout?.gear ?? [],
     message: "",
   };
-  workoutForm[FormInputs.invites] = {
+  workoutForm[FormInputs.coaches] = {
     error: false,
-    input: workout?.invites ?? [],
+    input: workout?.coaches ?? [],
     message: "",
   };
   workoutForm[FormInputs.date] = {

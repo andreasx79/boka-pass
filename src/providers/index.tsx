@@ -4,13 +4,14 @@ import AdapterDateFns from "@mui/lab/AdapterDateFns";
 
 import CoreProviders from "../core";
 import WorkoutsProvider from "./workouts";
+import UsersProvider from "./users";
 
 export default function Providers({ children }: { children: ReactNode }) {
   return (
     <CoreProviders>
       <LocalizationProvider dateAdapter={AdapterDateFns}>
         <WorkoutsProvider>
-          {children}
+          <UsersProvider>{children}</UsersProvider>
         </WorkoutsProvider>
       </LocalizationProvider>
     </CoreProviders>

@@ -6,16 +6,12 @@ import {
   useState,
 } from "react";
 import { Unsubscribe } from "firebase/auth";
-import {
-  collection,
-  onSnapshot,
-  query,
-  Timestamp,
-} from "firebase/firestore";
+import { collection, onSnapshot, query, Timestamp } from "firebase/firestore";
 
 import { firestore } from "../core";
 import { useAuth } from "../core/providers/auth";
 import { FormatDate } from "../hooks/timestamp";
+import { PublicUser } from "./users";
 
 interface WorkoutsContext {
   loading: boolean;
@@ -53,7 +49,7 @@ export interface Workout {
   numberOfPlaces: number;
   participantsCount: number;
   participantsList: Participant[];
-  invites: string[];
+  coaches: PublicUser[];
   title: string;
 }
 
@@ -68,7 +64,7 @@ export default function WorkoutsProvider({
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [workouts, setWorkouts] = useState<Workout[]>([]);
-  const [workoutDates, setWorkoutDates] = useState<Date[]>([])
+  const [workoutDates, setWorkoutDates] = useState<Date[]>([]);
 
   useEffect(() => {
     let unsub: Unsubscribe;
@@ -79,7 +75,7 @@ export default function WorkoutsProvider({
       if (admin) q = collection(firestore, "/workouts");
       else
         q = query(
-          collection(firestore, "/workouts"),
+          collection(firestore, "/workouts")
           //where("invites", "array-contains", user!.email)
         );
 
@@ -95,12 +91,20 @@ export default function WorkoutsProvider({
             } as Workout);
           });
           const dates = arr
-          .filter((item, index , array) => index === array.findIndex(w => FormatDate(item.date.toDate()) === FormatDate(w.date.toDate())))
-          .sort((a, b) => a.date > b.date ? 1 : -1)
-          .map(i => i.date.toDate())
+            .filter(
+              (item, index, array) =>
+                index ===
+                array.findIndex(
+                  (w) =>
+                    FormatDate(item.date.toDate()) ===
+                    FormatDate(w.date.toDate())
+                )
+            )
+            .sort((a, b) => (a.date > b.date ? 1 : -1))
+            .map((i) => i.date.toDate());
           setWorkouts(arr);
           setLoading(false);
-          setWorkoutDates(dates)
+          setWorkoutDates(dates);
         },
         (error) => {
           setLoading(false);
@@ -123,7 +127,8 @@ export default function WorkoutsProvider({
         error,
         workouts,
         workoutDates,
-      }}>
+      }}
+    >
       {children}
     </Workouts.Provider>
   );

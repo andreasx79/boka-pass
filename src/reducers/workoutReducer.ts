@@ -4,6 +4,7 @@ import {
   createWorkout,
   FormInput,
   getInitWorkoutFormModel,
+  InputTypes,
   WorkoutFormModel,
 } from "../lib/workout-form/transformers";
 import { Workout } from "../providers/workouts";
@@ -17,6 +18,8 @@ import {
   startTimeValidator,
   titleValidator,
 } from "../lib/workout-form/validators";
+import { User } from "firebase/auth";
+import { PublicUser } from "../providers/users";
 
 export enum FormInputs {
   title = "TITLE",
@@ -31,7 +34,7 @@ export enum FormInputs {
   collectionTime = "COLLECTIONTIME",
   registrationTime = "REGISTRATIONTIME",
   clear = "CLEAR",
-  invites = "INVITES",
+  coaches = "COACHES",
 }
 
 export const initWorkout: Workout = {
@@ -48,7 +51,7 @@ export const initWorkout: Workout = {
   numberOfPlaces: 0,
   participantsCount: 0,
   participantsList: [],
-  invites: [],
+  coaches: [],
   title: "",
   createdAt: Timestamp.now(),
   updatedAt: Timestamp.now(),
@@ -62,7 +65,7 @@ export const initWorkout: Workout = {
 
 export type Action = {
   type: FormInputs;
-  payload: number | Date | string | string[] | Workout | null;
+  payload: InputTypes;
 };
 
 export default function UseWorkoutFormReducer(
@@ -89,8 +92,8 @@ export default function UseWorkoutFormReducer(
       return {
         ...state,
       };
-    case FormInputs.invites:
-      state[FormInputs.invites].input = payload as string[];
+    case FormInputs.coaches:
+      state[FormInputs.coaches].input = payload as PublicUser[];
       return {
         ...state,
       };

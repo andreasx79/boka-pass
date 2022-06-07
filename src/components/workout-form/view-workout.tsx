@@ -23,7 +23,7 @@ import NumberOfPlacesInput from "./inputs/numberOfPlaces-input";
 import RegistrationTimeInput from "./inputs/registrationTime-Input";
 import TimeInput from "./inputs/time-input";
 import TitleInput from "./inputs/title-input";
-import InvitesInput from "./inputs/invites-input";
+import CoachInput from "./inputs/coaches-input";
 import Loading from "../../core/views/loading";
 
 type Props = {
@@ -136,13 +136,15 @@ const ViewWorkout = ({
               gear={workout[FormInputs.gear]}
             />
           </Grid>
-          {/* <Grid item>
-            <InvitesInput
-              dispatch={dispatch}
-              loading={loading}
-              invites={workout[FormInputs.invites]}
-            />
-          </Grid> */}
+          {
+            <Grid item>
+              <CoachInput
+                dispatch={dispatch}
+                loading={loading}
+                coaches={workout[FormInputs.coaches]}
+              />
+            </Grid>
+          }
           <Grid item container justifyContent={"space-between"}>
             <Grid item>
               <Button
@@ -151,7 +153,8 @@ const ViewWorkout = ({
                 color="error"
                 onClick={(e) =>
                   dispatch({ type: FormInputs.clear, payload: null })
-                }>
+                }
+              >
                 Återställ
               </Button>
             </Grid>
@@ -159,7 +162,8 @@ const ViewWorkout = ({
               <Button
                 disabled={loading}
                 variant="outlined"
-                onClick={(e) => onSubmit()}>
+                onClick={(e) => onSubmit()}
+              >
                 {loading ? <CircularProgress /> : "Spara"}
               </Button>
             </Grid>
