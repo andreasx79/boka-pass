@@ -24,6 +24,7 @@ import Register from '../core/views/register'
 import Account from '../core/views/account'
 import Home from './home'
 import Workout from './workout'
+import WorkoutDetails from '../views/workout-details'
 
 const routes: { 
   path: string 
@@ -50,6 +51,7 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/forgot" element={<Forgot />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/workouts/:id" element={<WorkoutDetails/>} />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
 
@@ -61,6 +63,7 @@ export default function App() {
       <Route path="/workout" element={<Workout />} />
       <Route path="/workout/:id" element={<Workout />} />
       <Route path="/account" element={<Account />} />
+      <Route path="/workouts/:id" element={<WorkoutDetails />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
 

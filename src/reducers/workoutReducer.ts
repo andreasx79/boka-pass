@@ -20,6 +20,7 @@ import {
 
 export enum FormInputs {
   title = "TITLE",
+  type = "TYPE",
   body = "BODY",
   gear = "GEAR",
   date = "DATE",
@@ -43,6 +44,7 @@ export const initWorkout: Workout = {
     phone: "",
     photoURL: "",
   },
+  type: "circletraining",
   body: "",
   gear: [],
   numberOfPlaces: 0,
@@ -71,9 +73,13 @@ export default function UseWorkoutFormReducer(
 ): WorkoutFormModel {
   const { type, payload } = action;
   switch (type) {
+    case FormInputs.type:
+      state[FormInputs.type].input = payload as string;
+      return {
+        ...state,
+      };
     case FormInputs.title:
       state[FormInputs.title].input = payload as string;
-      titleValidator(state);
       return {
         ...state,
       };

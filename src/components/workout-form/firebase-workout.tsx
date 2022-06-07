@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth, User } from "../../core/providers/auth";
-import { useWorkouts, Workout } from "../../providers/workouts";
+import { Workout } from "../../providers/workouts";
 import LogicWorkout from "./logic-workout";
 
 import {
@@ -14,14 +14,12 @@ import {
   collection,
   deleteDoc,
   doc,
-  DocumentData,
   DocumentReference,
   getDoc,
   setDoc,
 } from "firebase/firestore";
 import { firestore } from "../../core";
 import Loading from "../../core/views/loading";
-import { CollectionsBookmarkOutlined } from "@mui/icons-material";
 
 type Props = {};
 
@@ -44,7 +42,7 @@ const FirebaseWorkout = (props: Props) => {
         );
         const workoutDoc = await getDoc(workoutReference);
         const workout: Workout = workoutDoc.data() as Workout;
-        if (workout && workout.id === id && workout.admin.uid === user?.uid) {
+        if (workout && workout.id === id) {
           setEdit(true);
           setInitWorkout(workout);
         } else {

@@ -3,9 +3,9 @@ import { FormInputs } from "../../reducers/workoutReducer";
 import { WorkoutFormModel } from "./transformers";
 
 export const titleValidator = (state: WorkoutFormModel) => {
-  const titleInput = state[FormInputs.title];
+  const titleInput = state[FormInputs.type];
   const title = titleInput.input as string;
-  if (!title) {
+  /* if (!title) {
     titleInput.error = true;
     titleInput.message = "Lägg till en rubrik på passet";
   } else if (!/^[a-öA-Ö 0-9]+$/.test(title)) {
@@ -17,7 +17,7 @@ export const titleValidator = (state: WorkoutFormModel) => {
   } else {
     titleInput.error = false;
     titleInput.message = "";
-  }
+  } */
 };
 
 export const bodyValidator = (state: WorkoutFormModel) => {

@@ -25,6 +25,9 @@ import TimeInput from "./inputs/time-input";
 import TitleInput from "./inputs/title-input";
 import InvitesInput from "./inputs/invites-input";
 import Loading from "../../core/views/loading";
+import AppHeader from "../app-header";
+import { useParams } from "react-router-dom";
+import { useWorkouts } from "../../providers/workouts";
 
 type Props = {
   dispatch: Dispatch<Action>;
@@ -45,14 +48,13 @@ const ViewWorkout = ({
   edit,
   loading,
 }: Props) => {
+
   return (
     <Container maxWidth="xs" sx={{ position: "relative" }}>
-      <Paper sx={{ padding: 5 }}>
-        <Header onDelete={onDelete} edit={edit} />
+        <Header onDelete={onDelete} edit={edit}/> 
         <Grid container spacing={2} flexDirection={"column"}>
           <Grid item>
             <TitleInput
-              handleErrorRefs={handleErrorRefs}
               title={workout[FormInputs.title]}
               dispatch={dispatch}
               loading={loading}
@@ -165,7 +167,6 @@ const ViewWorkout = ({
             </Grid>
           </Grid>
         </Grid>
-      </Paper>
     </Container>
   );
 };

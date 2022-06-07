@@ -1,4 +1,4 @@
-import { ArrowBack, Clear, Delete } from "@mui/icons-material";
+import { ArrowBack, Delete } from "@mui/icons-material";
 import {
   Box,
   Button,
@@ -9,8 +9,9 @@ import {
   IconButton,
   Typography,
 } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, useParams } from "react-router-dom";
 import React, { useState } from "react";
+import { useWorkouts } from "../../providers/workouts";
 
 type Props = {
   edit: boolean;
@@ -25,6 +26,10 @@ const Header = ({ edit, onDelete }: Props) => {
   const handleClose = () => {
     setOpen(false);
   };
+
+  const { workouts } = useWorkouts();
+  const { id } = useParams();
+  const [workout] = workouts.filter((w) => w.id === id).map((w, key) => w);
 
   return (
     <Box minWidth={100} textAlign="center" paddingBottom={3}>
@@ -41,7 +46,7 @@ const Header = ({ edit, onDelete }: Props) => {
         {edit ? "Redigera pass" : "Skapa pass"}
       </Typography>
 
-      {edit ? (
+      {edit && workout.participantsCount<=0 ? (
         <IconButton
           onClick={() => handleOpen()}
           aria-label="delete"

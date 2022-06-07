@@ -42,7 +42,7 @@ export const createWorkout = (
 };
 
 const insertFormInputs = (workoutForm: WorkoutFormModel, workout: Workout) => {
-  workout.title = workoutForm[FormInputs.title].input as string;
+  workout.type = workoutForm[FormInputs.type].input as 'buildandburn' | 'bodypump' | 'circletraining' | 'gym' | 'opengym' | 'running' | 'spinning';
   workout.body = workoutForm[FormInputs.body].input as string;
   workout.gear = workoutForm[FormInputs.gear].input as string[];
   workout.numberOfPlaces = workoutForm[FormInputs.numberOfPlaces]

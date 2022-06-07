@@ -69,6 +69,10 @@ export function FormatDateFull(date: Date) {
   return `${parseDay(date.getDay())} ${date.getDate()} ${parseMonth(date.getMonth())} ${date.getFullYear()}`
 }
 
+export function FormatDateShort(date: Date) {
+  return `${parseDay(date.getDay())} ${date.getDate()} ${parseMonth(date.getMonth())}`
+}
+
 export function FormatDate(date: Date) {
   const y = date.getFullYear()
   const m = date.getMonth() < 10 
@@ -79,6 +83,21 @@ export function FormatDate(date: Date) {
       : date.getDate()
 
       return `${y}-${m}-${d}`
+}
+
+export function GetTimeSpan(startTime: Timestamp, endTime: Timestamp) {
+  let s = GetTimeFromDate(startTime.toDate())
+  const e = GetTimeFromDate(endTime.toDate())
+  const startSplit= s.split(':')
+  const endSplit= e.split(':')
+  const zero = '0'
+
+  if (startSplit[0].length === 1) startSplit[0] = zero.concat(startSplit[0])
+  if (startSplit[1].length === 1) startSplit[1] = zero.concat(startSplit[1])
+  if (endSplit[0].length === 1) endSplit[0] = zero.concat(endSplit[0])
+  if (endSplit[1].length === 1) endSplit[1] = zero.concat(endSplit[1])
+
+  return `${startSplit[0]}:${startSplit[1]}-${endSplit[0]}:${endSplit[1]}`
 }
 
 export function GetTimeFromDate(date: Date) {
