@@ -81,7 +81,6 @@ export default function WorkoutsProvider({
       else
         q = query(
           collection(firestore, "/workouts"),
-          //where("invites", "array-contains", user!.email)
         );
 
       setWorkouts([]);
@@ -96,7 +95,7 @@ export default function WorkoutsProvider({
             } as Workout);
           });
           const dates = arr
-          .filter((item, index , array) => index === array.findIndex(w => FormatDate(item.date.toDate()) === FormatDate(w.date.toDate()) ))
+          .filter((item, index , array) => index === array.findIndex(w => FormatDate(item.date.toDate()) === FormatDate(w.date.toDate()) && w.date.toDate()> new Date()))
           .sort((a, b) => a.date > b.date ? 1 : -1)
           .map(i => i.date.toDate())
           setWorkouts(arr);
