@@ -1,6 +1,5 @@
 import { add } from "date-fns";
 import { Timestamp } from "firebase/firestore";
-
 import { User } from "../../core/providers/auth";
 import { Workout } from "../../providers/workouts";
 import { FormInputs, initWorkout } from "../../reducers/workoutReducer";
@@ -48,6 +47,18 @@ export const createWorkout = (
     photoURL: user.photoURL,
   };
   return workout;
+};
+
+export const createDate = (date: Date, time: Date) => {
+  return new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate(),
+    time.getHours(),
+    time.getMinutes(),
+    time.getSeconds(),
+    time.getMilliseconds()
+  );
 };
 
 const insertFormInputs = (workoutForm: WorkoutFormModel, workout: Workout) => {

@@ -1,8 +1,6 @@
 import { Timestamp } from "firebase/firestore";
-import { useCallback } from "react";
 import {
-  createWorkout,
-  FormInput,
+  createDate,
   getInitWorkoutFormModel,
   InputTypes,
   WorkoutFormModel,
@@ -18,7 +16,6 @@ import {
   startTimeValidator,
   titleValidator,
 } from "../lib/workout-form/validators";
-import { User } from "firebase/auth";
 import { PublicUser } from "../providers/users";
 
 export enum FormInputs {
@@ -106,29 +103,45 @@ export default function UseWorkoutFormReducer(
     case FormInputs.startTime:
       if (!payload) {
         return state;
+      } else {
+        const startTime = payload as Date;
+        state[FormInputs.startTime].input = startTime;
+        startTimeValidator(state);
+        endTimeValidator(state);
+
+        return {
+          ...state,
+        };
       }
-
-      state[FormInputs.startTime].input = payload as Date;
-      startTimeValidator(state);
-
-      return {
-        ...state,
-      };
     case FormInputs.endTime:
       if (!payload) {
         return state;
+      } else {
+        const endTime = payload as Date;
+        state[FormInputs.endTime].input = endTime;
+        startTimeValidator(state);
+        endTimeValidator(state);
+        return {
+          ...state,
+        };
       }
-      state[FormInputs.endTime].input = payload as Date;
-      endTimeValidator(state);
-      return {
-        ...state,
-      };
     case FormInputs.date:
       if (!payload) {
         return state;
       }
+      const date = payload as Date;
       dateValidator(state);
-      state[FormInputs.date].input = payload as Date;
+      const updatedDateStartTime = createDate(
+        date,
+        state[FormInputs.startTime].input as Date
+      );
+      const updatedDateEndTime = createDate(
+        date,
+        state[FormInputs.endTime].input as Date
+      );
+      state[FormInputs.startTime].input = updatedDateStartTime;
+      state[FormInputs.endTime].input = updatedDateEndTime;
+      state[FormInputs.date].input = date;
       return {
         ...state,
       };
