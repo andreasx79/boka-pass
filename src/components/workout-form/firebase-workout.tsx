@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth, User } from "../../core/providers/auth";
 import { Workout } from "../../providers/workouts";
@@ -52,7 +52,7 @@ const FirebaseWorkout = (props: Props) => {
       setLoading(false);
     };
     findWorkout();
-  }, [edit]);
+  }, [edit, id, navigate]);
 
   const handleSubmit = async (workoutForm: WorkoutFormModel) => {
     let workout: Workout;

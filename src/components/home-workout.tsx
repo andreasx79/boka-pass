@@ -1,42 +1,26 @@
 import { useEffect, useState } from 'react'
 import { deleteDoc, doc, setDoc, Timestamp } from 'firebase/firestore'
 import { Link as RouterLink } from 'react-router-dom'
-import { 
-  Check, 
-  NotInterested, 
-  People, 
-  QuestionMark 
-} from '@mui/icons-material'
-import {
-  Avatar,
-  Box,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CircularProgress,
-  colors,
-  IconButton,
-  Typography
-} from '@mui/material'
-
+import { Check, NotInterested, People, QuestionMark } from '@mui/icons-material'
+import { Avatar, Box, Button, Card, CardContent, CardHeader, CircularProgress, colors, IconButton,Typography} from '@mui/material'
 import { GetTimeFromDate } from '../hooks/timestamp'
 import { Workout } from '../providers/workouts'
 import { useAuth } from '../core/providers/auth'
 import { firestore } from '../core/'
+import { SetWorkoutHeader } from './app-header'
 
 
 export default function HomeWorkout({
   workout: {
     id,
-    title,
+    type,
     body,
     startTime,
     endTime,
     participantsCount,
     participantsList,
     numberOfPlaces,
-    admin: { uid, displayName, photoURL },
+    registrationTime,
   },
 }: {
   workout: Workout;
@@ -47,16 +31,6 @@ export default function HomeWorkout({
   const [partArr, setPartArr] = useState<string[]>([]);
 
   const handleCheck = async () => {
-    /* const { data, error, loading} = useHook({
-      path: '/users',
-      where: [
-        ['uid', '==', '123'],
-        ['public', '==', 'true']
-      ],
-      orderBy: [
-        ['uid', 'asc']
-      ]
-    }) */
 
     setLoading(true);
     const docRef = doc(firestore, "workouts", id, "participants", user!.uid);
@@ -68,8 +42,8 @@ export default function HomeWorkout({
         email: user!.email,
         phone: user!.phoneNumber,
         createdAt: Timestamp.now(),
-      });
-  };
+      })
+  }
 
   function getTimeSpan() {
     let s = GetTimeFromDate(startTime.toDate());
@@ -83,7 +57,7 @@ export default function HomeWorkout({
     if (endSplit[0].length === 1) endSplit[0] = zero.concat(endSplit[0]);
     if (endSplit[1].length === 1) endSplit[1] = zero.concat(endSplit[1]);
 
-    return `${startSplit[0]}:${startSplit[1]}-${endSplit[0]}:${endSplit[1]}`;
+    return `${startSplit[0]}:${startSplit[1]}-${endSplit[0]}:${endSplit[1]}`
   }
 
   useEffect(() => {
@@ -93,7 +67,7 @@ export default function HomeWorkout({
     setLoading(false);
     // eslint-disable-next-line
   }, [participantsList]);
-
+  
   return (
     <Card>
       <CardHeader
@@ -120,7 +94,7 @@ export default function HomeWorkout({
         }
         title={
           <Typography sx={{ fontWeight: "bold", fontSize: "1rem" }}>
-            {title}
+            {SetWorkoutHeader(type)}
           </Typography>
         }
         subheader={
@@ -136,7 +110,7 @@ export default function HomeWorkout({
               Avboka
             </Button>
           ) : (
-            <Button onClick={handleCheck} variant="text">
+            Timestamp.now() < Timestamp.fromMillis(((startTime.seconds - (registrationTime * 3600)) * 1000)) && <Button onClick={handleCheck} variant="text">
               Boka
             </Button>
           )
@@ -161,7 +135,7 @@ export default function HomeWorkout({
         >
           <Button size="large" sx={{color: 'black', paddingLeft: '5px'}}>
           LÄS MER
-    </Button>
+          </Button>
         </IconButton>
         <Box
           sx={{
@@ -172,11 +146,9 @@ export default function HomeWorkout({
           }}
         >
          <People sx={{marginRight: '.5rem', fontSize: '1.5rem'}} />
-        
-   
-{participantsCount}/{numberOfPlaces}
+          {participantsCount}/{numberOfPlaces}
         </Box>
       </Box>
     </Card>
-  );
+  )
 }

@@ -11,22 +11,22 @@ import { Action, FormInputs } from "../../../reducers/workoutReducer";
 type Props = {
   dispatch: Dispatch<Action>;
   loading: boolean;
-  title: FormInput;
+  type: FormInput;
 };
 
-const TitleInput = ({ title, dispatch, loading }: Props) => {
+const TitleInput = ({ type, dispatch, loading }: Props) => {
   return (
     <FormControl fullWidth>
       <InputLabel id="type-label" >Workout</InputLabel>
       <Select
         disabled={loading}
         onChange={(e) =>
-          dispatch({ type: FormInputs.title, payload: e.target.value })
+          dispatch({ type: FormInputs.type, payload: e.target.value })
         }
         label="Workout"
         labelId="type-label"
         id="type"
-        value={title.input}>
+        value={type.input}>
         <MenuItem value={'bodypump'}>Bodypump</MenuItem>
         <MenuItem value={'buildandburn'}>Bygg och bränn</MenuItem>
         <MenuItem value={'circletraining'}>Cirkelträning</MenuItem>

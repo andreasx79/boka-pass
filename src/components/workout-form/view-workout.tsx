@@ -1,20 +1,16 @@
 import {
   Container,
-  Paper,
   Grid,
   Button,
   CircularProgress,
 } from "@mui/material";
-import React, { Dispatch, RefObject } from "react";
-import loading from "../../core/views/loading";
+import { Dispatch, RefObject } from "react";
 import {
-  FormInput,
   WorkoutFormModel,
 } from "../../lib/workout-form/transformers";
 import { Action, FormInputs } from "../../reducers/workoutReducer";
 import BodyInput from "./inputs/body-input";
 
-import Header from "./header";
 import CollectionTimeInput from "./inputs/collectionTime-input";
 import DateInput from "./inputs/date-input";
 import GearInput from "./inputs/gear-input";
@@ -23,8 +19,7 @@ import NumberOfPlacesInput from "./inputs/numberOfPlaces-input";
 import RegistrationTimeInput from "./inputs/registrationTime-Input";
 import TimeInput from "./inputs/time-input";
 import TitleInput from "./inputs/title-input";
-import InvitesInput from "./inputs/invites-input";
-import Loading from "../../core/views/loading";
+import { Link as RouterLink } from 'react-router-dom'
 import AppHeader from "../app-header";
 import { useParams } from "react-router-dom";
 import { useWorkouts } from "../../providers/workouts";
@@ -48,14 +43,17 @@ const ViewWorkout = ({
   edit,
   loading,
 }: Props) => {
+  const { workouts } = useWorkouts();
+  const { id } = useParams();
+  const [w] = workouts.filter((w) => w.id === id).map((w, key) => w);
 
   return (
     <Container maxWidth="xs" sx={{ position: "relative" }}>
-        <Header onDelete={onDelete} edit={edit}/> 
-        <Grid container spacing={2} flexDirection={"column"}>
+        <AppHeader edit={edit} workout={w} onDelete={onDelete}/>
+        <Grid container spacing={2} flexDirection={"column"} sx={{paddingTop: "6rem"}}>
           <Grid item>
             <TitleInput
-              title={workout[FormInputs.title]}
+              type={workout[FormInputs.type]}
               dispatch={dispatch}
               loading={loading}
             />
@@ -161,7 +159,9 @@ const ViewWorkout = ({
               <Button
                 disabled={loading}
                 variant="outlined"
-                onClick={(e) => onSubmit()}>
+                onClick={() => onSubmit()}
+                component={RouterLink}
+                to={"/"}>
                 {loading ? <CircularProgress /> : "Spara"}
               </Button>
             </Grid>

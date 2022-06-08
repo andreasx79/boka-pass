@@ -67,9 +67,9 @@ export const getInitWorkoutFormModel = (
   workout?: Workout
 ): WorkoutFormModel => {
   const workoutForm: any = {};
-  workoutForm[FormInputs.title] = {
+  workoutForm[FormInputs.type] = {
     error: false,
-    input: workout?.title ?? "",
+    input: workout?.type ?? "",
     message: "",
   };
   workoutForm[FormInputs.body] = {

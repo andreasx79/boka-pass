@@ -1,8 +1,5 @@
 import { Timestamp } from "firebase/firestore";
-import { useCallback } from "react";
 import {
-  createWorkout,
-  FormInput,
   getInitWorkoutFormModel,
   WorkoutFormModel,
 } from "../lib/workout-form/transformers";
@@ -15,7 +12,6 @@ import {
   locationValidator,
   numberOfPlacesValidator,
   startTimeValidator,
-  titleValidator,
 } from "../lib/workout-form/validators";
 
 export enum FormInputs {
