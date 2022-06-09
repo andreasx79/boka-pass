@@ -27,10 +27,11 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start:dev": "REACT_APP_FIREBASE_PROJECT=dev-boka-pass react-scripts start",
-    "start:prod": "REACT_APP_FIREBASE_PROJECT=boka-pass react-scripts start",
-    "build:dev": "REACT_APP_FIREBASE_PROJECT=dev-boka-pass react-scripts build",
-    "build:prod": "REACT_APP_FIREBASE_PROJECT=boka-pass react-scripts build",
+    "start": "sh -ac '. .env.${REACT_APP_ENV}; react-scripts start'",
+    "start:dev": "REACT_APP_ENV=dev npm run start",
+    "start:prod": "REACT_APP_ENV=prod npm run start",
+    "build:dev": "REACT_APP_ENV=dev npm run build",
+    "build:prod": "REACT_APP_ENV=dev npm run build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
