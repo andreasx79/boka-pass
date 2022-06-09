@@ -1,29 +1,22 @@
 import { Workout } from '../providers/workouts'
-import buildandburn from '../assets/buildandburn.png'
-import spinning from '../assets/spinning.png'
-import opengym from '../assets/opengym.png'
-import circletraining from '../assets/circletraining.png'
-import gym from '../assets/gym.png'
-import running from '../assets/running.png'
-import bodypump from '../assets/bodypump.png'
 
 export const GetImage = (workout: Workout) => {  
       switch (workout.type) {
         case 'buildandburn':
-              return buildandburn
+              return '/assets/buildandburn.png'
         case 'bodypump':
-              return bodypump
+              return '/assets/bodypump.png'
         case 'circletraining':
-              return circletraining
+              return '/assets/circletraining.png'
         case 'gym':
-              return gym
+              return '/assets/gym.png'
         case 'opengym':
-              return opengym
+              return '/assets/opengym.png'
         case 'running':
-              return running
+              return '/assets/running.png'
         case 'spinning':
-              return spinning
+              return '/assets/spinning.png'
         default:
-              return circletraining
+              return '/assets/circletraining.png'
       }
 }

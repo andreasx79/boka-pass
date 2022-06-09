@@ -95,7 +95,7 @@ export default function UseWorkoutFormReducer(
         ...state,
       };
     case FormInputs.coaches:
-      state[FormInputs.coaches].input = payload as PublicUser[];
+      state[FormInputs.coaches].input = payload as string[];
       return {
         ...state,
       };
