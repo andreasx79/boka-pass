@@ -12,10 +12,10 @@ jobs:
     if: "${{ github.event.pull_request.head.repo.full_name == github.repository }}"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-        with:
-          ref: dev
-      - run: ls
+     - uses: actions/checkout@v2
+  with:
+    ref: dev
+      - run: ls -a
       - run: "npm ci && npm run build:dev"
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
