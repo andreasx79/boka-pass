@@ -14,6 +14,7 @@ import {
   locationValidator,
   numberOfPlacesValidator,
   startTimeValidator,
+  typeValidator,
 } from "../lib/workout-form/validators";
 import { PublicUser } from "../providers/users";
 
@@ -74,6 +75,7 @@ export default function UseWorkoutFormReducer(
   switch (type) {
     case FormInputs.type:
       state[FormInputs.type].input = payload as string;
+      typeValidator(state);
       return {
         ...state,
       };

@@ -2,6 +2,18 @@ import { compareAsc, isBefore, isValid, sub } from "date-fns";
 import { FormInputs } from "../../reducers/workoutReducer";
 import { WorkoutFormModel } from "./transformers";
 
+export const typeValidator = (state: WorkoutFormModel) => {
+  const typeInput = state[FormInputs.type];
+  const type = typeInput.input as string;
+  if (!type) {
+    typeInput.error = true;
+    typeInput.message = "Välj typ av pass";
+  } else {
+    typeInput.error = false;
+    typeInput.message = "";
+  }
+};
+
 export const bodyValidator = (state: WorkoutFormModel) => {
   const bodyInput = state[FormInputs.body];
   const body = bodyInput.input as string;
@@ -89,7 +101,10 @@ export const startTimeValidator = (state: WorkoutFormModel) => {
 export const locationValidator = (state: WorkoutFormModel) => {
   const locationInput = state[FormInputs.location];
   const location = locationInput.input as string;
-  if (!/^[a-öA-Ö 0-9]+$/.test(location)) {
+  if (!location) {
+    locationInput.error = true;
+    locationInput.message = "Välj en plats";
+  } else if (!/^[a-öA-Ö 0-9]+$/.test(location)) {
     locationInput.error = true;
     locationInput.message = "Inga specialtecken";
   } else if (location.length > 150) {
@@ -120,12 +135,14 @@ export const validateAll = (state: WorkoutFormModel) => {
     bodyValidator,
     numberOfPlacesValidator,
     dateValidator,
+    typeValidator,
     locationValidator,
     startTimeValidator,
     endTimeValidator,
     gearValidator,
   ];
   validators.forEach((validator) => {
+    console.log(validator.name);
     validator(state);
   });
   const errors = Object.values(state).filter((input) => input.error);
