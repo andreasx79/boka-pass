@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
+          ref: dev
       - run: "npm ci && npm run build:dev"
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
