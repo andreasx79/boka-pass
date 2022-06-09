@@ -62,7 +62,7 @@ export const createDate = (date: Date, time: Date) => {
 };
 
 const insertFormInputs = (workoutForm: WorkoutFormModel, workout: Workout) => {
-  workout.title = workoutForm[FormInputs.title].input as string;
+  workout.type = workoutForm[FormInputs.type].input as 'buildandburn' | 'bodypump' | 'circletraining' | 'gym' | 'opengym' | 'running' | 'spinning';
   workout.body = workoutForm[FormInputs.body].input as string;
   workout.gear = workoutForm[FormInputs.gear].input as string[];
   workout.coaches = workoutForm[FormInputs.coaches].input as PublicUser[];
@@ -88,9 +88,9 @@ export const getInitWorkoutFormModel = (
   workout?: Workout
 ): WorkoutFormModel => {
   const workoutForm: any = {};
-  workoutForm[FormInputs.title] = {
+  workoutForm[FormInputs.type] = {
     error: false,
-    input: workout?.title ?? "",
+    input: workout?.type ?? "",
     message: "",
   };
   workoutForm[FormInputs.body] = {

@@ -1,9 +1,8 @@
-import React, { RefObject, useReducer, useRef, useState } from "react";
+import { RefObject, useReducer, useRef, useState } from "react";
 import {
-  FormInput,
   WorkoutFormModel,
 } from "../../lib/workout-form/transformers";
-import workoutReducer, { FormInputs } from "../../reducers/workoutReducer";
+import workoutReducer from "../../reducers/workoutReducer";
 import ViewWorkout from "./view-workout";
 import { useNavigate } from "react-router-dom";
 import { Workout } from "../../providers/workouts";
@@ -18,7 +17,7 @@ type Props = {
 
 //Set up form with default values. Handle submit
 const LogicWorkout = ({ onDelete, onSubmit, workoutForm, edit }: Props) => {
-  const handleErrorRefs: RefObject<(() => void)[]> = useRef(new Array());
+  const handleErrorRefs: RefObject<(() => void)[]> = useRef([]);
   const [workout, dispatch] = useReducer(workoutReducer, workoutForm);
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
@@ -35,8 +34,8 @@ const LogicWorkout = ({ onDelete, onSubmit, workoutForm, edit }: Props) => {
     }
 
     try {
-      const resWorkout = await onSubmit(workout);
-      navigate(`/workout/${resWorkout.id}`);
+      await onSubmit(workout);
+      navigate("/")
     } catch (error) {
       console.log(error);
     } finally {
@@ -47,7 +46,7 @@ const LogicWorkout = ({ onDelete, onSubmit, workoutForm, edit }: Props) => {
   const handleDelete = async () => {
     setLoading(true);
     try {
-      const res = await onDelete();
+      await onDelete();
       navigate("/");
     } catch (error) {
       console.log(error);

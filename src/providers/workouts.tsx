@@ -36,6 +36,7 @@ export interface Workout {
     phone: string;
     photoURL: string;
   };
+  type: 'buildandburn' | 'bodypump' | 'circletraining' | 'gym' | 'opengym' | 'running' | 'spinning';
   body: string;
   createdAt: Timestamp;
   updatedAt: Timestamp;
@@ -66,6 +67,9 @@ export default function WorkoutsProvider({
   const [workouts, setWorkouts] = useState<Workout[]>([]);
   const [workoutDates, setWorkoutDates] = useState<Date[]>([]);
 
+  const displayTimeSpan = new Date();
+  displayTimeSpan.setHours(displayTimeSpan.getHours() + 12)
+
   useEffect(() => {
     let unsub: Unsubscribe;
     let q;
@@ -75,8 +79,7 @@ export default function WorkoutsProvider({
       if (admin) q = collection(firestore, "/workouts");
       else
         q = query(
-          collection(firestore, "/workouts")
-          //where("invites", "array-contains", user!.email)
+          collection(firestore, "/workouts"),
         );
 
       setWorkouts([]);
@@ -91,17 +94,9 @@ export default function WorkoutsProvider({
             } as Workout);
           });
           const dates = arr
-            .filter(
-              (item, index, array) =>
-                index ===
-                array.findIndex(
-                  (w) =>
-                    FormatDate(item.date.toDate()) ===
-                    FormatDate(w.date.toDate())
-                )
-            )
-            .sort((a, b) => (a.date > b.date ? 1 : -1))
-            .map((i) => i.date.toDate());
+          .filter((item, index , array) => index === array.findIndex(w => FormatDate(item.date.toDate()) === FormatDate(w.date.toDate()) && w.date.toDate()> displayTimeSpan))
+          .sort((a, b) => a.date > b.date ? 1 : -1)
+          .map(i => i.date.toDate())
           setWorkouts(arr);
           setLoading(false);
           setWorkoutDates(dates);

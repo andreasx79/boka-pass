@@ -1,10 +1,9 @@
+import { Dispatch, RefObject, useState } from "react";
 import {
   FormControl,
   InputLabel,
-  OutlinedInput,
   TextField,
 } from "@mui/material";
-import React, { Dispatch, RefObject, useState } from "react";
 import { FormInput } from "../../../lib/workout-form/transformers";
 import { Action, FormInputs } from "../../../reducers/workoutReducer";
 

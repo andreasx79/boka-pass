@@ -2,24 +2,6 @@ import { compareAsc, isBefore, isValid, sub } from "date-fns";
 import { FormInputs } from "../../reducers/workoutReducer";
 import { WorkoutFormModel } from "./transformers";
 
-export const titleValidator = (state: WorkoutFormModel) => {
-  const titleInput = state[FormInputs.title];
-  const title = titleInput.input as string;
-  if (!title) {
-    titleInput.error = true;
-    titleInput.message = "Lägg till en rubrik på passet";
-  } else if (!/^[a-öA-Ö 0-9]+$/.test(title)) {
-    titleInput.error = true;
-    titleInput.message = "Inga specialtecken";
-  } else if (title.length > 50) {
-    titleInput.error = true;
-    titleInput.message = "Max 50 tecken";
-  } else {
-    titleInput.error = false;
-    titleInput.message = "";
-  }
-};
-
 export const bodyValidator = (state: WorkoutFormModel) => {
   const bodyInput = state[FormInputs.body];
   const body = bodyInput.input as string;
@@ -135,7 +117,6 @@ export const gearValidator = (state: WorkoutFormModel) => {
 
 export const validateAll = (state: WorkoutFormModel) => {
   const validators: ((state: WorkoutFormModel) => void)[] = [
-    titleValidator,
     bodyValidator,
     numberOfPlacesValidator,
     dateValidator,
@@ -144,7 +125,7 @@ export const validateAll = (state: WorkoutFormModel) => {
     endTimeValidator,
     gearValidator,
   ];
-  validators.map((validator) => {
+  validators.forEach((validator) => {
     validator(state);
   });
   const errors = Object.values(state).filter((input) => input.error);

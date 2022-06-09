@@ -10,7 +10,6 @@ import HomeWorkout from '../components/home-workout'
 import { useAuth } from '../core/providers/auth'
 import { useWorkouts } from '../providers/workouts'
 import HomeAdd from '../components/home-add'
-import cygni from '../assets/cygni-website-logo.png'
 import { FormatDate, FormatDateFull } from '../hooks/timestamp'
 
 export default function Home() {

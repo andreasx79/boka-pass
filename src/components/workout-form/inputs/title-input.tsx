@@ -1,46 +1,40 @@
 import {
   FormControl,
   InputLabel,
-  OutlinedInput,
-  TextField,
+  MenuItem,
+  Select,
 } from "@mui/material";
-import React, { Dispatch, RefObject, useState } from "react";
+import { Dispatch } from "react";
 import { FormInput } from "../../../lib/workout-form/transformers";
 import { Action, FormInputs } from "../../../reducers/workoutReducer";
 
 type Props = {
   dispatch: Dispatch<Action>;
   loading: boolean;
-  title: FormInput;
-  handleErrorRefs: RefObject<(() => void)[]>;
+  type: FormInput;
 };
 
-const TitleInput = ({ handleErrorRefs, title, dispatch, loading }: Props) => {
-  const [error, setError] = useState(false);
-  const [message, setMessage] = useState("");
-  const handleError = () => {
-    setError(title.error);
-    setMessage(title.message);
-  };
-  handleErrorRefs.current?.push(handleError);
+const TitleInput = ({ type, dispatch, loading }: Props) => {
   return (
-    <FormControl fullWidth variant="outlined">
-      <InputLabel htmlFor="title" error={error}></InputLabel>
-
-      <TextField
-        // key={title.input}
-        inputProps={{ maxLength: 50 }}
-        id="title"
-        label="Rubrik"
-        value={title.input}
-        onChange={(e) =>
-          dispatch({ type: FormInputs.title, payload: e.target.value })
-        }
+    <FormControl fullWidth>
+      <InputLabel id="type-label" >Workout</InputLabel>
+      <Select
         disabled={loading}
-        onBlur={handleError}
-        error={error}
-        helperText={message}
-      />
+        onChange={(e) =>
+          dispatch({ type: FormInputs.type, payload: e.target.value })
+        }
+        label="Workout"
+        labelId="type-label"
+        id="type"
+        value={type.input}>
+        <MenuItem value={'bodypump'}>Bodypump</MenuItem>
+        <MenuItem value={'buildandburn'}>Bygg och bränn</MenuItem>
+        <MenuItem value={'circletraining'}>Cirkelträning</MenuItem>
+        <MenuItem value={'gym'}>Gym</MenuItem>
+        <MenuItem value={'opengym'}>Open gym</MenuItem>
+        <MenuItem value={'running'}>Löpning</MenuItem>
+        <MenuItem value={'spinning'}>Spinning</MenuItem>
+      </Select>
     </FormControl>
   );
 };
