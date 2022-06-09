@@ -1,9 +1,5 @@
 import { Dispatch, RefObject, useState } from "react";
-import {
-  FormControl,
-  InputLabel,
-  TextField,
-} from "@mui/material";
+import { FormControl, InputLabel, TextField } from "@mui/material";
 import { FormInput } from "../../../lib/workout-form/transformers";
 import { Action, FormInputs } from "../../../reducers/workoutReducer";
 
@@ -30,16 +26,17 @@ const LocationInput = ({
 
   return (
     <FormControl fullWidth variant="outlined">
-      <InputLabel htmlFor="location" error={false}></InputLabel>
+      <InputLabel htmlFor="location" error={error}></InputLabel>
       <TextField
         variant="outlined"
         id="location"
-        label="plats"
+        label="Plats"
         value={location.input}
         maxRows={4}
         onChange={(e) =>
           dispatch({ type: FormInputs.location, payload: e.target.value })
         }
+        onBlur={handleError}
         disabled={loading}
         error={error}
         helperText={message}
