@@ -11,9 +11,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-        with:
-          repository: mBrandt85/boka-pass
-          ref: dev
       - run: "npm ci && npm run build:dev"
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
