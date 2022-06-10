@@ -16,7 +16,6 @@ import {
   startTimeValidator,
   typeValidator,
 } from "../lib/workout-form/validators";
-import { PublicUser } from "../providers/users";
 
 export enum FormInputs {
   title = "TITLE",

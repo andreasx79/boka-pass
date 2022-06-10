@@ -1,6 +1,6 @@
 import { TimePicker } from "@mui/lab";
 import { TextField } from "@mui/material";
-import { RefObject, useEffect } from "react";
+import { RefObject, useCallback, useEffect } from "react";
 import { Dispatch, useState } from "react";
 import { FormInput } from "../../../lib/workout-form/transformers";
 import { Action, FormInputs } from "../../../reducers/workoutReducer";
@@ -25,16 +25,17 @@ const TimeInput = ({
   const [error, setError] = useState(false);
   const [message, setMessage] = useState("");
 
-  useEffect(() => {
-    handleError();
-  }, [startTime.error, endTime.error]);
-
-  const handleError = () => {
+  const handleError = useCallback(() => {
     setError(type === FormInputs.startTime ? startTime.error : endTime.error);
     setMessage(
       type === FormInputs.startTime ? startTime.message : endTime.message
     );
-  };
+  }, [type, startTime, endTime]);
+
+  useEffect(() => {
+    handleError();
+  }, [startTime.error, endTime.error, handleError]);
+
   handleErrorRefs.current?.push(handleError);
 
   const label = type === FormInputs.startTime ? "Startar" : "Slutar";

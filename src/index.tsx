@@ -1,15 +1,14 @@
-import { StrictMode } from 'react'
-import ReactDOM from 'react-dom/client'
-import Core from './core'
+import { StrictMode } from "react";
+import ReactDOM from "react-dom/client";
 
-import './index.css'
-import Providers from './providers'
+import "./index.css";
+import Providers from "./providers";
 
-import App from './views/app'
+import App from "./views/app";
 
 const root = ReactDOM.createRoot(
-  document.getElementById('root') as HTMLElement
-)
+  document.getElementById("root") as HTMLElement
+);
 
 root.render(
   <StrictMode>
@@ -17,4 +16,4 @@ root.render(
       <App />
     </Providers>
   </StrictMode>
-)
+);

@@ -13,8 +13,6 @@ import RegistrationTimeInput from "./inputs/registrationTime-Input";
 import TimeInput from "./inputs/time-input";
 import TitleInput from "./inputs/title-input";
 import CoachInput from "./inputs/coaches-input";
-import Loading from "../../core/views/loading";
-import { Link as RouterLink } from "react-router-dom";
 import AppHeader from "../app-header";
 import { useParams } from "react-router-dom";
 import { useWorkouts } from "../../providers/workouts";
