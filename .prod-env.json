@@ -1,0 +1,12 @@
+{
+  "REACT_APP": {
+    "FIREBASE_apiKey": "AIzaSyAr4wXckaX8vz-yS38GW8GsIIsmdEex_sg",
+    "FIREBASE_authDomain": "boka-pass.firebaseapp.com",
+    "FIREBASE_databaseUrl": "https://boka-pass-default-rtdb.europe-west1.firebasedatabase.app",
+    "FIREBASE_projectId": "boka-pass",
+    "FIREBASE_storageBucket": "boka-pass.appspot.com",
+    "FIREBASE_messagingSenderId": "708048380535",
+    "FIREBASE_appId": "1:708048380535:web:86f9f6a3f545e3e0e2dc72",
+    "FIREBASE_measurementId": "G-N06X2HBDY7"
+  }
+}
