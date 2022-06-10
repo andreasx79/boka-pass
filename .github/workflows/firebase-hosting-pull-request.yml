@@ -13,7 +13,7 @@ jobs:
     if: "${{ github.event.pull_request.head.repo.full_name == github.repository }}"
     runs-on: ubuntu-latest
     steps:
-     - uses: actions/checkout@v3
+     - uses: actions/checkout@v2
        with:
         repository: mBrandt85/boka-pass
         ref: dev
@@ -21,9 +21,9 @@ jobs:
      - run: | 
         ls -a
 
-      - run: "npm ci && npm run build:dev"
-      - uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: "${{ secrets.GITHUB_TOKEN }}"
-          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_DEV_BOKA_PASS }}"
-          projectId: dev-boka-pass
+     - run: "npm ci && npm run build:dev"
+     - uses: FirebaseExtended/action-hosting-deploy@v0
+       with:
+         repoToken: "${{ secrets.GITHUB_TOKEN }}"
+         firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_DEV_BOKA_PASS }}"
+         projectId: dev-boka-pass
