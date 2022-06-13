@@ -10,6 +10,10 @@ service cloud.firestore {
       return isAuth() && request.auth.token.admin;
     }
 
+    function isCoach(){
+      return isAuth() && request.auth.token.coach;
+    }
+
     match /lists/{listId} {
       allow read: if isAdmin();
     }
@@ -21,14 +25,17 @@ service cloud.firestore {
         && request.auth.uid == resource.id;
     }
 
+  
+
     match /workouts/{workoutId} {
       allow read: if isAuth();
-
-      allow create: if isAdmin();
+      allow create: if isAdmin() || isCoach();
+      allow update: if isAdmin() 
+        || (isCoach() &&  request.auth.token.uid in get(/databases/$(database)/documents/workouts/$(workoutId)).data.coaches)
 
       allow delete: if isAdmin() 
-        || isAuth()
-          && request.auth.uid == resource.data.admin.uid;
+        || isAuth() && request.auth.uid == resource.data.admin.uid 
+        || (isCoach() &&  request.auth.token.uid in get(/databases/$(database)/documents/workouts/$(workoutId)).data.coaches)
 
       match /participants/{participantId} {
         allow create: if isAuth()

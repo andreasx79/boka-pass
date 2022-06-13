@@ -21,6 +21,8 @@ export interface PublicUser {
   displayName: string;
   email: string;
   phoneNumber: string;
+  isAdmin: boolean;
+  isCoach: boolean;
   photoURL: string;
 }
 
@@ -50,6 +52,7 @@ export default function UsersProvider({ children }: { children: ReactNode }) {
             ...docs.data(),
           } as PublicUser);
         });
+
         setUsers(users);
         setLoading(false);
       },

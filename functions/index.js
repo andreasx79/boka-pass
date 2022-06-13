@@ -17,20 +17,77 @@ exports.deleteUser = functions.auth.user().onDelete(({ uid }) => {
   admin.database().ref('users/' + uid).remove()
 })
 
-exports.makeAdmin = functions.https.onCall(({ email }, { auth }) => 
-  auth.token.admin && admin.auth().getUserByEmail(email).then(({ uid }) => {
-    admin.auth().setCustomUserClaims(uid, { admin: true })
-    const userData = admin.database().ref('users').doc(uid).get()
-    admin.database().ref('admins/' + uid).set(userData)
-  }).then(() => { message: `done: ${email} is made an admin` }
-  ).catch(error => console.log(error)))
+exports.makeAdmins = functions.https.onCall(
+  ({ uids }, { auth }) =>
+    auth.token.admin &&
+    admin
+      .auth()
+      .getUsers(uids.map((uid) => ({ uid: uid })))
+      .then(({ users }) => {
+        users.forEach((user) => {
+          admin.auth().setCustomUserClaims(user.uid, { admin: true });
+          const docRef = admin.firestore().collection("/users").doc(user.uid);
+          docRef.update({ isAdmin: true }).then(() => {
+            console.log({ message: `done: ${user.uid} is made an admin` });
+          });
+        });
+      })
+      .catch((error) => console.log(error))
+);
 
-exports.removeAdmin = functions.https.onCall(({ email }, { auth }) => 
-  auth.token.admin && admin.auth().getUserByEmail(email).then(({ uid }) => {
-    admin.auth().setCustomUserClaims(uid, {})
-    return admin.database().ref('admins/' + uid).remove()
-  }).then(() => { message: `done: ${email} is removed as admin` }
-  ).catch(error => console.log(error)))
+exports.removeAdmins = functions.https.onCall(
+  ({ uids }, { auth }) =>
+    auth.token.admin &&
+    admin
+      .auth()
+      .getUsers(uids.map((uid) => ({ uid: uid })))
+      .then(({ users }) => {
+        users.forEach((user) => {
+          admin.auth().setCustomUserClaims(user.uid, { admin: false });
+          const docRef = admin.firestore().collection("/users").doc(user.uid);
+          docRef.update({ isAdmin: false }).then(() => {
+            console.log({ message: `done: ${user.uid} is removed as admin` });
+          });
+        });
+      })
+      .catch((error) => console.log(error))
+);
+
+exports.makeCoaches = functions.https.onCall(
+  ({ uids }, { auth }) => 
+    auth.token.admin &&
+    admin
+      .auth()
+      .getUsers(uids.map((uid) => ({ uid: uid})))
+      .then(({ users }) => {
+        users.forEach((user) => {
+          admin.auth().setCustomUserClaims(user.uid, { coach: true });
+          const docRef = admin.firestore().collection("/users").doc(user.uid);
+          docRef.update({ isCoach: true }).then(() => {
+            console.log({ message: `done: ${user.uid} is made a coach` });
+          });
+        });
+      })
+      .catch((error) => console.log(error))
+);
+
+exports.removeCoaches = functions.https.onCall(
+  ({ uids }, { auth }) =>
+    auth.token.admin &&
+    admin
+      .auth()
+      .getUsers(uids.map((uid) => ({ uid: uid })))
+      .then(({ users }) => {
+        users.forEach((user) => {
+          admin.auth().setCustomUserClaims(user.uid, { coach: false });
+          const docRef = admin.firestore().collection("/users").doc(user.uid);
+          docRef.update({ isCoach: false }).then(() => {
+            console.log({ message: `done: ${user.uid} is removed as coach` });
+          });
+        });
+      })
+      .catch((error) => console.log(error))
+);
 
 exports.listenWorkout = functions.firestore
   .document('/workouts/{workoutId}/participants/{participantId}').onWrite(async (_, context) => {
