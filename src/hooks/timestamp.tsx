@@ -1,110 +1,121 @@
-import { Timestamp } from 'firebase/firestore'
+import { Timestamp } from "firebase/firestore";
 
 interface DateObject {
   day: {
-    number: string
-    name: string
-  }
+    number: string;
+    name: string;
+  };
   month: {
-    number: string
-    name: string
-  }
+    number: string;
+    name: string;
+  };
   year: {
-    short: string
-    long: string
-  }
-  full: string
-  short: string
+    short: string;
+    long: string;
+  };
+  full: string;
+  short: string;
 }
 
 function parseDay(day: number) {
   switch (day) {
     case 1:
-      return 'Mån'
+      return "Mån";
     case 2:
-      return 'Tis'
+      return "Tis";
     case 3:
-      return 'Ons'
+      return "Ons";
     case 4:
-      return 'Tors'
+      return "Tors";
     case 5:
-      return 'Fre'
+      return "Fre";
     case 6:
-      return 'Lör'
-    default: 
-      return 'Sön'
+      return "Lör";
+    default:
+      return "Sön";
   }
 }
 
 function parseMonth(month: number) {
   switch (month) {
     case 1:
-      return 'feb'
+      return "feb";
     case 2:
-      return 'mar'
+      return "mar";
     case 3:
-      return 'apr'
+      return "apr";
     case 4:
-      return 'maj'
+      return "maj";
     case 5:
-      return 'jun'
+      return "jun";
     case 6:
-      return 'jul'
+      return "jul";
     case 7:
-      return 'aug'
+      return "aug";
     case 8:
-      return 'sep'
+      return "sep";
     case 9:
-      return 'okt'
+      return "okt";
     case 10:
-      return 'nov'
+      return "nov";
     case 11:
-      return 'dec'
-    default: 
-      return 'jan'
+      return "dec";
+    default:
+      return "jan";
   }
 }
 
-export function GetDate(date: Date, shortFormat?: boolean) {
+export function GetDisplayDate(date: Date, shortFormat?: boolean) {
   if (date.getMonth() === new Date().getMonth()) {
-    if(date.getDate() === new Date().getDate()) return 'Idag'
-    if(date.getDate() === new Date().getDate() + 1) return 'Imorgon'
+    if (date.getDate() === new Date().getDate()) return "Idag";
+    if (date.getDate() === new Date().getDate() + 1) return "Imorgon";
   }
-  return shortFormat? `${parseDay(date.getDay())} ${date.getDate()} ${parseMonth(date.getMonth())}` : `${parseDay(date.getDay())} ${date.getDate()} ${parseMonth(date.getMonth())} ${date.getFullYear()}` 
+  return shortFormat
+    ? `${parseDay(date.getDay())} ${date.getDate()} ${parseMonth(
+        date.getMonth()
+      )}`
+    : `${parseDay(date.getDay())} ${date.getDate()} ${parseMonth(
+        date.getMonth()
+      )} ${date.getFullYear()}`;
 }
 
 export function FormatDate(date: Date) {
-  const y = date.getFullYear()
-  const m = date.getMonth() < 10 
-      ? `0${date.getMonth() + 1}` 
-      : date.getMonth() + 1
-    const d = date.getDate() < 10
-      ? `0${date.getDate()}`
-      : date.getDate()
+  const y = date.getFullYear();
+  const m =
+    date.getMonth() < 10 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
+  const d = date.getDate() < 10 ? `0${date.getDate()}` : date.getDate();
 
-      return `${y}-${m}-${d}`
+  return `${y}-${m}-${d}`;
 }
 
 export function GetTimeSpan(startTime: Timestamp, endTime: Timestamp) {
-  let s = GetTimeFromDate(startTime.toDate())
-  const e = GetTimeFromDate(endTime.toDate())
-  const startSplit= s.split(':')
-  const endSplit= e.split(':')
-  const zero = '0'
+  let s = GetTimeFromDate(startTime.toDate());
+  const e = GetTimeFromDate(endTime.toDate());
+  const startSplit = s.split(":");
+  const endSplit = e.split(":");
+  const zero = "0";
 
-  if (startSplit[0].length === 1) startSplit[0] = zero.concat(startSplit[0])
-  if (startSplit[1].length === 1) startSplit[1] = zero.concat(startSplit[1])
-  if (endSplit[0].length === 1) endSplit[0] = zero.concat(endSplit[0])
-  if (endSplit[1].length === 1) endSplit[1] = zero.concat(endSplit[1])
+  if (startSplit[0].length === 1) startSplit[0] = zero.concat(startSplit[0]);
+  if (startSplit[1].length === 1) startSplit[1] = zero.concat(startSplit[1]);
+  if (endSplit[0].length === 1) endSplit[0] = zero.concat(endSplit[0]);
+  if (endSplit[1].length === 1) endSplit[1] = zero.concat(endSplit[1]);
 
-  return `${startSplit[0]}:${startSplit[1]}-${endSplit[0]}:${endSplit[1]}`
+  return `${startSplit[0]}:${startSplit[1]}-${endSplit[0]}:${endSplit[1]}`;
 }
 
 export function GetTimeFromDate(date: Date) {
-  return `${date.getHours()}:${date.getMinutes()}`
+  return `${date.getHours()}:${date.getMinutes()}`;
 }
 
+export function HasWorkoutFinished(endDate: Date) {
+  return new Date() >= endDate
+}
 
+export function IsWorkoutInProgress(startDate: Date, endDate: Date) {
+  const now = new Date()
+  console.log('start', endDate, 'end', endDate)
+  return now <= endDate && now >=startDate
+}
 
 /**
  * Creates a date object
@@ -134,30 +145,32 @@ export function GetTimeFromDate(date: Date) {
  * @public
  */
 export default function useTimestamp(timestamp: Timestamp): DateObject {
-  const tsDate = timestamp.toDate()
+  const tsDate = timestamp.toDate();
 
-  const y = tsDate.getFullYear()
-  const m = tsDate.getMonth() < 10 
-    ? `0${tsDate.getMonth() + 1}` 
-    : tsDate.getMonth() + 1
-  const d = tsDate.getDate() < 10
-    ? `0${tsDate.getDate()}`
-    : tsDate.getDate()
+  const y = tsDate.getFullYear();
+  const m =
+    tsDate.getMonth() < 10
+      ? `0${tsDate.getMonth() + 1}`
+      : tsDate.getMonth() + 1;
+  const d = tsDate.getDate() < 10 ? `0${tsDate.getDate()}` : tsDate.getDate();
 
   return {
     day: {
       number: tsDate.getDate().toString(),
-      name: parseDay(tsDate.getDay())
+      name: parseDay(tsDate.getDay()),
     },
     month: {
       number: (tsDate.getMonth() + 1).toString(),
-      name: parseMonth(tsDate.getMonth())
+      name: parseMonth(tsDate.getMonth()),
     },
     year: {
       short: tsDate.getFullYear().toString().slice(2),
-      long: tsDate.getFullYear().toString()
+      long: tsDate.getFullYear().toString(),
     },
     full: `${y}-${m}-${d}`,
-    short: `${tsDate.getDate().toString()}/${tsDate.getMonth() + 1} -${tsDate.getFullYear().toString().slice(2)}`
-  }
+    short: `${tsDate.getDate().toString()}/${tsDate.getMonth() + 1} -${tsDate
+      .getFullYear()
+      .toString()
+      .slice(2)}`,
+  };
 }

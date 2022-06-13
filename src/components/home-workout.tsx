@@ -2,24 +2,23 @@ import { useEffect, useState } from "react";
 import { deleteDoc, doc, setDoc, Timestamp } from "firebase/firestore";
 import { Link as RouterLink } from "react-router-dom";
 import {
-  Check,
-  NotInterested,
   People,
-  QuestionMark,
 } from "@mui/icons-material";
 import {
-  Avatar,
   Box,
   Button,
   Card,
   CardContent,
   CardHeader,
   CircularProgress,
-  colors,
   IconButton,
   Typography,
 } from "@mui/material";
-import { GetTimeFromDate } from "../hooks/timestamp";
+import {
+  GetTimeFromDate,
+  HasWorkoutFinished,
+  IsWorkoutInProgress,
+} from "../hooks/timestamp";
 import { Workout } from "../providers/workouts";
 import { useAuth } from "../core/providers/auth";
 import { firestore } from "../core/";
@@ -102,15 +101,19 @@ export default function HomeWorkout({
             <Button onClick={handleCheck} variant="text" color="error">
               Avboka
             </Button>
+          ) : Timestamp.now() <
+            Timestamp.fromMillis(
+              (startTime.seconds - registrationTime * 3600) * 1000
+            ) && participantsCount < numberOfPlaces ? (
+            <Button onClick={handleCheck} variant="text">
+              Boka
+            </Button>
+          ) : IsWorkoutInProgress(startTime.toDate(), endTime.toDate()) ? (
+            <Button disableRipple variant="text">Pågående</Button>
           ) : (
-            Timestamp.now() <
-              Timestamp.fromMillis(
-                (startTime.seconds - registrationTime * 3600) * 1000
-              ) && (
-              <Button onClick={handleCheck} variant="text">
-                Boka
-              </Button>
-            )
+            <Button disableRipple variant="text" color="primary">
+              {HasWorkoutFinished(endTime.toDate()) && "Avslutat"}
+            </Button>
           )
         }
       />
@@ -124,11 +127,13 @@ export default function HomeWorkout({
           marginLeft: ".2rem",
           justifyContent: "space-between",
           alignItems: "center",
-        }}>
+        }}
+      >
         <IconButton
           aria-label="details"
           component={RouterLink}
-          to={`/workouts/${id}`}>
+          to={`/workouts/${id}`}
+        >
           <Button size="large" sx={{ paddingLeft: "5px" }}>
             LÄS MER
           </Button>
@@ -139,7 +144,8 @@ export default function HomeWorkout({
             flexDirection: "row",
             alignItems: "center",
             marginRight: "1rem",
-          }}>
+          }}
+        >
           <People sx={{ marginRight: ".5rem", fontSize: "1.5rem" }} />
           {participantsCount}/{numberOfPlaces}
         </Box>
