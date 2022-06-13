@@ -43,14 +43,14 @@ export default function UsersProvider({ children }: { children: ReactNode }) {
     unsub = onSnapshot(
       q,
       (snapshot) => {
-        const arr: PublicUser[] = [];
+        const users: PublicUser[] = [];
         snapshot.forEach((docs) => {
-          arr.push({
+          users.push({
             uid: docs.id,
             ...docs.data(),
           } as PublicUser);
         });
-        setUsers(arr);
+        setUsers(users);
         setLoading(false);
       },
       (error) => {
