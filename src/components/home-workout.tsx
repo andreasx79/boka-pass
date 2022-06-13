@@ -85,26 +85,6 @@ export default function HomeWorkout({
   return (
     <Card>
       <CardHeader
-        avatar={
-          !admin &&
-          (partArr.includes(user!.uid) ? (
-            <Avatar sx={{ bgcolor: "#0D00FE" }} aria-label="recipe">
-              <Check />
-            </Avatar>
-          ) : participantsCount >= numberOfPlaces ? (
-            <Avatar sx={{ bgcolor: colors.red[400] }} aria-label="recipe">
-              <NotInterested />
-            </Avatar>
-          ) : (
-            <Avatar
-              sx={{
-                bgcolor: colors.orange[400],
-              }}
-              aria-label="recipe">
-              <QuestionMark />
-            </Avatar>
-          ))
-        }
         title={
           <Typography sx={{ fontWeight: "bold", fontSize: "1rem" }}>
             {SetWorkoutHeader(type)}
