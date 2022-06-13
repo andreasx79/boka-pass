@@ -53,6 +53,7 @@ export default function UsersProvider({ children }: { children: ReactNode }) {
         setUsers(users);
         setLoading(false);
       },
+      
       (error) => {
         setLoading(false);
         console.log(error.message);
