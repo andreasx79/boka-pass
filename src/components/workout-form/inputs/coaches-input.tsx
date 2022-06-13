@@ -9,7 +9,6 @@ import { Dispatch } from "react";
 import { FormInput } from "../../../lib/workout-form/transformers";
 import { Action, FormInputs } from "../../../reducers/workoutReducer";
 import { PublicUser, useUsers } from "../../../providers/users";
-import { User } from "../../../core/providers/auth";
 
 type Props = {
   dispatch: Dispatch<Action>;
@@ -27,18 +26,18 @@ const CoachInput = ({ dispatch, loading, coaches }: Props) => {
       loadingText={error != null ? error : "loading.."}
       multiple
       id="coaches"
-      options={users}
+      options={users.filter((user) => user.isCoach)}
       freeSolo
       value={coaches.input as PublicUser[]}
-      getOptionLabel={(option: any) => option.uid}
-      onChange={(e, v: User[]) => {
+      getOptionLabel={(option: any) => option.displayName}
+      onChange={(e, v: PublicUser[]) => {
         dispatch({
           type: FormInputs.coaches,
           payload: v,
         });
       }}
-      renderTags={(values: readonly User[], getTagProps) => {
-        return values.map((option: User, index: number) => {
+      renderTags={(values: readonly PublicUser[], getTagProps) => {
+        return values.map((option: PublicUser, index: number) => {
           return (
             <Chip
               variant="outlined"
@@ -58,7 +57,7 @@ const CoachInput = ({ dispatch, loading, coaches }: Props) => {
       )}
       renderOption={(props, option: any) => {
         return (
-          <ListItem key={option.uid} {...props}>
+          <ListItem {...props} key={option.uid}>
             <ListItemText
               primary={option.displayName}
               secondary={option.email}

@@ -21,6 +21,8 @@ export interface PublicUser {
   displayName: string;
   email: string;
   phoneNumber: string;
+  isAdmin: boolean;
+  isCoach: boolean;
   photoURL: string;
 }
 
@@ -43,15 +45,15 @@ export default function UsersProvider({ children }: { children: ReactNode }) {
     unsub = onSnapshot(
       q,
       (snapshot) => {
-        const arr: PublicUser[] = [];
-        console.log("körs om");
+        const users: PublicUser[] = [];
         snapshot.forEach((docs) => {
-          arr.push({
+          users.push({
             uid: docs.id,
             ...docs.data(),
           } as PublicUser);
         });
-        setUsers(arr);
+
+        setUsers(users);
         setLoading(false);
       },
       (error) => {

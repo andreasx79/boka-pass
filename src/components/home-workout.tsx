@@ -2,20 +2,15 @@ import { useEffect, useState } from "react";
 import { deleteDoc, doc, setDoc, Timestamp } from "firebase/firestore";
 import { Link as RouterLink } from "react-router-dom";
 import {
-  Check,
-  NotInterested,
   People,
-  QuestionMark,
 } from "@mui/icons-material";
 import {
-  Avatar,
   Box,
   Button,
   Card,
   CardContent,
   CardHeader,
   CircularProgress,
-  colors,
   IconButton,
   Typography,
 } from "@mui/material";
@@ -40,10 +35,9 @@ export default function HomeWorkout({
 }: {
   workout: Workout;
 }) {
-  const { user, admin } = useAuth();
+  const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [check, setCheck] = useState(false);
-  const [partArr, setPartArr] = useState<string[]>([]);
 
   const handleCheck = async () => {
     setLoading(true);
@@ -76,7 +70,6 @@ export default function HomeWorkout({
 
   useEffect(() => {
     const arr = participantsList.map(({ uid }) => uid);
-    setPartArr(arr);
     arr.includes(user!.uid) ? setCheck(true) : setCheck(false);
     setLoading(false);
     // eslint-disable-next-line
