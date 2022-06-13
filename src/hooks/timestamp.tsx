@@ -65,12 +65,12 @@ function parseMonth(month: number) {
   }
 }
 
-export function FormatDateFull(date: Date) {
-  return `${parseDay(date.getDay())} ${date.getDate()} ${parseMonth(date.getMonth())} ${date.getFullYear()}`
-}
-
-export function FormatDateShort(date: Date) {
-  return `${parseDay(date.getDay())} ${date.getDate()} ${parseMonth(date.getMonth())}`
+export function GetDate(date: Date, shortFormat?: boolean) {
+  if (date.getMonth() === new Date().getMonth()) {
+    if(date.getDate() === new Date().getDate()) return 'Idag'
+    if(date.getDate() === new Date().getDate() + 1) return 'Imorgon'
+  }
+  return shortFormat? `${parseDay(date.getDay())} ${date.getDate()} ${parseMonth(date.getMonth())}` : `${parseDay(date.getDay())} ${date.getDate()} ${parseMonth(date.getMonth())} ${date.getFullYear()}` 
 }
 
 export function FormatDate(date: Date) {

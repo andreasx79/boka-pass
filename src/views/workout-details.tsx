@@ -5,7 +5,7 @@ import {
   Typography,
 } from '@mui/material'
 import { useParams } from 'react-router-dom'
-import { FormatDateShort, GetTimeSpan } from '../hooks/timestamp'
+import { GetDate, GetTimeSpan } from '../hooks/timestamp'
 import { useWorkouts } from '../providers/workouts'
 import { GetImage } from '../assets/workout-image-provider'
 import AppHeader, { SetWorkoutHeader } from '../components/app-header'
@@ -65,8 +65,8 @@ export default function DetailedWorkout({ window }: Props) {
         </Box>
           </Box>
           <Box sx={{ margin: "1.5rem 0 0 2rem" }}>
-            <Typography sx={{ fontSize: "1rem", fontWeight: "bold" }}>
-              {FormatDateShort(workout.date.toDate())}{" "}
+            <Typography sx={{ fontSize: "1.3rem", fontWeight: "bold" }}>
+              {GetDate(workout.date.toDate(), true)}
             </Typography>
             <Typography sx={{ fontSize: "1.3rem", fontWeight: "bold", marginBottom: "1rem" }}>
               {GetTimeSpan(workout.startTime, workout.endTime)}

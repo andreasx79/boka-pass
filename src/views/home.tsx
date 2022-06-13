@@ -10,7 +10,7 @@ import HomeWorkout from '../components/home-workout'
 import { useAuth } from '../core/providers/auth'
 import { useWorkouts } from '../providers/workouts'
 import HomeAdd from '../components/home-add'
-import { FormatDate, FormatDateFull } from '../hooks/timestamp'
+import { FormatDate, GetDate } from '../hooks/timestamp'
 
 export default function Home() {
   const { admin } = useAuth()
@@ -44,7 +44,7 @@ export default function Home() {
         }}>
         { workoutDates.map((wDate, key) => (
          <Grid key={key} container spacing={1} justifyContent="flex-start">
-          <Grid item xs={12}><h3>{FormatDateFull(wDate)}</h3> </Grid>
+          <Grid item xs={12}><h3>{GetDate(wDate)}</h3> </Grid>
            { workouts
           .filter(w => FormatDate(w.date.toDate()) === FormatDate(wDate))
           .sort((a, b) => a.date > b.date ? 1 : -1).map((workout, key) => ( 
