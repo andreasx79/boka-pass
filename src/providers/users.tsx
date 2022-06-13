@@ -44,7 +44,6 @@ export default function UsersProvider({ children }: { children: ReactNode }) {
       q,
       (snapshot) => {
         const arr: PublicUser[] = [];
-        console.log("körs om");
         snapshot.forEach((docs) => {
           arr.push({
             uid: docs.id,

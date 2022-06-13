@@ -113,7 +113,6 @@ export function HasWorkoutFinished(endDate: Date) {
 
 export function IsWorkoutInProgress(startDate: Date, endDate: Date) {
   const now = new Date()
-  console.log('start', endDate, 'end', endDate)
   return now <= endDate && now >=startDate
 }
 
