@@ -32,7 +32,6 @@ service cloud.firestore {
 
       match /participants/{participantId} {
         allow create: if isAuth()
-          && request.auth.token.email in get(/databases/$(database)/documents/workouts/$(workoutId)).data.invites
           && !exists(/databases/$(database)/documents/workouts/$(workoutId)/participants/$(request.auth.uid))
 
         allow delete: if isAuth()
