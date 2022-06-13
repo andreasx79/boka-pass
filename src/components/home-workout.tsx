@@ -39,10 +39,9 @@ export default function HomeWorkout({
 }: {
   workout: Workout;
 }) {
-  const { user, admin } = useAuth();
+  const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [check, setCheck] = useState(false);
-  const [partArr, setPartArr] = useState<string[]>([]);
 
   const handleCheck = async () => {
     setLoading(true);
@@ -75,7 +74,6 @@ export default function HomeWorkout({
 
   useEffect(() => {
     const arr = participantsList.map(({ uid }) => uid);
-    setPartArr(arr);
     arr.includes(user!.uid) ? setCheck(true) : setCheck(false);
     setLoading(false);
     // eslint-disable-next-line
