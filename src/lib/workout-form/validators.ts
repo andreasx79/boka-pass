@@ -142,7 +142,6 @@ export const validateAll = (state: WorkoutFormModel) => {
     gearValidator,
   ];
   validators.forEach((validator) => {
-    console.log(validator.name);
     validator(state);
   });
   const errors = Object.values(state).filter((input) => input.error);
