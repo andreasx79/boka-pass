@@ -14,7 +14,11 @@ import {
   IconButton,
   Typography,
 } from "@mui/material";
-import { GetTimeFromDate } from "../hooks/timestamp";
+import {
+  GetTimeFromDate,
+  HasWorkoutFinished,
+  IsWorkoutInProgress,
+} from "../hooks/timestamp";
 import { Workout } from "../providers/workouts";
 import { useAuth } from "../core/providers/auth";
 import { firestore } from "../core/";
@@ -76,16 +80,16 @@ export default function HomeWorkout({
   }, [participantsList]);
 
   return (
-    <Card>
+    <Card sx={{backgroundColor: HasWorkoutFinished(endTime.toDate()) ? "default" : "primary"}}>
       <CardHeader
         title={
-          <Typography sx={{ fontWeight: "bold", fontSize: "1rem" }}>
+          <Typography sx={{ fontWeight: HasWorkoutFinished(endTime.toDate()) ? "normal" : "bold" , fontSize: "1rem" }}>
             {SetWorkoutHeader(type)}
           </Typography>
         }
         subheader={
           <Typography sx={{ fontWeight: "bold", fontSize: "1rem" }}>
-            {getTimeSpan()}
+            { HasWorkoutFinished(endTime.toDate()) ? "" :  getTimeSpan()}
           </Typography>
         }
         action={
@@ -95,33 +99,45 @@ export default function HomeWorkout({
             <Button onClick={handleCheck} variant="text" color="error">
               Avboka
             </Button>
+          ) : Timestamp.now() <
+            Timestamp.fromMillis(
+              (startTime.seconds - registrationTime * 3600) * 1000
+            ) && participantsCount < numberOfPlaces ? (
+            <Button onClick={handleCheck} variant="text">
+              Boka
+            </Button>
+          ) : IsWorkoutInProgress(startTime.toDate(), endTime.toDate()) ? (
+            <Typography variant="body1" color="default" sx={{ fontSize: "0.85rem", margin: ".5rem", fontWeight: 500 }}>PÅGÅENDE</Typography>
           ) : (
-            Timestamp.now() <
-              Timestamp.fromMillis(
-                (startTime.seconds - registrationTime * 3600) * 1000
-              ) && (
-              <Button onClick={handleCheck} variant="text">
-                Boka
-              </Button>
-            )
+            HasWorkoutFinished(endTime.toDate()) && 
+            <IconButton
+            aria-label="details"
+            component={RouterLink}
+            to={`/workouts/${id}`}
+          >
+            <Typography variant="body1" sx={{ fontSize: "0.9rem", fontWeight: 500 }}>AVSLUTAD</Typography>
+          </IconButton>
           )
         }
       />
-      <CardContent sx={{ paddingTop: 0, paddingBottom: 1 }}>
-        <Typography variant="body1">{body}</Typography>
-      </CardContent>
 
+      { HasWorkoutFinished(endTime.toDate()) ? null : 
+      <><CardContent sx={{ paddingTop: 0, paddingBottom: 1 }}>
+      <Typography variant="body1">{body}</Typography>
+    </CardContent>
       <Box
         sx={{
           display: "flex",
           marginLeft: ".2rem",
           justifyContent: "space-between",
           alignItems: "center",
-        }}>
+        }}
+      >
         <IconButton
           aria-label="details"
           component={RouterLink}
-          to={`/workouts/${id}`}>
+          to={`/workouts/${id}`}
+        >
           <Button size="large" sx={{ paddingLeft: "5px" }}>
             LÄS MER
           </Button>
@@ -132,11 +148,12 @@ export default function HomeWorkout({
             flexDirection: "row",
             alignItems: "center",
             marginRight: "1rem",
-          }}>
+          }}
+        >
           <People sx={{ marginRight: ".5rem", fontSize: "1.5rem" }} />
           {participantsCount}/{numberOfPlaces}
         </Box>
-      </Box>
+      </Box> </>}
     </Card>
   );
 }
