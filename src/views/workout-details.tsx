@@ -73,7 +73,7 @@ export default function DetailedWorkout({ window }: Props) {
             {workout.body}
           </Typography>
           <Typography sx={{ fontSize: '1.1rem', marginBottom: '1rem' }}>
-            {workout.coaches.length > 0 && (
+            {workout.coaches?.length > 0 && (
               <>
                 <b>Tränare:</b>{' '}
                 {workout.coaches.map((c, i) => (
