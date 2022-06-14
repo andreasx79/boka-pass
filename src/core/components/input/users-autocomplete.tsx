@@ -21,6 +21,15 @@ export default function UsersAutocomplete(props: UsersAutocompleteProps) {
   const componentLoading = props.componentLoading;
   const onChangeCallback = props.onChangeCallback;
 
+  const compareUsers = (userOne: PublicUser, userTwo: PublicUser) => {
+    return (
+      userOne.uid === userTwo.uid &&
+      userOne.displayName === userTwo.displayName &&
+      userOne.email === userTwo.email &&
+      userOne.phoneNumber === userTwo.phoneNumber
+    );
+  };
+
   return (
     <Autocomplete
       disabled={componentLoading}
@@ -30,6 +39,7 @@ export default function UsersAutocomplete(props: UsersAutocompleteProps) {
       id={id}
       options={users}
       getOptionLabel={(user: PublicUser) => user.displayName}
+      isOptionEqualToValue={(option, value) => compareUsers(option, value)}
       onChange={onChangeCallback}
       renderInput={(params) => (
         <TextField

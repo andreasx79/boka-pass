@@ -24,7 +24,7 @@ import UsersAutocomplete from "../input/users-autocomplete";
 export default function AccountAdmins() {
   const { admin } = useAuth();
 
-  const { users, loading: usersLoading, error: usersError } = useUsers();
+  const { usersExt, loading: usersLoading, error: usersError } = useUsers();
 
   const [openAdmin, setOpenAdmin] = useState(false);
   const [inputAdmin, setInputAdmin] = useState<string[]>([]);
@@ -95,7 +95,7 @@ export default function AccountAdmins() {
                 <UsersAutocomplete
                   id="admins"
                   label="Administratör"
-                  users={users.filter((user) => !user.isAdmin)}
+                  users={usersExt.filter((user) => !user.isAdmin)}
                   usersLoading={usersLoading}
                   usersError={usersError!}
                   componentLoading={loadingAdmin}
@@ -136,7 +136,7 @@ export default function AccountAdmins() {
                 <UsersAutocomplete
                   id="coaches"
                   label="Tränare"
-                  users={users.filter((user) => !user.isCoach)}
+                  users={usersExt.filter((user) => !user.isCoach)}
                   usersLoading={usersLoading}
                   usersError={usersError!}
                   componentLoading={loadingCoach}

@@ -14,6 +14,13 @@ interface UsersContext {
   loading: boolean;
   error: string | null;
   users: PublicUser[];
+  usersExt: PublicUserExtended[];
+}
+
+export interface PublicUserExtended extends PublicUser {
+  isAdmin: boolean;
+  isCoach: boolean;
+  photoURL: string;
 }
 
 export interface PublicUser {
@@ -21,9 +28,6 @@ export interface PublicUser {
   displayName: string;
   email: string;
   phoneNumber: string;
-  isAdmin: boolean;
-  isCoach: boolean;
-  photoURL: string;
 }
 
 const Users = createContext({} as UsersContext);
@@ -31,6 +35,7 @@ const Users = createContext({} as UsersContext);
 export default function UsersProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [usersExt, setUsersExt] = useState<PublicUserExtended[]>([]);
   const [users, setUsers] = useState<PublicUser[]>([]);
 
   useEffect(() => {
@@ -41,18 +46,32 @@ export default function UsersProvider({ children }: { children: ReactNode }) {
     q = collection(firestore, "/users");
 
     setUsers([]);
+    setUsersExt([]);
 
     unsub = onSnapshot(
       q,
       (snapshot) => {
+        const usersExt: PublicUserExtended[] = [];
         const users: PublicUser[] = [];
         snapshot.forEach((docs) => {
-          users.push({
-            uid: docs.id,
-            ...docs.data(),
+          users.push({ 
+            uid: docs.id, 
+            displayName: docs.data().displayName,
+            email: docs.data().email,
+            phoneNumber: docs.data().phoneNumber 
           } as PublicUser);
+          usersExt.push({
+            uid: docs.id, 
+            displayName: docs.data().displayName,
+            email: docs.data().email,
+            phoneNumber: docs.data().phoneNumber,
+            isAdmin: docs.data().isAdmin,
+            isCoach: docs.data().isCoach,
+            photoURL: docs.data().photoURL
+          } as PublicUserExtended);
         });
 
+        setUsersExt(usersExt);
         setUsers(users);
         setLoading(false);
       },
@@ -65,6 +84,7 @@ export default function UsersProvider({ children }: { children: ReactNode }) {
 
     return () => {
       unsub && unsub();
+      setUsersExt([]);
       setUsers([]);
     };
   }, []);
@@ -75,6 +95,7 @@ export default function UsersProvider({ children }: { children: ReactNode }) {
         loading,
         error,
         users,
+        usersExt
       }}
     >
       {children}

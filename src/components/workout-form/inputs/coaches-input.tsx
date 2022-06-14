@@ -17,7 +17,17 @@ type Props = {
 };
 
 const CoachInput = ({ dispatch, loading, coaches }: Props) => {
-  const { users, error, loading: usersLoading } = useUsers();
+  const { usersExt, error, loading: usersLoading } = useUsers();
+
+  
+  const compareUsers = (userOne: PublicUser, userTwo: PublicUser) => {
+    return (
+      userOne.uid === userTwo.uid &&
+      userOne.displayName === userTwo.displayName &&
+      userOne.email === userTwo.email &&
+      userOne.phoneNumber === userTwo.phoneNumber
+    );
+  };
 
   return (
     <Autocomplete
@@ -26,14 +36,21 @@ const CoachInput = ({ dispatch, loading, coaches }: Props) => {
       loadingText={error != null ? error : "loading.."}
       multiple
       id="coaches"
-      options={users.filter((user) => user.isCoach)}
-      freeSolo
+      options={usersExt.filter((user) => user.isCoach)}
       value={coaches.input as PublicUser[]}
-      getOptionLabel={(option: any) => option.displayName}
+      getOptionLabel={(option: PublicUser) => option.displayName}
+      isOptionEqualToValue={(option, value) => compareUsers(option, value)}
       onChange={(e, v: PublicUser[]) => {
         dispatch({
           type: FormInputs.coaches,
-          payload: v,
+          payload: v?.map((user) => {
+            return {
+              uid: user.uid,
+              displayName: user.displayName,
+              email: user.email,
+              phoneNumber: user.phoneNumber,
+            };
+          }) as PublicUser[]
         });
       }}
       renderTags={(values: readonly PublicUser[], getTagProps) => {
