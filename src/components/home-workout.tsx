@@ -80,16 +80,16 @@ export default function HomeWorkout({
   }, [participantsList]);
 
   return (
-    <Card>
+    <Card sx={{backgroundColor: HasWorkoutFinished(endTime.toDate()) ? "default" : "primary"}}>
       <CardHeader
         title={
-          <Typography sx={{ fontWeight: "bold", fontSize: "1rem" }}>
+          <Typography sx={{ fontWeight: HasWorkoutFinished(endTime.toDate()) ? "normal" : "bold" , fontSize: "1rem" }}>
             {SetWorkoutHeader(type)}
           </Typography>
         }
         subheader={
           <Typography sx={{ fontWeight: "bold", fontSize: "1rem" }}>
-            {getTimeSpan()}
+            { HasWorkoutFinished(endTime.toDate()) ? "" :  getTimeSpan()}
           </Typography>
         }
         action={
@@ -107,18 +107,24 @@ export default function HomeWorkout({
               Boka
             </Button>
           ) : IsWorkoutInProgress(startTime.toDate(), endTime.toDate()) ? (
-            <Button disableRipple variant="text">Pågående</Button>
+            <Typography variant="body1" color="default" sx={{ fontSize: "0.85rem", margin: ".5rem", fontWeight: 500 }}>PÅGÅENDE</Typography>
           ) : (
-            <Button disableRipple variant="text" color="primary">
-              {HasWorkoutFinished(endTime.toDate()) && "Avslutat"}
-            </Button>
+            HasWorkoutFinished(endTime.toDate()) && 
+            <IconButton
+            aria-label="details"
+            component={RouterLink}
+            to={`/workouts/${id}`}
+          >
+            <Typography variant="body1" sx={{ fontSize: "0.9rem", fontWeight: 500 }}>AVSLUTAD</Typography>
+          </IconButton>
           )
         }
       />
-      <CardContent sx={{ paddingTop: 0, paddingBottom: 1 }}>
-        <Typography variant="body1">{body}</Typography>
-      </CardContent>
 
+      { HasWorkoutFinished(endTime.toDate()) ? null : 
+      <><CardContent sx={{ paddingTop: 0, paddingBottom: 1 }}>
+      <Typography variant="body1">{body}</Typography>
+    </CardContent>
       <Box
         sx={{
           display: "flex",
@@ -147,7 +153,7 @@ export default function HomeWorkout({
           <People sx={{ marginRight: ".5rem", fontSize: "1.5rem" }} />
           {participantsCount}/{numberOfPlaces}
         </Box>
-      </Box>
+      </Box> </>}
     </Card>
   );
 }

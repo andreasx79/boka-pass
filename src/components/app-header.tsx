@@ -8,6 +8,7 @@ import { Workout } from '../providers/workouts'
 import { useNavigate } from 'react-router-dom'
 import { Link as RouterLink } from 'react-router-dom'
 import { useState } from 'react'
+import { useAuth } from '../core/providers/auth'
 
 type Props = {
     window ? : () => Window
@@ -39,6 +40,7 @@ type Props = {
   }
 
 export default function AppHeader({window, workout, path, edit, onDelete} : Props ) {
+      const { admin } = useAuth();
       const trigger = useScrollTrigger({
         disableHysteresis: true,
         threshold: workout? 100: 0,
@@ -66,7 +68,7 @@ export default function AppHeader({window, workout, path, edit, onDelete} : Prop
       <Typography variant="h6" component="div" color="inherit" sx={{ flexGrow: 1, maxWidth: "20rem", minWidth: "17rem"}}>
       { workout ? edit ? "Redigera Pass" : trigger && SetWorkoutHeader(workout.type) : 'Skapa Pass' }
       </Typography> 
-      { path !== undefined ?
+      {  admin && path !== undefined ?
       <IconButton
         aria-label="edit"
         size="large"
@@ -78,7 +80,7 @@ export default function AppHeader({window, workout, path, edit, onDelete} : Prop
         to={path}
       >
         <Edit />
-      </IconButton>  :  workout && edit && workout.participantsCount<=0 && onDelete && (
+      </IconButton>  :  admin && workout && edit && workout.participantsCount<=0 && onDelete && (
         <IconButton
         aria-label="delete"
         size="large"
