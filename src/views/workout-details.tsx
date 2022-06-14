@@ -90,7 +90,7 @@ export default function DetailedWorkout({ window }: Props) {
             <Typography sx={{ fontSize: "1.1rem", fontWeight: "bold" }}>
               {`Deltagare (${workout.participantsCount}/${workout.numberOfPlaces})`}
             </Typography>
-            <Typography>
+            <Typography sx={{marginBottom:"5rem"}}>
               {workout.participantsList.map(
                 ({ displayName, email, phone }, key) => (
                   <ListItemText
