@@ -1,21 +1,30 @@
 const functions = require("firebase-functions");
 const admin = require("firebase-admin");
+const { auth } = require("firebase-admin");
 admin.initializeApp();
-exports.createUser = functions.auth
-  .user()
-  .onCreate(({ uid, email, displayName, phoneNumber, photoURL }) => {
+
+exports.createUser = functions.auth.user().onCreate(
+  ({ uid, email, displayName, phoneNumber, photoURL }) => {
+    const profile = Object.fromEntries(
+      Object.entries({ displayName }).filter(([key, value]) => value !== null)
+    )
+
     admin
       .firestore()
-      .collection("users")
+      .collection('users')
       .doc(uid)
-      .set({
-        email: email ?? "",
-        displayName: displayName ?? "",
-        phoneNumber: phoneNumber ?? "",
-        photoURL: photoURL ?? "",
-      })
-      .catch((e) => console.log(e));
-  });
+      .set(
+        {
+          email: email ?? '',
+          phoneNumber: phoneNumber ?? '',
+          photoURL: photoURL ?? '',
+          ...profile,
+        },
+        { merge: true }
+      )
+      .catch((e) => console.log(e))
+})
+
 
 exports.deleteUser = functions.auth.user().onDelete(({ uid }) => {
   admin.firestore().collection("users").doc(uid).delete();

@@ -7,13 +7,16 @@ import {
   sendPasswordResetEmail, 
   signInWithEmailAndPassword, 
   signInWithRedirect,
-  signOut as signOutFirebase
+  signOut as signOutFirebase,
 } from 'firebase/auth'
 
-import { auth } from '..'
+import { auth, firestore } from '..'
 import { useAuth } from '../providers/auth'
+import { doc, setDoc } from "firebase/firestore";
+import { NameError } from '../exceptions/NameError'
 
 interface ErrorTypes {
+  name?: string
   email?: string
   password?: string
   other?: string
@@ -91,8 +94,8 @@ export function useResetPassword(): [
 }
 
 export function useRegisterEmail(): [
-  (email: string, password: string) => void, 
-  boolean, 
+  (email: string, password: string, name: string) => void,
+  boolean,
   ErrorTypes | null,
   () => void
 ] {
@@ -101,29 +104,39 @@ export function useRegisterEmail(): [
 
   const clearError = () => setError(null)
 
-  const registerEmail = async (email: string, password: string) => {
+  const registerEmail = async (
+    email: string,
+    password: string,
+    name: string
+  ) => {
     setLoading(true)
 
     try {
-      await createUserWithEmailAndPassword(auth, email, password)
+      if (!name) throw new NameError('Du har inte fyllt i namn')
+
+      const res = await createUserWithEmailAndPassword(auth, email, password)
+      const docRef = doc(firestore, 'users', res.user.uid)
+      await setDoc(docRef, { displayName: name }, { merge: true })
+
       setLoading(false)
     } catch (e) {
       const err = e as AuthError
-  
       switch (err.code) {
         case 'auth/invalid-email':
           setError({ email: 'Du har inte skrivit en giltig e-post' })
           break
-  
+
         case 'auth/user-not-found':
           setError({ email: 'E-post kunde inte hittas' })
           break
-  
+
         default:
-          setError({ email: 'Någonting gick fel, försök igen' })
-      
+          if (e instanceof NameError)
+            setError({ name: e.message })
+          else
+            setError({ other: 'Någonting gick fel, försök igen' })
       }
-      
+
       setLoading(false)
     }
   }

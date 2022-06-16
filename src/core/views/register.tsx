@@ -28,6 +28,7 @@ export default function Register() {
     useRegisterEmail();
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+  const [name, setName] = useState<string>("");
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [showPasswordButton, setShowPasswordButton] = useState(false);
 
@@ -38,7 +39,7 @@ export default function Register() {
 
   const handleRegisterAccount = async () => {
     setShowPassword(false);
-    registerEmail(email, password);
+    registerEmail(email, password, name);
   };
 
   return (
@@ -48,7 +49,8 @@ export default function Register() {
           component={RouterLink}
           to="/login"
           aria-label="delete"
-          size="large">
+          size="large"
+        >
           <ArrowBack />
         </IconButton>
       </Box>
@@ -56,9 +58,10 @@ export default function Register() {
       <Box
         mt={1}
         sx={{
-          display: "flex",
-          alignItems: "center",
-        }}>
+          display: 'flex',
+          alignItems: 'center',
+        }}
+      >
         <PersonAdd fontSize="large" color="disabled" />
         <Typography variant="h6" component="h1" ml={2}>
           Registrera konto
@@ -66,7 +69,21 @@ export default function Register() {
       </Box>
 
       <FormControl fullWidth sx={{ mt: 2 }} variant="outlined">
-        <InputLabel htmlFor="email" error={!!errorRegister}>
+        <InputLabel htmlFor="name" error={!!errorRegister?.name || !!errorRegister?.other}>
+          Namn
+        </InputLabel>
+        <OutlinedInput
+          id="name"
+          label="Namn"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          disabled={loadingRegister}
+          error={!!errorRegister?.name || !!errorRegister?.other}
+        />
+      </FormControl>
+
+      <FormControl fullWidth sx={{ mt: 2 }} variant="outlined">
+        <InputLabel htmlFor="email" error={!!errorRegister?.email || !!errorRegister?.other}>
           E-post
         </InputLabel>
         <OutlinedInput
@@ -75,7 +92,7 @@ export default function Register() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           disabled={loadingRegister}
-          error={!!errorRegister}
+          error={!!errorRegister?.email || !!errorRegister?.other}
         />
       </FormControl>
 
@@ -85,11 +102,11 @@ export default function Register() {
           id="password"
           label="Lösenord"
           value={password}
-          type={showPassword ? "text" : "password"}
+          type={showPassword ? 'text' : 'password'}
           onFocus={() => setShowPasswordButton(true)}
           onBlur={() => setShowPasswordButton(false)}
           onChange={(e) => setPassword(e.target.value)}
-          onKeyUp={(e) => e.key === "Enter" && handleRegisterAccount()}
+          onKeyUp={(e) => e.key === 'Enter' && handleRegisterAccount()}
           disabled={loadingRegister}
           endAdornment={
             showPasswordButton && (
@@ -99,7 +116,8 @@ export default function Register() {
                   onClick={handleShowPassword}
                   onMouseDown={handleMouseDown}
                   disabled={loadingRegister}
-                  edge="end">
+                  edge="end"
+                >
                   {showPassword ? <VisibilityOff /> : <Visibility />}
                 </IconButton>
               </InputAdornment>
@@ -115,7 +133,8 @@ export default function Register() {
           loading={loadingRegister}
           variant="contained"
           disabled={loadingRegister}
-          onClick={handleRegisterAccount}>
+          onClick={handleRegisterAccount}
+        >
           Registrera
         </LoadingButton>
       </Box>
@@ -124,7 +143,8 @@ export default function Register() {
         open={!!errorRegister}
         autoHideDuration={6000}
         onClose={clearErrorRegister}
-        anchorOrigin={{ vertical: "top", horizontal: "right" }}>
+        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+      >
         <Alert
           severity="error"
           action={
@@ -132,15 +152,18 @@ export default function Register() {
               aria-label="close"
               color="inherit"
               size="small"
-              onClick={clearErrorRegister}>
+              onClick={clearErrorRegister}
+            >
               <Close />
             </IconButton>
-          }>
+          }
+        >
+          {errorRegister?.name}
           {errorRegister?.email}
           {errorRegister?.password}
           {errorRegister?.other}
         </Alert>
       </Snackbar>
     </Container>
-  );
+  )
 }
