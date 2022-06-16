@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Logout } from '@mui/icons-material'
 import { 
   Box,
   Button, 
@@ -8,7 +7,6 @@ import {
   DialogContent, 
   DialogContentText, 
   DialogTitle, 
-  IconButton 
 } from '@mui/material'
 
 import { useSignOut } from '../../hooks/auth'
@@ -20,40 +18,40 @@ export default function AccountLogout({ onSignout }: { onSignout: () => void}) {
 
   if (loading) return <Loading />
 
-  return <>
-    <Box sx={{
-      position: 'absolute',
-      top: 8,
-      right: 8
-    }}>
-      <IconButton 
-        onClick={() => set(true)}
-        size="large"
+  return (
+    <>
+      <Box
+        sx={{
+          position: 'absolute',
+          top: 8,
+          right: 8,
+        }}
       >
-        <Logout color="error" />
-      </IconButton>
-    </Box>
+        <Button variant="text" color="inherit" onClick={() => set(true)}>Logga ut</Button>
+        
+      </Box>
 
-    <Dialog
-      open={open}
-      onClose={() => set(false)}
-      fullWidth
-      maxWidth="xs"
-      aria-labelledby="alert-dialog-title"
-      aria-describedby="alert-dialog-description"
-    >
-      <DialogTitle id="alert-dialog-title">
-        Logga ut?
-      </DialogTitle>
-      <DialogContent>
-        <DialogContentText id="alert-dialog-description">
-          Är du säker på att du vill logga ut?
-        </DialogContentText>
-      </DialogContent>
-      <DialogActions>
-        <Button onClick={() => set(false)}>Avbryt</Button>
-        <Button onClick={signOut} autoFocus color="error">Logga ut</Button>
-      </DialogActions>
-    </Dialog>
-  </>
+      <Dialog
+        open={open}
+        onClose={() => set(false)}
+        fullWidth
+        maxWidth="xs"
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+      >
+        <DialogTitle id="alert-dialog-title">Logga ut?</DialogTitle>
+        <DialogContent>
+          <DialogContentText id="alert-dialog-description">
+            Är du säker på att du vill logga ut?
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => set(false)}>Avbryt</Button>
+          <Button onClick={signOut} autoFocus color="error">
+            Logga ut
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </>
+  )
 }
