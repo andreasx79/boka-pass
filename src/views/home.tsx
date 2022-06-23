@@ -1,6 +1,7 @@
 import { Box, Container, Grid, Typography } from '@mui/material'
 
 import src from '../assets/ssk.png'
+import srcDark from '../assets/loggoDarkMode.png'
 import Loading from '../core/views/loading'
 import HomeWorkout from '../components/home-workout'
 import { useAuth } from '../core/providers/auth'
@@ -9,7 +10,7 @@ import HomeAdd from '../components/home-add'
 import { FormatDate, GetDisplayDate } from '../hooks/timestamp'
 
 export default function Home() {
-  const { admin } = useAuth()
+  const { user, admin } = useAuth()
   const { loading, workouts, workoutDates } = useWorkouts()
 
   if (loading) return <Loading />
@@ -24,12 +25,12 @@ export default function Home() {
         }}>
         <Box
           sx={{
-            width: 96,
-            height: 96,
+            width: 45,
+            height: 45,
           }}>
           <img
             style={{ maxWidth: '100%' }}
-            src={src}
+            src={user?.theme === 'light'? src : srcDark}
             alt="Sunderby Sportklubb"
           />
         </Box>
