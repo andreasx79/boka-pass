@@ -67,6 +67,7 @@ export default function Login() {
           height: 128
         }}>
           <img
+          style={{ maxWidth: '100%' }}
             src={src}
             alt="Sunderby Sportklubb"
           />
