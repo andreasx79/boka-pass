@@ -34,10 +34,10 @@ const BodyInput = ({ handleErrorRefs, dispatch, loading, body }: Props) => {
       <TextField
         multiline
         id="body"
-        label="Beskrivning"
+        label="Övrigt"
         value={body.input}
-        minRows={3}
-        maxRows={3}
+        minRows={2}
+        maxRows={2}
         onChange={(e) =>
           dispatch({ type: FormInputs.body, payload: e.target.value })
         }

@@ -67,16 +67,16 @@ function parseMonth(month: number) {
 
 export function GetDisplayDate(date: Date, shortFormat?: boolean) {
   if (date.getMonth() === new Date().getMonth()) {
-    if (date.getDate() === new Date().getDate()) return "Idag";
-    if (date.getDate() === new Date().getDate() + 1) return "Imorgon";
+    if (date.getDate() === new Date().getDate()) return "IDAG";
+    if (date.getDate() === new Date().getDate() + 1) return "IMORGON";
   }
   return shortFormat
     ? `${parseDay(date.getDay())} ${date.getDate()} ${parseMonth(
         date.getMonth()
-      )}`
-    : `${parseDay(date.getDay())} ${date.getDate()} ${parseMonth(
+      ).toUpperCase()}`
+    : `${parseDay(date.getDay()).toUpperCase()} ${date.getDate()} ${parseMonth(
         date.getMonth()
-      )} ${date.getFullYear()}`;
+      ).toUpperCase()} ${date.getFullYear()}`;
 }
 
 export function FormatDate(date: Date) {

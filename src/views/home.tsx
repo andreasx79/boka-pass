@@ -44,7 +44,7 @@ export default function Home() {
           workoutDates.map((wDate, key) => (
             <Grid key={key} container spacing={1} justifyContent="flex-start">
               <Grid item xs={12}>
-                <h3>{GetDisplayDate(wDate)}</h3>{' '}
+                <h4>{GetDisplayDate(wDate)}</h4>{' '}
               </Grid>
               {workouts
                 .filter(

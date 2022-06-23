@@ -41,7 +41,7 @@ const ViewWorkout = ({
   const [w] = workouts.filter((w) => w.id === id).map((w, key) => w);
 
   return (
-    <Container maxWidth="xs" sx={{ position: "relative" }}>
+    <Container maxWidth="xs" sx={{ position: "relative"}}>
       <AppHeader edit={edit} workout={w} onDelete={onDelete} />
       <Grid
         container
@@ -52,14 +52,6 @@ const ViewWorkout = ({
           <TitleInput
             handleErrorRefs={handleErrorRefs}
             type={workout[FormInputs.type]}
-            dispatch={dispatch}
-            loading={loading}
-          />
-        </Grid>
-        <Grid item>
-          <BodyInput
-            handleErrorRefs={handleErrorRefs}
-            body={workout[FormInputs.body]}
             dispatch={dispatch}
             loading={loading}
           />
@@ -143,7 +135,15 @@ const ViewWorkout = ({
             />
           </Grid>
         }
-        <Grid item container justifyContent={"space-between"}>
+        <Grid item>
+          <BodyInput
+            handleErrorRefs={handleErrorRefs}
+            body={workout[FormInputs.body]}
+            dispatch={dispatch}
+            loading={loading}
+          />
+        </Grid>
+        <Grid item container justifyContent={"space-between"} sx={{paddingBottom: "10rem"}}>
           <Grid item>
             <Button
               disabled={loading}
