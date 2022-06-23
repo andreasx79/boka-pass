@@ -14,7 +14,6 @@ import { useParams } from 'react-router-dom'
 import {
   GetDisplayDate,
   GetTimeSpan,
-  HasWorkoutFinished,
 } from '../hooks/timestamp'
 import { useWorkouts } from '../providers/workouts'
 import { GetImage } from '../assets/workout-image-provider'
@@ -27,7 +26,7 @@ import {
   AccessTime,
   Info,
   Backpack,
-  FiberManualRecord
+  FiberManualRecord,
 } from '@mui/icons-material'
 import { useAuth } from '../core/providers/auth'
 import { deleteDoc, doc, setDoc, Timestamp } from 'firebase/firestore'
@@ -53,16 +52,6 @@ export default function DetailedWorkout({ window }: Props) {
   const { user } = useAuth()
   const [loading, setLoading] = useState(false)
   const [inParticipantsList, setInParticipantsList] = useState(false)
-  const spotsAvailable = workout.participantsCount < workout.numberOfPlaces
-  const isRegistrationOpen =
-    Timestamp.now() <
-    Timestamp.fromMillis((workout.startTime.seconds - workout.registrationTime * 3600) * 1000)
-  const isBookable = spotsAvailable && !IsWorkoutInProgress() && !HasWorkoutFinished(workout.endTime.toDate()) && isRegistrationOpen
-
-  function IsWorkoutInProgress() {
-    const now = new Date()
-    return now <= workout.endTime.toDate() && now >= workout.startTime.toDate()
-  }
 
   const handleCheck = async () => {
     setLoading(true)
@@ -144,54 +133,58 @@ export default function DetailedWorkout({ window }: Props) {
               >
                 {SetWorkoutHeader(workout.type)}
               </Typography>
-              {loading ? (
-                <CircularProgress
-                  sx={{
-                    fontSize: '6rem',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    alignSelf: 'center',
-                    margin: '0 auto',
-                    width: '20rem',
-                    height: '20rem',
-                  }}
-                />
-              ) : (
-                isBookable &&  (
-                  <Button
-                    disableRipple
-                    onClick={handleCheck}
-                    variant="contained"
-                    sx={{
-                      fontSize: '1.5rem',
-                      display: 'flex',
-                      justifyContent: 'center',
-                      alignSelf: 'center',
-                      margin: '0 auto',
-                      width: '7rem',
-                      height: '3rem',
-                    }}
-                  >
-                    {inParticipantsList ? 'avboka' : 'boka'}
-                  </Button>
-                )
-              )}
             </Box>
           </Box>
         </Box>
-        <Box sx={{ margin: '1rem 0 0 1.5rem' }}>
-          <Typography sx={{ fontSize: '1.3rem', fontWeight: 'bold' }}>
-            {GetDisplayDate(workout.date.toDate(), true)}
-          </Typography>
-          <Typography
+        <Box
+          sx={{
+            margin: '1rem 0 0 1.5rem',
+            display: 'flex',
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+          }}
+        >
+          <Box
             sx={{
-              fontSize: '1.3rem',
-              fontWeight: 'bold',
-              marginBottom: '1rem',
+              marginTop: '.2rem',
             }}
           >
-            {GetTimeSpan(workout.startTime, workout.endTime)}
-          </Typography>
+            <Typography sx={{ fontSize: '1.3rem', fontWeight: 'bold' }}>
+              {GetDisplayDate(workout.date.toDate(), true)}
+            </Typography>
+            <Typography
+              sx={{
+                fontSize: '1.3rem',
+                fontWeight: 'bold',
+                marginBottom: '1rem',
+              }}
+            >
+              {GetTimeSpan(workout.startTime, workout.endTime)}
+            </Typography>
+          </Box>
+          <Box>
+            {loading ? (
+              <CircularProgress
+                sx={{
+                  margin: '0 2.5rem 0 0',
+                }}
+              />
+            ) : (
+              <Button
+                disableRipple
+                onClick={handleCheck}
+                variant={inParticipantsList ? 'outlined' : 'contained'}
+                sx={{
+                  fontSize: '1rem',
+                  margin: '0 1rem 0 0',
+                  width: '6rem',
+                  height: '2.5rem',
+                }}
+              >
+                {inParticipantsList ? 'avboka' : 'boka'}
+              </Button>
+            )}
+          </Box>
         </Box>
 
         <Box
@@ -218,28 +211,32 @@ export default function DetailedWorkout({ window }: Props) {
                 />
               </ListItemButton>
             </ListItem>
-            {workout.collectionTime > 0 &&<ListItem disablePadding>
-              <ListItemButton sx={{ padding: 0 }}>
-                <ListItemIcon sx={{ minWidth: '2rem' }}>
-                  <FiberManualRecord />
-                </ListItemIcon>
-                <ListItemText
-                  primaryTypographyProps={{ fontSize: '1.2rem' }}
-                  primary={`Samling ${workout.collectionTime}min innan start`}
-                />
-              </ListItemButton>
-           </ListItem>}
-           {workout.registrationTime > 0 && <ListItem disablePadding>
-              <ListItemButton sx={{ padding: 0 }}>
-                <ListItemIcon sx={{ minWidth: '2rem' }}>
-                  <FiberManualRecord />
-                </ListItemIcon>
-                <ListItemText
-                  primaryTypographyProps={{ fontSize: '1.2rem' }}
-                  primary={`Boka senast ${workout.registrationTime}h innan start`}
-                />
-              </ListItemButton>
-            </ListItem> }
+            {workout.collectionTime > 0 && (
+              <ListItem disablePadding>
+                <ListItemButton sx={{ padding: 0 }}>
+                  <ListItemIcon sx={{ minWidth: '2rem' }}>
+                    <FiberManualRecord />
+                  </ListItemIcon>
+                  <ListItemText
+                    primaryTypographyProps={{ fontSize: '1.2rem' }}
+                    primary={`Samling ${workout.collectionTime}min innan start`}
+                  />
+                </ListItemButton>
+              </ListItem>
+            )}
+            {workout.registrationTime > 0 && (
+              <ListItem disablePadding>
+                <ListItemButton sx={{ padding: 0 }}>
+                  <ListItemIcon sx={{ minWidth: '2rem' }}>
+                    <FiberManualRecord />
+                  </ListItemIcon>
+                  <ListItemText
+                    primaryTypographyProps={{ fontSize: '1.2rem' }}
+                    primary={`Boka senast ${workout.registrationTime}h innan start`}
+                  />
+                </ListItemButton>
+              </ListItem>
+            )}
             <ListItem disablePadding>
               <ListItemButton sx={{ padding: 0 }}>
                 <ListItemIcon sx={{ minWidth: '2rem' }}>
@@ -260,7 +257,8 @@ export default function DetailedWorkout({ window }: Props) {
                   primaryTypographyProps={{ fontSize: '1.2rem' }}
                   primary={
                     workout.coaches?.length > 0 ? (
-                      <>Coach: {' '} 
+                      <>
+                        Coach:{' '}
                         {workout.coaches.map((c, i) => (
                           <span key={i}>
                             {c.displayName}
@@ -286,42 +284,46 @@ export default function DetailedWorkout({ window }: Props) {
                 />
               </ListItemButton>
             </ListItem>
-            {workout.gear.length > 0 && <ListItem disablePadding>
-              <ListItemButton sx={{ padding: 0 }}>
-                <ListItemIcon sx={{ minWidth: '2rem' }}>
-                  <Backpack />
-                </ListItemIcon>
-                <ListItemText
-                  primaryTypographyProps={{ fontSize: '1.2rem' }}
-                  primary={
-                    workout.gear.length > 0 && (
-                      <>
-                        Ta med{' '}
-                        {workout.gear.map((g, index) => {
-                          return (
-                            <span key={index}>
-                              {g}
-                              {index + 1 !== workout.gear.length && ','}{' '}
-                            </span>
-                          )
-                        })}{' '}
-                      </>
-                    )
-                  }
-                />
-              </ListItemButton>
-            </ListItem>}
-            { workout.body.length > 0 && <ListItem disablePadding>
-              <ListItemButton sx={{ padding: 0 }}>
-                <ListItemIcon sx={{ minWidth: '2rem' }}>
-                  <Info />
-                </ListItemIcon>
-                <ListItemText
-                  primaryTypographyProps={{ fontSize: '1.2rem' }}
-                  primary={workout.body}
-                />
-              </ListItemButton>
-            </ListItem>}
+            {workout.gear.length > 0 && (
+              <ListItem disablePadding>
+                <ListItemButton sx={{ padding: 0 }}>
+                  <ListItemIcon sx={{ minWidth: '2rem' }}>
+                    <Backpack />
+                  </ListItemIcon>
+                  <ListItemText
+                    primaryTypographyProps={{ fontSize: '1.2rem' }}
+                    primary={
+                      workout.gear.length > 0 && (
+                        <>
+                          Ta med{' '}
+                          {workout.gear.map((g, index) => {
+                            return (
+                              <span key={index}>
+                                {g}
+                                {index + 1 !== workout.gear.length && ','}{' '}
+                              </span>
+                            )
+                          })}{' '}
+                        </>
+                      )
+                    }
+                  />
+                </ListItemButton>
+              </ListItem>
+            )}
+            {workout.body.length > 0 && (
+              <ListItem disablePadding>
+                <ListItemButton sx={{ padding: 0 }}>
+                  <ListItemIcon sx={{ minWidth: '2rem' }}>
+                    <Info />
+                  </ListItemIcon>
+                  <ListItemText
+                    primaryTypographyProps={{ fontSize: '1.2rem' }}
+                    primary={workout.body}
+                  />
+                </ListItemButton>
+              </ListItem>
+            )}
           </List>
         </Box>
 

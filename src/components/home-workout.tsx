@@ -123,7 +123,7 @@ export default function HomeWorkout({
                       primary={
                         isBookable
                           ? `${getLength()} min`
-                          : `${getStartTime()} ${getLength()} min`
+                          : `Kl ${getStartTime()}, ${getLength()} min`
                       }
                     />
                   </ListItemButton>
@@ -247,6 +247,7 @@ export default function HomeWorkout({
                     ? 'white'
                     : palette.primary.contrastText,
                   transform: 'rotate(-90deg)',
+                  cursor: isBookable ? 'pointer' : 'default'
                 }}
               >
                 {inParticipantsList
@@ -289,7 +290,6 @@ export default function HomeWorkout({
             </Box>
           )}
         </Box>
-      
     </Card>
   )
 }
