@@ -1,9 +1,11 @@
-import { Box, Divider, ListItemText, Typography } from '@mui/material'
+import { Box, Divider, Typography } from '@mui/material'
 import { useParams } from 'react-router-dom'
 import { GetDisplayDate, GetTimeSpan } from '../hooks/timestamp'
 import { useWorkouts } from '../providers/workouts'
 import { GetImage } from '../assets/workout-image-provider'
 import AppHeader, { SetWorkoutHeader } from '../components/app-header'
+import ParticipantsList from '../components/participants-list'
+import Loading from '../core/views/loading'
 
 type Props = {
   window?: () => Window
@@ -13,6 +15,10 @@ export default function DetailedWorkout({ window }: Props) {
   const { workouts } = useWorkouts()
   const { id } = useParams()
   const [workout] = workouts.filter((w) => w.id === id).map((w, key) => w)
+
+  if (!workout) {
+    return <Loading />
+  }
 
   return (
     <Box sx={{ maxWidth: '25rem', margin: '0 auto' }}>
@@ -118,10 +124,10 @@ export default function DetailedWorkout({ window }: Props) {
             )}
           </Typography>
           <Divider variant="fullWidth" sx={{ margin: '0.5rem 0 1rem 0' }} />
-          <Typography sx={{ fontSize: '1.1rem', fontWeight: 'bold' }}>
+          {/* <Typography sx={{ fontSize: '1.1rem', fontWeight: 'bold' }}>
             {`Deltagare (${workout.participantsCount}/${workout.numberOfPlaces})`}
-          </Typography>
-          <Typography sx={{ marginBottom: '5rem' }}>
+          </Typography> */}
+          {/* <Typography sx={{ marginBottom: '5rem' }}>
             {workout.participantsList.map(
               ({ displayName, email, phone }, key) => (
                 <ListItemText
@@ -135,7 +141,8 @@ export default function DetailedWorkout({ window }: Props) {
                 />
               )
             )}
-          </Typography>
+          </Typography> */}
+          <ParticipantsList workout={workout} />
         </Box>
       </Box>
     </Box>

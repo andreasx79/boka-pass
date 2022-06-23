@@ -1,9 +1,4 @@
-import { 
-  Box, 
-  Container,
-  Grid,
-  Typography,
-} from '@mui/material'
+import { Box, Container, Grid, Typography } from '@mui/material'
 
 import src from '../assets/ssk.png'
 import Loading from '../core/views/loading'
@@ -15,21 +10,23 @@ import { FormatDate, GetDisplayDate } from '../hooks/timestamp'
 
 export default function Home() {
   const { admin } = useAuth()
-  const { loading, workouts, workoutDates} = useWorkouts()
+  const { loading, workouts, workoutDates } = useWorkouts()
 
-  if (loading) return <Loading/>
+  if (loading) return <Loading />
 
   return (
     <Container>
-      <Box sx={{
-        display: 'flex',
-        justifyContent: 'center',
-        marginY: 4,
-      }}>
-        <Box sx={{
-          width: 96,
-          height: 96
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          marginTop: 4,
         }}>
+        <Box
+          sx={{
+            width: 96,
+            height: 96,
+          }}>
           <img
             style={{ maxWidth: '100%' }}
             src={src}
@@ -37,22 +34,37 @@ export default function Home() {
           />
         </Box>
       </Box>
-      <Box sx={{
-         display: 'flex',
-        justifyContent: 'center',
-        flexDirection: 'column',
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          flexDirection: 'column',
         }}>
-        { workoutDates.length > 0 ? workoutDates.map((wDate, key) => (
-         <Grid key={key} container spacing={1} justifyContent="flex-start">
-          <Grid item xs={12}><h3>{GetDisplayDate(wDate)}</h3> </Grid>
-           { workouts
-          .filter(w => FormatDate(w.date.toDate()) === FormatDate(wDate))
-          .sort((a, b) => a.startTime > b.startTime? 1 : -1).map((workout, key) => ( 
-          <Grid key={key} item xs={12} sm={6}>
-            <HomeWorkout workout={workout} />
-          </Grid>))}
-        </Grid>)) :  <Typography sx={{textAlign: "center", marginTop: "2rem", fontWeight: "bold"}}>För närvarande inga pass att visa</Typography>}
-         </Box>
+        {workoutDates.length > 0 ? (
+          workoutDates.map((wDate, key) => (
+            <Grid key={key} container spacing={1} justifyContent="flex-start">
+              <Grid item xs={12}>
+                <h3>{GetDisplayDate(wDate)}</h3>{' '}
+              </Grid>
+              {workouts
+                .filter(
+                  (w) => FormatDate(w.date.toDate()) === FormatDate(wDate)
+                )
+                .sort((a, b) => (a.startTime > b.startTime ? 1 : -1))
+                .map((workout, key) => (
+                  <Grid key={key} item xs={12} sm={6}>
+                    <HomeWorkout workout={workout} />
+                  </Grid>
+                ))}
+            </Grid>
+          ))
+        ) : (
+          <Typography
+            sx={{ textAlign: 'center', marginTop: '2rem', fontWeight: 'bold' }}>
+            För närvarande inga pass att visa
+          </Typography>
+        )}
+      </Box>
       <Box sx={{ height: admin ? 104 : 72 }} />
       <HomeAdd />
     </Container>

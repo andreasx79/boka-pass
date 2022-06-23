@@ -1,12 +1,11 @@
-import { Navigate } from "react-router-dom";
-import FirebaseWorkout from "../components/workout-form/firebase-workout";
-
-import { useAuth } from "../core/providers/auth";
+import { Navigate } from 'react-router-dom'
+import FirebaseWorkout from '../components/workout-form/firebase-workout'
+import { useUserHasCreateWorkoutPermission } from '../hooks/permissions'
 
 export default function Workout() {
-  const { admin } = useAuth();
-  if (!admin) {
-    return <Navigate to={"/"} />;
+  const createWorkoutPermission = useUserHasCreateWorkoutPermission()
+  if (!createWorkoutPermission) {
+    return <Navigate to={'/'} />
   }
-  return <FirebaseWorkout></FirebaseWorkout>;
+  return <FirebaseWorkout></FirebaseWorkout>
 }

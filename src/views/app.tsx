@@ -1,21 +1,18 @@
 import { useEffect, useState } from 'react'
-import { 
-  Navigate, 
-  Route, 
+import {
+  Navigate,
+  Route,
   Routes,
   Link as RouterLink,
-  useLocation
+  useLocation,
 } from 'react-router-dom'
-import { 
-  BottomNavigation, 
-  BottomNavigationAction, 
-  Paper 
+import {
+  BottomNavigation,
+  BottomNavigationAction,
+  Box,
+  Paper,
 } from '@mui/material'
-import { 
-  FitnessCenter,
-  Person, 
-  SvgIconComponent
-} from '@mui/icons-material'
+import { FitnessCenter, Person, SvgIconComponent } from '@mui/icons-material'
 
 import { useAuth } from '../core/providers/auth'
 import Login from '../core/views/login'
@@ -26,8 +23,8 @@ import Home from './home'
 import Workout from './workout'
 import WorkoutDetails from '../views/workout-details'
 
-const routes: { 
-  path: string 
+const routes: {
+  path: string
   label: string
   icon: SvgIconComponent
   element: JSX.Element
@@ -43,49 +40,53 @@ export default function App() {
 
   useEffect(() => {
     setNav(routes.findIndex(({ path }) => path === pathname) ?? -1)
-  // eslint-disable-next-line
+    // eslint-disable-next-line
   }, [pathname])
 
   if (!user)
-    return <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/forgot" element={<Forgot />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/workouts/:id" element={<WorkoutDetails/>} />
-      <Route path="*" element={<Navigate to="/login" replace />} />
-    </Routes>
+    return (
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/forgot" element={<Forgot />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/workouts/:id" element={<WorkoutDetails />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    )
 
-  return <>
-    <Routes>
-      {routes.map(({ path, element }, key) => 
-        <Route key={key} path={path} element={element} />
-      )}
-      <Route path="/workout" element={<Workout />} />
-      <Route path="/workout/:id" element={<Workout />} />
-      <Route path="/account" element={<Account />} />
-      <Route path="/workouts/:id" element={<WorkoutDetails />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+  return (
+    <Box sx={{ marginBottom: 9 }}>
+      <Routes>
+        {routes.map(({ path, element }, key) => (
+          <Route key={key} path={path} element={element} />
+        ))}
+        <Route path="/workout" element={<Workout />} />
+        <Route path="/workout/:id" element={<Workout />} />
+        <Route path="/account" element={<Account />} />
+        <Route path="/workouts/:id" element={<WorkoutDetails />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
 
-    <Paper sx={{ position: 'fixed', bottom: 0, left: 0, right: 0 }} elevation={3}>
-      <BottomNavigation 
-        showLabels
-        value={nav}
-        onChange={(_, val) => {
-          setNav(val)
-
-        }}
-      >
-        {routes.map(({ path, label, icon: Icon }, key) => 
-          <BottomNavigationAction 
-            key={key}
-            label={label} 
-            icon={<Icon />} 
-            component={RouterLink} 
-            to={path}
-          />
-        )}
-      </BottomNavigation>
-    </Paper>
-  </>
+      <Paper
+        sx={{ position: 'fixed', bottom: 0, left: 0, right: 0 }}
+        elevation={3}>
+        <BottomNavigation
+          showLabels
+          value={nav}
+          onChange={(_, val) => {
+            setNav(val)
+          }}>
+          {routes.map(({ path, label, icon: Icon }, key) => (
+            <BottomNavigationAction
+              key={key}
+              label={label}
+              icon={<Icon />}
+              component={RouterLink}
+              to={path}
+            />
+          ))}
+        </BottomNavigation>
+      </Paper>
+    </Box>
+  )
 }
