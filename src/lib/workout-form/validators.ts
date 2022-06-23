@@ -14,18 +14,6 @@ export const typeValidator = (state: WorkoutFormModel) => {
   }
 };
 
-export const bodyValidator = (state: WorkoutFormModel) => {
-  const bodyInput = state[FormInputs.body];
-  const body = bodyInput.input as string;
-  if (!body) {
-    bodyInput.error = true;
-    bodyInput.message = "Lägg till en beskrivning på passet";
-  } else {
-    bodyInput.error = false;
-    bodyInput.message = "";
-  }
-};
-
 export const numberOfPlacesValidator = (state: WorkoutFormModel) => {
   const nrPlacesInput = state[FormInputs.numberOfPlaces];
   const nrPlaces = nrPlacesInput.input as number;
@@ -132,7 +120,6 @@ export const gearValidator = (state: WorkoutFormModel) => {
 
 export const validateAll = (state: WorkoutFormModel) => {
   const validators: ((state: WorkoutFormModel) => void)[] = [
-    bodyValidator,
     numberOfPlacesValidator,
     dateValidator,
     typeValidator,

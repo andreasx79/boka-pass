@@ -7,7 +7,6 @@ import {
 } from "../lib/workout-form/transformers";
 import { Workout } from "../providers/workouts";
 import {
-  bodyValidator,
   dateValidator,
   endTimeValidator,
   gearValidator,
@@ -86,7 +85,6 @@ export default function UseWorkoutFormReducer(
       };
     case FormInputs.body:
       state[FormInputs.body].input = payload as string;
-      bodyValidator(state);
       return {
         ...state,
       };
