@@ -13,7 +13,7 @@ export default function AccountImage() {
         justifyContent: 'center',
       }}
       pt={4}
-      mb={2}
+      mb={6}
     >
       <Box
         sx={{
@@ -33,7 +33,7 @@ export default function AccountImage() {
               borderRadius: '50%',
               overflow: 'hidden',
             }}
-            src={user!.photoURL !== "" ? user.photoURL :'assets/defaultuser.png'}
+            src={user!.photoURL !== "" ? user.photoURL : user.theme === 'light'? 'assets/defaultuser.png' : 'assets/defaultuserDark.png' }
             alt={user!.displayName ?? 'Unknown'}
           />
         ) : (
