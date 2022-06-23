@@ -14,7 +14,6 @@ import { useParams } from 'react-router-dom'
 import {
   GetDisplayDate,
   GetTimeSpan,
-  HasWorkoutFinished,
 } from '../hooks/timestamp'
 import { useWorkouts } from '../providers/workouts'
 import { GetImage } from '../assets/workout-image-provider'
@@ -53,22 +52,6 @@ export default function DetailedWorkout({ window }: Props) {
   const { user } = useAuth()
   const [loading, setLoading] = useState(false)
   const [inParticipantsList, setInParticipantsList] = useState(false)
-  const spotsAvailable = workout.participantsCount < workout.numberOfPlaces
-  const isRegistrationOpen =
-    Timestamp.now() <
-    Timestamp.fromMillis(
-      (workout.startTime.seconds - workout.registrationTime * 3600) * 1000
-    )
-  const isBookable =
-    spotsAvailable &&
-    !IsWorkoutInProgress() &&
-    !HasWorkoutFinished(workout.endTime.toDate()) &&
-    isRegistrationOpen
-
-  function IsWorkoutInProgress() {
-    const now = new Date()
-    return now <= workout.endTime.toDate() && now >= workout.startTime.toDate()
-  }
 
   const handleCheck = async () => {
     setLoading(true)

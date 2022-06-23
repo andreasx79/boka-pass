@@ -94,7 +94,6 @@ export default function AppHeader({
             aria-controls="menu-appbar"
             aria-haspopup="true"
             color="inherit"
-            style={{ marginRight: '-12px' }}
             component={RouterLink}
             to={path}>
             <Edit />
@@ -109,7 +108,6 @@ export default function AppHeader({
               aria-label="delete"
               size="large"
               color="inherit"
-              style={{ marginRight: '-12px' }}
               onClick={handleOpen}>
               <Delete color="error" />
             </IconButton>
