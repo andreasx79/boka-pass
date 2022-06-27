@@ -16,6 +16,7 @@ import { PublicUser } from "./users";
 interface WorkoutsContext {
   loading: boolean;
   error: string | null;
+  workoutsOnDate: WorkoutsOnDate[];
   workouts: Workout[];
   workoutDates: Date[];
 }
@@ -61,6 +62,11 @@ export interface Workout {
   title: string;
 }
 
+interface WorkoutsOnDate {
+  date: Date
+  workouts: Workout[]
+}
+
 const Workouts = createContext({} as WorkoutsContext);
 
 export default function WorkoutsProvider({
@@ -73,9 +79,33 @@ export default function WorkoutsProvider({
   const [error, setError] = useState<string | null>(null);
   const [workouts, setWorkouts] = useState<Workout[]>([]);
   const [workoutDates, setWorkoutDates] = useState<Date[]>([]);
+  const [workoutsOnDate, setWorkoutsOnDate] = useState<WorkoutsOnDate[]>([])
 
   const displayTimeSpan = new Date();
   displayTimeSpan.setHours(displayTimeSpan.getHours() - 12);
+
+  const setWorkoutsOnDateArray = (arr: Workout[]) => {
+    let wdArr: WorkoutsOnDate[] = []
+    let dateArr = arr.map((w) => new Date(FormatDate(w.startTime.toDate())))
+
+    dateArr = dateArr
+      .map((date) => date.getTime())
+      .filter((date, i, array) => array.indexOf(date) === i)
+      .map((time) => new Date(time))
+
+    dateArr.forEach((d) => wdArr.push({ date: d, workouts: [] }))
+    wdArr.forEach((wd) => {
+      arr.forEach((w) => {
+        if (FormatDate(w.date.toDate()) === FormatDate(wd.date)) {
+          wd.workouts.push(w)
+        }
+      })
+      wd.workouts.sort((a, b) => (a.startTime > b.startTime ? 1 : -1))
+    })
+
+    wdArr.sort((a, b) => (a.date > b.date ? 1 : -1))
+    return wdArr
+  }
 
   useEffect(() => {
     let unsub: Unsubscribe;
@@ -87,9 +117,12 @@ export default function WorkoutsProvider({
       else q = query(collection(firestore, "/workouts"));
 
       setWorkouts([]);
+      setWorkoutsOnDate([]);
+
       unsub = onSnapshot(
         q,
         (snapshot) => {
+
           const arr: Workout[] = [];
           snapshot.forEach((doc) => {
             arr.push({
@@ -97,6 +130,7 @@ export default function WorkoutsProvider({
               ...doc.data(),
             } as Workout);
           });
+
           const dates = arr
             .filter(
               (item, index, array) =>
@@ -113,6 +147,8 @@ export default function WorkoutsProvider({
           setWorkouts(arr);
           setLoading(false);
           setWorkoutDates(dates);
+          setWorkoutsOnDate(setWorkoutsOnDateArray(arr))
+
         },
         (error) => {
           console.log(error.message);
@@ -125,6 +161,7 @@ export default function WorkoutsProvider({
     return () => {
       unsub && unsub();
       setWorkouts([]);
+      setWorkoutsOnDate([])
     };
     // eslint-disable-next-line
   }, [user, admin]);
@@ -134,6 +171,7 @@ export default function WorkoutsProvider({
       value={{
         loading,
         error,
+        workoutsOnDate,
         workouts,
         workoutDates,
       }}>

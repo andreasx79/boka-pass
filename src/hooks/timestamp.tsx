@@ -17,7 +17,7 @@ interface DateObject {
   short: string;
 }
 
-function parseDay(day: number) {
+export function ParseDay(day: number) {
   switch (day) {
     case 1:
       return "Mån";
@@ -71,10 +71,10 @@ export function GetDisplayDate(date: Date, shortFormat?: boolean) {
     if (date.getDate() === new Date().getDate() + 1) return "IMORGON";
   }
   return shortFormat
-    ? `${parseDay(date.getDay())} ${date.getDate()} ${parseMonth(
+    ? `${ParseDay(date.getDay())} ${date.getDate()} ${parseMonth(
         date.getMonth()
-      ).toUpperCase()}`
-    : `${parseDay(date.getDay()).toUpperCase()} ${date.getDate()} ${parseMonth(
+      )}`
+    : `${ParseDay(date.getDay())} ${date.getDate()} ${parseMonth(
         date.getMonth()
       ).toUpperCase()} ${date.getFullYear()}`;
 }
@@ -84,6 +84,28 @@ export function FormatDate(date: Date) {
   const m =
     date.getMonth() < 10 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
   const d = date.getDate() < 10 ? `0${date.getDate()}` : date.getDate();
+
+  return `${y}-${m}-${d}`;
+}
+
+export function FormatSwedishShortDate(sweShortDate: string) {
+  const today = new Date();
+  const y = today.getFullYear();
+  let m, d;
+  if (sweShortDate === "Idag") {
+    m = today.getMonth() < 10 ? `0${today.getMonth() + 1}` : today.getMonth() + 1;
+    d = today.getDate() < 10 ? `0${today.getDate()}` : today.getDate();
+  } else if (sweShortDate === "Imorgon") {
+    const tomorrow = new Date(today)
+    tomorrow.setDate(tomorrow.getDate() + 1)
+    m = tomorrow.getMonth() < 10 ? `0${tomorrow.getMonth() + 1}` : tomorrow.getMonth() + 1;
+    d = tomorrow.getDate() < 10 ? `0${tomorrow.getDate()}` : tomorrow.getDate();
+  } else {
+    m = parseInt(sweShortDate.substring(sweShortDate.indexOf('/') + 1))
+    m = m < 10 ? `0${m}` : m
+    d = parseInt(sweShortDate.substring(sweShortDate.indexOf(' ') + 1, sweShortDate.indexOf('/')))
+    d = d < 10 ? `0${d}` : d
+  }
 
   return `${y}-${m}-${d}`;
 }
@@ -156,7 +178,7 @@ export default function useTimestamp(timestamp: Timestamp): DateObject {
   return {
     day: {
       number: tsDate.getDate().toString(),
-      name: parseDay(tsDate.getDay()),
+      name: ParseDay(tsDate.getDay()),
     },
     month: {
       number: (tsDate.getMonth() + 1).toString(),

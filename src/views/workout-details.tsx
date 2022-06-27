@@ -329,24 +329,6 @@ export default function DetailedWorkout({ window }: Props) {
 
         <Box sx={{ margin: '1.5rem 0 0 2rem' }}>
           <Divider variant="fullWidth" sx={{ margin: '0.5rem 0 1rem 0' }} />
-          {/* <Typography sx={{ fontSize: '1.1rem', fontWeight: 'bold' }}>
-            {`Deltagare (${workout.participantsCount}/${workout.numberOfPlaces})`}
-          </Typography> */}
-          {/* <Typography sx={{ marginBottom: '5rem' }}>
-            {workout.participantsList.map(
-              ({ displayName, email, phone }, key) => (
-                <ListItemText
-                  key={key}
-                  primary={displayName ? displayName : email}
-                  secondary={phone && phone}
-                  primaryTypographyProps={{
-                    marginTop: '.5rem',
-                    fontSize: '1.1rem',
-                  }}
-                />
-              )
-            )}
-          </Typography> */}
           <ParticipantsList workout={workout} />
         </Box>
       </Box>
