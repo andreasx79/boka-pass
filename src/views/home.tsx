@@ -40,15 +40,17 @@ export default function Home() {
           display: 'flex',
           justifyContent: 'center',
           marginTop: 4,
-        }}>
+        }}
+      >
         <Box
           sx={{
             width: 45,
             height: 45,
-          }}>
+          }}
+        >
           <img
             style={{ maxWidth: '100%' }}
-            src={user?.theme === 'light'? src : srcDark}
+            src={user?.theme === 'light' ? src : srcDark}
             alt="Sunderby Sportklubb"
           />
         </Box>
@@ -64,10 +66,19 @@ export default function Home() {
         <Divider />
         {workoutsOnDate.length > 0 ? (
           workoutsOnDate
-            .filter((wd) => wd.date.getDate() >= new Date().getDate())
+            .filter(
+              (wd) =>
+                wd.date >=
+                new Date(
+                  new Date().getFullYear(),
+                  new Date().getMonth(),
+                  new Date().getDate()
+                )
+            )
             .map((wd) => {
               let _workouts = wd.workouts.filter((w) => filterWorkout(w))
-              if (_workouts.length > 0) return { date: wd.date, workouts: _workouts }
+              if (_workouts.length > 0)
+                return { date: wd.date, workouts: _workouts }
               else return null
             })
             .filter((wd) => wd != null)
