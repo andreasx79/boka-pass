@@ -118,6 +118,19 @@ export const gearValidator = (state: WorkoutFormModel) => {
   }
 };
 
+export const creditsValidator = (state: WorkoutFormModel) => {
+  const creditsInput = state[FormInputs.credits];
+  const credits = creditsInput.input as any;
+
+  if (!isFinite(credits)) {
+    creditsInput.error = true;
+    creditsInput.message = "Måste vara siffra"
+  } else {
+    creditsInput.error = false;
+    creditsInput.message = ""
+  }
+}
+
 export const validateAll = (state: WorkoutFormModel) => {
   const validators: ((state: WorkoutFormModel) => void)[] = [
     numberOfPlacesValidator,

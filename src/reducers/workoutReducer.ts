@@ -7,6 +7,7 @@ import {
 } from "../lib/workout-form/transformers";
 import { Workout } from "../providers/workouts";
 import {
+  creditsValidator,
   dateValidator,
   endTimeValidator,
   gearValidator,
@@ -28,6 +29,7 @@ export enum FormInputs {
   startTime = "STARTTIME",
   endTime = "ENDTIME",
   location = "LOCATION",
+  credits = "CREDITS",
   collectionTime = "COLLECTIONTIME",
   registrationTime = "REGISTRATIONTIME",
   clear = "CLEAR",
@@ -57,6 +59,7 @@ export const initWorkout: Workout = {
   startTime: Timestamp.now(),
   endTime: Timestamp.now(),
   location: "",
+  credits: 0,
   collectionTime: 0,
   registrationTime: 0,
 };
@@ -165,6 +168,12 @@ export default function UseWorkoutFormReducer(
       state[FormInputs.location].input = payload as string;
       return {
         ...state,
+      };
+    case FormInputs.credits:
+      creditsValidator(state)
+      state[FormInputs.credits].input = payload as number;
+      return {
+        ...state
       };
     case FormInputs.clear:
       return getInitWorkoutFormModel();

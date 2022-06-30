@@ -52,6 +52,7 @@ export interface Workout {
   startTime: Timestamp;
   endTime: Timestamp;
   location: string;
+  credits: number;
   collectionTime: number;
   registrationTime: number;
   gear: string[];

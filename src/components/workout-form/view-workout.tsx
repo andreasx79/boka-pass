@@ -16,6 +16,7 @@ import CoachInput from "./inputs/coaches-input";
 import AppHeader from "../app-header";
 import { useParams } from "react-router-dom";
 import { useWorkouts } from "../../providers/workouts";
+import CreditsInput from "./inputs/credits-input";
 
 type Props = {
   dispatch: Dispatch<Action>;
@@ -57,7 +58,7 @@ const ViewWorkout = ({
           />
         </Grid>
         <Grid container item spacing={2}>
-          <Grid item xs={6}>
+          <Grid item xs={3}>
             <NumberOfPlacesInput
               handleErrorRefs={handleErrorRefs}
               dispatch={dispatch}
@@ -65,6 +66,14 @@ const ViewWorkout = ({
               numberOfPlaces={workout[FormInputs.numberOfPlaces]}
             />
           </Grid>
+          <Grid item xs={3}>
+          <CreditsInput
+            handleErrorRefs={handleErrorRefs}
+            dispatch={dispatch}
+            loading={loading}
+            credits={workout[FormInputs.credits]}
+          />
+        </Grid>
           <Grid item xs={6}>
             <DateInput
               handleErrorRefs={handleErrorRefs}

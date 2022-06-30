@@ -82,6 +82,7 @@ const insertFormInputs = (workoutForm: WorkoutFormModel, workout: Workout) => {
   workout.registrationTime = workoutForm[FormInputs.registrationTime]
     .input as number;
   workout.date = Timestamp.fromDate(workoutForm[FormInputs.date].input as Date);
+  workout.credits = workoutForm[FormInputs.credits].input as number;
 };
 
 export const getInitWorkoutFormModel = (
@@ -136,6 +137,11 @@ export const getInitWorkoutFormModel = (
   workoutForm[FormInputs.location] = {
     error: false,
     input: workout?.location ?? "",
+    message: "",
+  };
+  workoutForm[FormInputs.credits] = {
+    error: false,
+    input: workout?.credits ?? 0,
     message: "",
   };
   workoutForm[FormInputs.collectionTime] = {
