@@ -30,15 +30,23 @@ export default function UserTable() {
   return (
     <Box mt={2} height={400} width={'100%'} mb={7}>
       <h4>Användartabell</h4>
-      <DataGrid
-        hideFooterSelectedRowCount
-        loading={loading}
-        error={error}
-        pageSize={10}
-        rowsPerPageOptions={[10]}
-        columns={columns}
-        rows={rows}
-      ></DataGrid>
+      {!error && (
+        <DataGrid
+          hideFooterSelectedRowCount
+          loading={loading}
+          pageSize={10}
+          rowsPerPageOptions={[10]}
+          columns={columns}
+          rows={rows}
+        />
+      )}
+      {error && (
+        <DataGrid
+          error={error}
+          columns={[]}
+          rows={[]}
+        />
+      )}
     </Box>
   )
 }

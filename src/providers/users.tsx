@@ -9,6 +9,7 @@ import { Unsubscribe } from "firebase/auth";
 import { collection, onSnapshot } from "firebase/firestore";
 
 import { firestore } from "../core";
+import { useAuth } from "../core/providers/auth";
 
 interface UsersContext {
   loading: boolean;
@@ -38,6 +39,7 @@ export default function UsersProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [usersExt, setUsersExt] = useState<PublicUserExtended[]>([]);
   const [users, setUsers] = useState<PublicUser[]>([]);
+  const { user } = useAuth();
 
   useEffect(() => {
     let unsub: Unsubscribe;
@@ -75,13 +77,12 @@ export default function UsersProvider({ children }: { children: ReactNode }) {
 
         setUsersExt(usersExt);
         setUsers(users);
+        setError("")
         setLoading(false);
       },
-      
       (error) => {
-        setLoading(false);
-        console.log(error.message);
         setError(error.message);
+        setLoading(false);
       }
     );
 
@@ -90,7 +91,7 @@ export default function UsersProvider({ children }: { children: ReactNode }) {
       setUsersExt([]);
       setUsers([]);
     };
-  }, []);
+  }, [user]);
 
   return (
     <Users.Provider
