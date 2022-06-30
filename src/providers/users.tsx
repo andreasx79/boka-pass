@@ -20,6 +20,7 @@ interface UsersContext {
 export interface PublicUserExtended extends PublicUser {
   isAdmin: boolean;
   isCoach: boolean;
+  credits: number;
   photoURL: string;
 }
 
@@ -67,6 +68,7 @@ export default function UsersProvider({ children }: { children: ReactNode }) {
             phoneNumber: docs.data().phoneNumber,
             isAdmin: docs.data().isAdmin,
             isCoach: docs.data().isCoach,
+            credits: docs.data().credits,
             photoURL: docs.data().photoURL
           } as PublicUserExtended);
         });

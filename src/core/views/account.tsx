@@ -6,7 +6,6 @@ import {
 } from '@mui/material'
 
 import Loading from './loading'
-import AccountAdmins from '../components/account/admins'
 import AccountSettings from '../components/account/settings'
 import AccountImage from '../components/account/image'
 import AccountUser from '../components/account/user'
@@ -24,7 +23,6 @@ export default function Account() {
       <AccountUser />
       <Divider />
       <AccountSettings />
-      <AccountAdmins />
       <Box sx={{ height: 64 }} />
     </Container>
   )

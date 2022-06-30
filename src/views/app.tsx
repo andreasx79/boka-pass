@@ -12,7 +12,7 @@ import {
   Box,
   Paper,
 } from '@mui/material'
-import { FitnessCenter, Person, SvgIconComponent } from '@mui/icons-material'
+import { Add, AdminPanelSettings, FitnessCenter, Person, SvgIconComponent } from '@mui/icons-material'
 
 import { useAuth } from '../core/providers/auth'
 import Login from '../core/views/login'
@@ -22,6 +22,7 @@ import Account from '../core/views/account'
 import Home from './home'
 import Workout from './workout'
 import WorkoutDetails from '../views/workout-details'
+import Admin from '../core/views/admin'
 
 const routes: {
   path: string
@@ -33,8 +34,18 @@ const routes: {
   { path: '/account', label: 'Konto', icon: Person, element: <Account /> },
 ]
 
+const adminRoutes: {
+  path: string
+  label: string
+  icon: SvgIconComponent
+  element: JSX.Element
+}[] = [
+  { path: '/workout', label: 'Skapa Pass', icon: Add, element: <Workout /> },
+  { path: '/admin', label: 'Admin', icon: AdminPanelSettings, element: <Admin /> }
+]
+
 export default function App() {
-  const { user } = useAuth()
+  const { user, admin } = useAuth()
   const [nav, setNav] = useState(0)
   const { pathname } = useLocation()
 
@@ -63,6 +74,7 @@ export default function App() {
         <Route path="/workout" element={<Workout />} />
         <Route path="/workout/:id" element={<Workout />} />
         <Route path="/account" element={<Account />} />
+        <Route path="/admin" element={<Admin />} />
         <Route path="/workouts/:id" element={<WorkoutDetails />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
@@ -77,6 +89,15 @@ export default function App() {
             setNav(val)
           }}>
           {routes.map(({ path, label, icon: Icon }, key) => (
+            <BottomNavigationAction
+              key={key}
+              label={label}
+              icon={<Icon />}
+              component={RouterLink}
+              to={path}
+            />
+          ))}
+          {admin && adminRoutes.map(({ path, label, icon: Icon }, key) => (
             <BottomNavigationAction
               key={key}
               label={label}

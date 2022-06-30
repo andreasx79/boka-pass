@@ -6,7 +6,6 @@ import Loading from '../core/views/loading'
 import HomeWorkout from '../components/home-workout'
 import { useAuth } from '../core/providers/auth'
 import { useWorkouts, Workout } from '../providers/workouts'
-import HomeAdd from '../components/home-add'
 import { GetDisplayDate } from '../hooks/timestamp'
 import Filter from '../components/filter/filter'
 import { useFilters } from '../providers/filterprovider'
@@ -103,7 +102,6 @@ export default function Home() {
         )}
       </Box>
       <Box sx={{ height: admin ? 104 : 72 }} />
-      <HomeAdd />
     </Container>
   )
 }

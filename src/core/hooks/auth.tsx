@@ -116,7 +116,7 @@ export function useRegisterEmail(): [
 
       const res = await createUserWithEmailAndPassword(auth, email, password)
       const docRef = doc(firestore, 'users', res.user.uid)
-      await setDoc(docRef, { displayName: name }, { merge: true })
+      await setDoc(docRef, { displayName: name, credits: 0 }, { merge: true })
 
       setLoading(false)
     } catch (e) {

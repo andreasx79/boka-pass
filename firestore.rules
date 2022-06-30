@@ -21,8 +21,7 @@ service cloud.firestore {
     match /users/{userId} {
       allow create, read: if isAuth()
         
-      allow update: if isAuth()
-        && request.auth.uid == resource.id;
+      allow update: if isAuth() && (isAdmin() || request.auth.uid == resource.id);
     }
 
     match /workouts/{workoutId} {

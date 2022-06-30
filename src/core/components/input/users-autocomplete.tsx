@@ -1,25 +1,31 @@
-import { Autocomplete, ListItem, ListItemText, TextField } from "@mui/material";
+import { Autocomplete, ListItem, ListItemText, TextField } from '@mui/material'
 
-import { PublicUser } from "../../../providers/users";
+import { PublicUser } from '../../../providers/users'
 
 interface UsersAutocompleteProps {
-  id: string;
-  label: string;
-  users: PublicUser[];
-  usersLoading: boolean;
-  usersError: string;
-  componentLoading: boolean;
-  onChangeCallback: (e: any, v: any) => void;
+  id: string
+  label: string
+  users: PublicUser[]
+  value?: PublicUser[]
+  usersLoading: boolean
+  usersError: string
+  componentLoading: boolean
+  multiple: boolean
+  onChangeCallback: (e: any, v: any) => void
 }
 
 export default function UsersAutocomplete(props: UsersAutocompleteProps) {
-  const id = props.id;
-  const label = props.label;
-  const users = props.users;
-  const usersLoading = props.usersLoading;
-  const usersError = props.usersError;
-  const componentLoading = props.componentLoading;
-  const onChangeCallback = props.onChangeCallback;
+  const {
+    id,
+    label,
+    users,
+    value,
+    usersLoading,
+    usersError,
+    multiple,
+    componentLoading,
+    onChangeCallback,
+  } = props
 
   const compareUsers = (userOne: PublicUser, userTwo: PublicUser) => {
     return (
@@ -27,18 +33,21 @@ export default function UsersAutocomplete(props: UsersAutocompleteProps) {
       userOne.displayName === userTwo.displayName &&
       userOne.email === userTwo.email &&
       userOne.phoneNumber === userTwo.phoneNumber
-    );
-  };
+    )
+  }
 
   return (
     <Autocomplete
       disabled={componentLoading}
       loading={usersLoading || usersError != null}
-      loadingText={usersError != null ? usersError : "loading.."}
-      multiple
+      loadingText={usersError != null ? usersError : 'loading..'}
+      multiple={multiple}
       id={id}
+      value={value!}
+      defaultValue={value}
       options={users}
-      getOptionLabel={(user: PublicUser) => user.displayName}
+      limitTags={1}
+      getOptionLabel={(user) => user.displayName}
       isOptionEqualToValue={(option, value) => compareUsers(option, value)}
       onChange={onChangeCallback}
       renderInput={(params) => (
@@ -57,8 +66,8 @@ export default function UsersAutocomplete(props: UsersAutocompleteProps) {
               secondary={option.email}
             ></ListItemText>
           </ListItem>
-        );
+        )
       }}
     />
-  );
+  )
 }

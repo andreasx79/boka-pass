@@ -18,6 +18,7 @@ exports.createUser = functions.auth.user().onCreate(
           email: email ?? '',
           phoneNumber: phoneNumber ?? '',
           photoURL: photoURL ?? '',
+          credits: 0,
           ...profile,
         },
         { merge: true }
