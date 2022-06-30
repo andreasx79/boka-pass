@@ -6,9 +6,14 @@ import CreditsAdd from '../components/admin/credits-add'
 import RoleModifier from '../components/admin/role-modifier'
 import UserTable from '../components/admin/user-table'
 import { functions } from '..'
+import { useAuth } from '../providers/auth'
+import { Navigate } from 'react-router-dom'
 
 export default function Admin() {
   const { usersExt, loading, error } = useUsers()
+  const { admin } = useAuth()
+
+  if (!admin) return <Navigate to="/" replace></Navigate>
 
   return (
     <Container maxWidth="md" sx={{ position: 'relative' }}>
