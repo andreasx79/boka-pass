@@ -16,7 +16,7 @@ export default function Admin() {
   if (!admin) return <Navigate to="/" replace></Navigate>
 
   return (
-    <Container maxWidth="md" sx={{ position: 'relative' }}>
+    <Container maxWidth="lg" sx={{ position: 'relative' }}>
       <Box sx={{ height: 14 }} />
       <Grid key={'roles'} container spacing={1} justifyContent="flex-start">
         <Grid item xs={12}>
@@ -34,8 +34,7 @@ export default function Admin() {
           container
           direction="row"
           justifyContent="center"
-          alignItems="center"
-        >
+          alignItems="center">
           <Divider orientation="vertical" />
         </Grid>
         <Grid key={'roles-add'} item xs={12} sm={3.75} md={3.75}>
@@ -63,8 +62,7 @@ export default function Admin() {
           container
           direction="row"
           justifyContent="center"
-          alignItems="center"
-        >
+          alignItems="center">
           <Divider orientation="vertical" />
         </Grid>
         <Grid key={'roles-revoke'} item xs={12} sm={3.75} md={3.75}>
