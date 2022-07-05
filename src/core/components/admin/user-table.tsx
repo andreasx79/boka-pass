@@ -9,7 +9,12 @@ import {
   DialogTitle,
   Snackbar,
 } from '@mui/material'
-import { DataGrid, GridColDef, GridRowModel } from '@mui/x-data-grid'
+import {
+  DataGrid,
+  GridColDef,
+  GridRowModel,
+  GridToolbar,
+} from '@mui/x-data-grid'
 import { doc, setDoc } from 'firebase/firestore'
 import { useCallback, useRef, useState } from 'react'
 import { PublicUserExtended, useUsers } from '../../../providers/users'
@@ -142,6 +147,7 @@ export default function UserTable() {
         <DataGrid
           experimentalFeatures={{ newEditingApi: true }}
           hideFooterSelectedRowCount
+          components={{ Toolbar: GridToolbar }}
           processRowUpdate={processRowUpdate}
           loading={loading}
           editMode="row"
