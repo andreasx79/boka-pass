@@ -149,38 +149,43 @@ export const useWorkoutTableRows = () => {
 export const useUserTableColumns = () => {
   const columns: GridColDef[] = useMemo(() => {
     return [
-      { field: 'uid', headerName: 'ID', flex: 60, hide: true },
-      { field: 'displayName', headerName: 'Namn', flex: 180, editable: true },
-      { field: 'email', headerName: 'E-mail', flex: 230 },
+      { field: 'uid', headerName: 'ID', hide: true, minWidth: 100 },
+      {
+        field: 'displayName',
+        headerName: 'Namn',
+        editable: true,
+        minWidth: 200,
+      },
+      { field: 'email', headerName: 'E-mail', minWidth: 300 },
       {
         field: 'phoneNumber',
         headerName: 'Telefonnummer',
-        flex: 130,
         editable: true,
+        minWidth: 150,
       },
       {
         field: 'isAdmin',
         headerName: 'Admin',
         type: 'boolean',
-        flex: 70,
+        minWidth: 30,
       },
       {
         field: 'isCoach',
         headerName: 'Tränare',
         type: 'boolean',
-        flex: 70,
+        minWidth: 30,
       },
       {
         field: 'credits',
         headerName: 'Credit',
         type: 'number',
-        flex: 80,
+        minWidth: 30,
         editable: true,
       },
       {
         field: 'photoURL',
         headerName: 'Profilbild',
-        flex: 150,
+        minWidth: 300,
         editable: true,
       },
     ]
