@@ -11,8 +11,11 @@ import {
 import { DataGrid, GridRowModel } from '@mui/x-data-grid'
 import { doc, setDoc } from 'firebase/firestore'
 import { useCallback, useRef, useState } from 'react'
-import { useUserTableColumns } from '../../../providers/tables'
-import { PublicUserExtended, useUsers } from '../../../providers/users'
+import {
+  useUserTableColumns,
+  useUserTableRows,
+} from '../../../providers/tables'
+import { PublicUserExtended } from '../../../providers/users'
 import { firestore } from '../../firebaseInit'
 import TableToolbar from './table-toolbar'
 
@@ -28,7 +31,7 @@ const updateUser = (user: PublicUserExtended) => {
 
 export default function UserTable() {
   const columns = useUserTableColumns()
-  const { usersExt, loading, error } = useUsers()
+  const { rows, loading, error } = useUserTableRows()
   const noButtonRef = useRef<HTMLButtonElement>(null)
   const [promiseArguments, setPromiseArguments] = useState<any>(null)
 
@@ -66,6 +69,7 @@ export default function UserTable() {
       setPromiseArguments(null)
       resolve(newRow)
     } catch (error) {
+      console.log(error)
       setSnackbar({
         children: 'Användaren kunde inte uppdateras',
         severity: 'error',
@@ -120,7 +124,7 @@ export default function UserTable() {
           rowsPerPageOptions={[10]}
           columns={columns}
           getRowId={(row) => row.uid}
-          rows={usersExt}
+          rows={rows}
         />
       )}
       {error && <DataGrid error={error} columns={[]} rows={[]} />}

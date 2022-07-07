@@ -6,6 +6,7 @@ import { useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { SetWorkoutHeader } from '../components/app-header'
 import { useWorkouts } from './workouts'
+import { useUsers } from './users'
 
 export const useWorkoutTableColumns = () => {
   const navigate = useNavigate()
@@ -115,6 +116,7 @@ export const useWorkoutTableColumns = () => {
 
 export const useWorkoutTableRows = () => {
   const { workouts, loading, error } = useWorkouts()
+
   const rows = useMemo(
     () =>
       workouts.map((workout) => {
@@ -142,6 +144,23 @@ export const useWorkoutTableRows = () => {
         }
       }),
     [workouts]
+  )
+  return { rows, loading, error }
+}
+
+export const useUserTableRows = () => {
+  const { usersExt, loading, error } = useUsers()
+  const rows = useMemo(
+    () =>
+      usersExt.map((user) => {
+        return {
+          ...user,
+          credits: user.credits ?? 0,
+          isCoach: user.isCoach ?? false,
+          isAdmin: user.isAdmin ?? false,
+        }
+      }),
+    [usersExt]
   )
   return { rows, loading, error }
 }
