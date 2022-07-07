@@ -30,17 +30,27 @@ export default function RoleModifier(props: RoleModifierProps) {
   const [coachLoading, setCoachLoading] = useState(false)
 
   const handleSaveAdmin = async () => {
-    setAdminLoading(true)
-    await admin.modifierFunction({ uids: adminInput.map((u) => u.uid) })
-    setAdminInput([])
-    setAdminLoading(false)
+    try {
+      setAdminLoading(true)
+      await admin.modifierFunction({ uids: adminInput.map((u) => u.uid) })
+    } catch (error) {
+      console.log(error)
+    } finally {
+      setAdminInput([])
+      setAdminLoading(false)
+    }
   }
 
   const handleSaveCoach = async () => {
-    setCoachLoading(true)
-    await coach.modifierFunction({ uids: coachInput.map((u) => u.uid) })
-    setCoachInput([])
-    setCoachLoading(false)
+    try {
+      setCoachLoading(true)
+      await coach.modifierFunction({ uids: coachInput.map((u) => u.uid) })
+    } catch (error) {
+      console.log(error)
+    } finally {
+      setCoachInput([])
+      setCoachLoading(false)
+    }
   }
 
   const handleSave = () => {
@@ -89,8 +99,7 @@ export default function RoleModifier(props: RoleModifierProps) {
             <Button
               disabled={adminLoading || coachLoading}
               variant="outlined"
-              onClick={handleSave}
-            >
+              onClick={handleSave}>
               Spara
             </Button>
           </Stack>
