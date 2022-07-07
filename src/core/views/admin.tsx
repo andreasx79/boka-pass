@@ -4,10 +4,10 @@ import { useUsers } from '../../providers/users'
 import CreditsAdd from '../components/admin/credits-add'
 
 import RoleModifier from '../components/admin/role-modifier'
-import UserTable from '../components/admin/user-table'
 import { functions } from '..'
 import { useAuth } from '../providers/auth'
 import { Navigate } from 'react-router-dom'
+import TableContainer from '../components/admin/table-container'
 
 export default function Admin() {
   const { usersExt, loading, error } = useUsers()
@@ -20,11 +20,12 @@ export default function Admin() {
       <Box sx={{ height: 14 }} />
       <Grid key={'roles'} container spacing={1} justifyContent="flex-start">
         <Grid item xs={12}>
-          <h3>Administratörsverktyg</h3>{' '}
+          <h3>Administratörsverktyg</h3>
         </Grid>
-        <Grid key={'user-table'} item xs={12} sm={12} md={12}>
-          <UserTable />
+        <Grid item xs={12}>
+          <TableContainer />
         </Grid>
+
         <Grid key={'credits-add'} item xs={12} sm={3.5} md={3.5}>
           <CreditsAdd />
         </Grid>
