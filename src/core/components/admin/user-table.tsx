@@ -1,7 +1,6 @@
 import {
   Alert,
   AlertProps,
-  Box,
   Button,
   Dialog,
   DialogActions,
@@ -9,16 +8,13 @@ import {
   DialogTitle,
   Snackbar,
 } from '@mui/material'
-import {
-  DataGrid,
-  GridColDef,
-  GridRowModel,
-  GridToolbar,
-} from '@mui/x-data-grid'
+import { DataGrid, GridRowModel } from '@mui/x-data-grid'
 import { doc, setDoc } from 'firebase/firestore'
 import { useCallback, useRef, useState } from 'react'
+import { useUserTableColumns } from '../../../providers/tables'
 import { PublicUserExtended, useUsers } from '../../../providers/users'
 import { firestore } from '../../firebaseInit'
+import TableToolbar from './table-toolbar'
 
 function computeMutation(newRow: GridRowModel, oldRow: GridRowModel) {
   if (JSON.stringify(newRow) === JSON.stringify(oldRow)) return null
@@ -30,39 +26,8 @@ const updateUser = (user: PublicUserExtended) => {
   return setDoc(userRef, user, { merge: true })
 }
 
-const columns: GridColDef[] = [
-  { field: 'uid', headerName: 'ID', flex: 60, hide: true },
-  { field: 'displayName', headerName: 'Namn', flex: 180, editable: true },
-  { field: 'email', headerName: 'E-mail', flex: 230 },
-  {
-    field: 'phoneNumber',
-    headerName: 'Telefonnummer',
-    flex: 130,
-    editable: true,
-  },
-  {
-    field: 'isAdmin',
-    headerName: 'Admin',
-    type: 'boolean',
-    flex: 70,
-  },
-  {
-    field: 'isCoach',
-    headerName: 'Tränare',
-    type: 'boolean',
-    flex: 70,
-  },
-  {
-    field: 'credits',
-    headerName: 'Credit',
-    type: 'number',
-    flex: 80,
-    editable: true,
-  },
-  { field: 'photoURL', headerName: 'Profilbild', flex: 150, editable: true },
-]
-
 export default function UserTable() {
+  const columns = useUserTableColumns()
   const { usersExt, loading, error } = useUsers()
   const noButtonRef = useRef<HTMLButtonElement>(null)
   const [promiseArguments, setPromiseArguments] = useState<any>(null)
@@ -140,14 +105,14 @@ export default function UserTable() {
   }
 
   return (
-    <Box mt={2} height={650} width={'100%'} mb={7}>
-      <h4>Användartabell</h4>
+    <>
       {renderConfirmDialog()}
       {!error && (
         <DataGrid
+          autoHeight
           experimentalFeatures={{ newEditingApi: true }}
           hideFooterSelectedRowCount
-          components={{ Toolbar: GridToolbar }}
+          components={{ Toolbar: TableToolbar }}
           processRowUpdate={processRowUpdate}
           loading={loading}
           editMode="row"
@@ -168,6 +133,6 @@ export default function UserTable() {
           <Alert {...snackbar} onClose={handleCloseSnackbar} />
         </Snackbar>
       )}
-    </Box>
+    </>
   )
 }
