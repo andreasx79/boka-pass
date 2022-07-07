@@ -101,6 +101,7 @@ export const useWorkoutTableColumns = () => {
       {
         field: 'participantsList',
         headerName: 'Deltagare',
+        hide: true,
         minWidth: 200,
       },
       {
