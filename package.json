@@ -35,8 +35,8 @@
     "start:prod": "REACT_APP_ENV=production npm run start",
     "start:prod:emulate": "REACT_APP_ENV=production npm run start",
     "build": "env-cmd -e ${REACT_APP_ENV} react-scripts build",
-    "build:dev": "REACT_APP_ENV=dev npm run build",
-    "build:prod": "REACT_APP_ENV=prod npm run build",
+    "build:dev": "REACT_APP_ENV=development npm run build",
+    "build:prod": "REACT_APP_ENV=production npm run build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
