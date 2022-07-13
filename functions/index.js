@@ -1,10 +1,12 @@
-const functions = require("firebase-functions");
-const admin = require("firebase-admin");
-const { auth } = require("firebase-admin");
-admin.initializeApp();
+const functions = require('firebase-functions')
+const admin = require('firebase-admin')
+const { auth } = require('firebase-admin')
+admin.initializeApp()
+console.log('test')
 
-exports.createUser = functions.auth.user().onCreate(
-  ({ uid, email, displayName, phoneNumber, photoURL }) => {
+exports.createUser = functions.auth
+  .user()
+  .onCreate(({ uid, email, displayName, phoneNumber, photoURL }) => {
     const profile = Object.fromEntries(
       Object.entries({ displayName }).filter(([key, value]) => value !== null)
     )
@@ -24,17 +26,16 @@ exports.createUser = functions.auth.user().onCreate(
         { merge: true }
       )
       .catch((e) => console.log(e))
-})
-
+  })
 
 exports.deleteUser = functions.auth.user().onDelete(({ uid }) => {
-  admin.firestore().collection("users").doc(uid).delete();
-  admin.firestore().collection("admins").doc(uid).delete();
+  admin.firestore().collection('users').doc(uid).delete()
+  admin.firestore().collection('admins').doc(uid).delete()
   admin
     .database()
-    .ref("users/" + uid)
-    .remove();
-});
+    .ref('users/' + uid)
+    .remove()
+})
 
 exports.makeAdmins = functions.https.onCall(
   ({ uids }, { auth }) =>
@@ -44,15 +45,15 @@ exports.makeAdmins = functions.https.onCall(
       .getUsers(uids.map((uid) => ({ uid: uid })))
       .then(({ users }) => {
         users.forEach((user) => {
-          admin.auth().setCustomUserClaims(user.uid, { admin: true });
-          const docRef = admin.firestore().collection("/users").doc(user.uid);
+          admin.auth().setCustomUserClaims(user.uid, { admin: true })
+          const docRef = admin.firestore().collection('/users').doc(user.uid)
           docRef.update({ isAdmin: true }).then(() => {
-            console.log({ message: `done: ${user.uid} is made an admin` });
-          });
-        });
+            console.log({ message: `done: ${user.uid} is made an admin` })
+          })
+        })
       })
       .catch((error) => console.log(error))
-);
+)
 
 exports.removeAdmins = functions.https.onCall(
   ({ uids }, { auth }) =>
@@ -62,15 +63,15 @@ exports.removeAdmins = functions.https.onCall(
       .getUsers(uids.map((uid) => ({ uid: uid })))
       .then(({ users }) => {
         users.forEach((user) => {
-          admin.auth().setCustomUserClaims(user.uid, { admin: false });
-          const docRef = admin.firestore().collection("/users").doc(user.uid);
+          admin.auth().setCustomUserClaims(user.uid, { admin: false })
+          const docRef = admin.firestore().collection('/users').doc(user.uid)
           docRef.update({ isAdmin: false }).then(() => {
-            console.log({ message: `done: ${user.uid} is removed as admin` });
-          });
-        });
+            console.log({ message: `done: ${user.uid} is removed as admin` })
+          })
+        })
       })
       .catch((error) => console.log(error))
-);
+)
 
 exports.makeCoaches = functions.https.onCall(
   ({ uids }, { auth }) =>
@@ -80,15 +81,15 @@ exports.makeCoaches = functions.https.onCall(
       .getUsers(uids.map((uid) => ({ uid: uid })))
       .then(({ users }) => {
         users.forEach((user) => {
-          admin.auth().setCustomUserClaims(user.uid, { coach: true });
-          const docRef = admin.firestore().collection("/users").doc(user.uid);
+          admin.auth().setCustomUserClaims(user.uid, { coach: true })
+          const docRef = admin.firestore().collection('/users').doc(user.uid)
           docRef.update({ isCoach: true }).then(() => {
-            console.log({ message: `done: ${user.uid} is made a coach` });
-          });
-        });
+            console.log({ message: `done: ${user.uid} is made a coach` })
+          })
+        })
       })
       .catch((error) => console.log(error))
-);
+)
 
 exports.removeCoaches = functions.https.onCall(
   ({ uids }, { auth }) =>
@@ -98,47 +99,47 @@ exports.removeCoaches = functions.https.onCall(
       .getUsers(uids.map((uid) => ({ uid: uid })))
       .then(({ users }) => {
         users.forEach((user) => {
-          admin.auth().setCustomUserClaims(user.uid, { coach: false });
-          const docRef = admin.firestore().collection("/users").doc(user.uid);
+          admin.auth().setCustomUserClaims(user.uid, { coach: false })
+          const docRef = admin.firestore().collection('/users').doc(user.uid)
           docRef.update({ isCoach: false }).then(() => {
-            console.log({ message: `done: ${user.uid} is removed as coach` });
-          });
-        });
+            console.log({ message: `done: ${user.uid} is removed as coach` })
+          })
+        })
       })
       .catch((error) => console.log(error))
-);
+)
 
 exports.listenWorkout = functions.firestore
-  .document("/workouts/{workoutId}/participants/{participantId}")
+  .document('/workouts/{workoutId}/participants/{participantId}')
   .onWrite(async (_, context) => {
     const docRef = admin
       .firestore()
-      .collection("workouts")
-      .doc(context.params.workoutId);
+      .collection('workouts')
+      .doc(context.params.workoutId)
 
     return docRef
-      .collection("participants")
-      .orderBy("createdAt", "desc")
+      .collection('participants')
+      .orderBy('createdAt', 'desc')
       .get()
       .then((snapshot) => {
-        const participantsCount = snapshot.size;
-        const participantsList = [];
+        const participantsCount = snapshot.size
+        const participantsList = []
 
         snapshot.forEach((doc) => {
           participantsList.push({
             uid: doc.id,
-            displayName: doc.data().displayName ?? "",
+            displayName: doc.data().displayName ?? '',
             email: doc.data().email,
-            phone: doc.data().phone ?? "",
-            photoURL: doc.data().photoURL ?? "",
-          });
-        });
+            phone: doc.data().phone ?? '',
+            photoURL: doc.data().photoURL ?? '',
+          })
+        })
 
-        const data = { participantsCount, participantsList };
-        return docRef.set(data, { merge: true });
+        const data = { participantsCount, participantsList }
+        return docRef.set(data, { merge: true })
       })
-      .catch((error) => console.log(error));
-  });
+      .catch((error) => console.log(error))
+  })
 
 /*exports.listenUserUpdate = functions.firestore
   .document('/users/{userId}').onWrite(async (_, context) => 

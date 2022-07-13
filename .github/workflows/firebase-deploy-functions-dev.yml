@@ -1,0 +1,24 @@
+name: Dev deploy firebase functions
+'on':
+  push:
+    branches:
+      - dev
+    paths:
+      - 'functions/**'
+  workflow_dispatch:
+env:
+  FIREBASE_TOKEN: ${{secrets.FIREBASE_CI_TOKEN_DEV_BOKA_PASS}}
+
+jobs:
+  deploy_functions_dev:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          ref: 'dev'
+      - name: Install dependencies, choose firebase project and deploy functions
+        working-directory: ./functions
+        run: |
+          npm install -g firebase-tools && npm install
+          firebase use dev-boka-pass
+          firebase deploy --only functions
