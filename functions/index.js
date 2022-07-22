@@ -1,10 +1,10 @@
-const functions = require('firebase-functions')
-const admin = require('firebase-admin')
-const { auth } = require('firebase-admin')
+// const functions = require('firebase-functions')
+// const admin = require('firebase-admin')
+import functions from 'firebase-functions'
+import admin from 'firebase-admin'
 admin.initializeApp()
-console.log('test')
 
-exports.createUser = functions.auth
+export const createUser = functions.auth
   .user()
   .onCreate(({ uid, email, displayName, phoneNumber, photoURL }) => {
     const profile = Object.fromEntries(
@@ -28,7 +28,7 @@ exports.createUser = functions.auth
       .catch((e) => console.log(e))
   })
 
-exports.deleteUser = functions.auth.user().onDelete(({ uid }) => {
+export const deleteUser = functions.auth.user().onDelete(({ uid }) => {
   admin.firestore().collection('users').doc(uid).delete()
   admin.firestore().collection('admins').doc(uid).delete()
   admin
@@ -37,7 +37,7 @@ exports.deleteUser = functions.auth.user().onDelete(({ uid }) => {
     .remove()
 })
 
-exports.makeAdmins = functions.https.onCall(
+export const makeAdmins = functions.https.onCall(
   ({ uids }, { auth }) =>
     auth.token.admin &&
     admin
@@ -55,7 +55,7 @@ exports.makeAdmins = functions.https.onCall(
       .catch((error) => console.log(error))
 )
 
-exports.removeAdmins = functions.https.onCall(
+export const removeAdmins = functions.https.onCall(
   ({ uids }, { auth }) =>
     auth.token.admin &&
     admin
@@ -73,7 +73,7 @@ exports.removeAdmins = functions.https.onCall(
       .catch((error) => console.log(error))
 )
 
-exports.makeCoaches = functions.https.onCall(
+export const makeCoaches = functions.https.onCall(
   ({ uids }, { auth }) =>
     auth.token.admin &&
     admin
@@ -91,7 +91,7 @@ exports.makeCoaches = functions.https.onCall(
       .catch((error) => console.log(error))
 )
 
-exports.removeCoaches = functions.https.onCall(
+export const removeCoaches = functions.https.onCall(
   ({ uids }, { auth }) =>
     auth.token.admin &&
     admin
@@ -109,7 +109,7 @@ exports.removeCoaches = functions.https.onCall(
       .catch((error) => console.log(error))
 )
 
-exports.listenWorkout = functions.firestore
+export const listenWorkout = functions.firestore
   .document('/workouts/{workoutId}/participants/{participantId}')
   .onWrite(async (_, context) => {
     const docRef = admin
@@ -141,7 +141,7 @@ exports.listenWorkout = functions.firestore
       .catch((error) => console.log(error))
   })
 
-/*exports.listenUserUpdate = functions.firestore
+/*export const listenUserUpdate = functions.firestore
   .document('/users/{userId}').onWrite(async (_, context) => 
     admin.firestore().collection('workouts')
       .get()
