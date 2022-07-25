@@ -9,8 +9,8 @@
     "start": "npm run shell",
     "deploy": "firebase deploy --only functions",
     "logs": "firebase functions:log",
-    "test": "jest --watch",
-    "test:emulate": "firebase emulators:exec 'npm run test'"
+    "test": "jest",
+    "test:watch": "jest --watch"
   },
   "engines": {
     "node": "16"
