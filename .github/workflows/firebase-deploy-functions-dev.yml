@@ -3,6 +3,7 @@ name: Dev deploy firebase functions
   push:
     branches:
       - dev
+      - '132-testing-for-firebase-functions'
     paths:
       - 'functions/**'
   workflow_dispatch:
