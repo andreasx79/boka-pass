@@ -12,9 +12,9 @@ afterAll(() => {
 it('should correctly add user with all fields in firestore', async () => {
   const wrappedOnCreateUser = test.wrap(onCreateUser)
   const exampleUser = test.auth.exampleUserRecord()
-  let userObject: any = {}
+  const userObject: any = {}
 
-  //User record is readonly so we need to create a new object to change fields
+  // User record is readonly so we need to create a new object to change fields
   Object.assign(userObject, exampleUser.toJSON())
   userObject.displayName = 'tester'
   userObject.photoURL = 'test'

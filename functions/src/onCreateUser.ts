@@ -3,7 +3,7 @@ import * as admin from 'firebase-admin'
 
 export const onCreateUser = functions.auth
   .user()
-  .onCreate(({ uid, email, displayName, phoneNumber, photoURL }, context) => {
+  .onCreate(({ uid, email, displayName, phoneNumber, photoURL }) => {
     const profile = Object.fromEntries(
       Object.entries({ displayName }).filter(([key, value]) => value !== null)
     )
