@@ -1,4 +1,4 @@
-name: Dev deploy firebase rules
+name: Dev deploy firestore rules
 'on':
   push:
     branches:
@@ -9,7 +9,7 @@ name: Dev deploy firebase rules
 env:
   FIREBASE_TOKEN: ${{secrets.FIREBASE_CI_TOKEN_DEV_BOKA_PASS}}
 jobs:
-  deploy_functions_dev:
+  deploy_firestore_rules_dev:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout branch
