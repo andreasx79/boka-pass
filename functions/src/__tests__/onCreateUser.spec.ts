@@ -35,3 +35,7 @@ it('should correctly add user with all fields in firestore', async () => {
   expect(dbUser.admin).toBe(false)
   expect(dbUser.credits).toBe(0)
 })
+
+it('should fail', async () => {
+  expect(true).toBe(false)
+})
