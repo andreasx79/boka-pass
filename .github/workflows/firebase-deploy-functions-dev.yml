@@ -3,6 +3,7 @@ name: Dev deploy firebase functions
   push:
     branches:
       - dev
+      - '132-testing-for-firebase-functions'
     paths:
       - 'functions/**'
   workflow_dispatch:
@@ -22,6 +23,14 @@ jobs:
       - name: Install dependencies, choose firebase project and deploy functions
         working-directory: ./functions
         run: |
-          npm install -g firebase-tools && npm install
+          npm install -g firebase-tools
+          npm ci
+
+      - name: Test functions
+        working-directory: ./functions
+        run: npm run test
+
+      - name: Deploy functions
+        run: |
           firebase use dev-boka-pass
           firebase deploy --only functions
