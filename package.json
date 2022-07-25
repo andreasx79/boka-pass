@@ -7,13 +7,14 @@
     "start:dev": "REACT_APP_ENV=development npm run start",
     "start:dev:emulate": "REACT_APP_ENV=development,emulate npm run start",
     "start:prod": "REACT_APP_ENV=production npm run start",
-    "start:prod:emulate": "REACT_APP_ENV=production npm run start",
+    "start:prod:emulate": "REACT_APP_ENV=production, emulate npm run start",
     "build": "env-cmd -e ${REACT_APP_ENV} react-scripts build",
     "build:dev": "REACT_APP_ENV=development npm run build",
     "build:prod": "REACT_APP_ENV=production npm run build",
     "test": "react-scripts test",
     "test:emulate": "firebase emulators:exec 'npm run test'",
     "test:emulate:firestore": "firebase emulators:exec --only firestore 'npm run test src/__tests__/firestore.rules.spec.ts'",
+    "emulators:stop": "lsof -t -i:9099 -i:5001 -i:8080 -i:5000 -i:8085 -i:9199 -i:4000 | xargs kill -9",
     "eject": "react-scripts eject"
   },
   "dependencies": {
