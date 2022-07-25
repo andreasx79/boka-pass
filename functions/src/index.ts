@@ -1,5 +1,5 @@
 import * as admin from 'firebase-admin'
-admin.initializeApp({ projectId: 'test-boka-pass' })
+admin.initializeApp()
 
 export * from './onCreateUser'
 export * from './onDeleteUser'
