@@ -1,4 +1,4 @@
-name: Dev deploy firebase rules
+name: Dev deploy firestore rules
 'on':
   push:
     branches:
@@ -8,16 +8,40 @@ name: Dev deploy firebase rules
   workflow_dispatch:
 env:
   FIREBASE_TOKEN: ${{secrets.FIREBASE_CI_TOKEN_DEV_BOKA_PASS}}
-
 jobs:
-  deploy_functions_dev:
+  deploy_firestore_rules_dev:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout branch
+        uses: actions/checkout@v3
+
+      - name: Setup node version and caching for node modules
+        uses: actions/setup-node@v3
         with:
-          ref: 'dev'
-      - name: Install dependencies, choose firebase project and deploy rules
+          node-version: '16'
+          cache: 'npm'
+
+      - name: Get Firebase tools Version For cache key
+        id: cache-settings
+        run: |
+          firebaseToolsVersion="$(npm -v firebase-tools)"
+          echo "::set-output name=firebase-tools-version::$firebaseToolsVersion"
+
+      - name: Cache Firebase Emulators, should restore unless new version is installed
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/firebase/emulators
+          key: ${{ runner.os }}-firebase-${{ steps.cache-settings.outputs.firebase-tools-version}}
+
+      - name: Install dependencies
         run: |
           npm install -g firebase-tools
+          npm ci
+
+      - name: Test rules
+        run: npm run test:emulate:firestore
+
+      - name: Deploy rules
+        run: |
           firebase use dev-boka-pass
           firebase deploy --only firestore:rules

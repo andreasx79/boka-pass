@@ -20,7 +20,7 @@ service cloud.firestore {
     match /users/{userId} {
       allow create, read: if isAuth()
         
-      allow update: if isAuth() && (isAdmin() || request.auth.uid == resource.id);
+      allow update, delete: if isAuth() && (isAdmin() || request.auth.uid == resource.id);
     }
 
     match /workouts/{workoutId} {
@@ -30,8 +30,10 @@ service cloud.firestore {
       allow delete: if isAdmin() || isCoach()
 
       match /participants/{participantId} {
-        allow create: if isAuth()
-          && !exists(/databases/$(database)/documents/workouts/$(workoutId)/participants/$(request.auth.uid))
+        allow read: if isAuth();
+        allow create: if (isAuth()
+          && !exists(/databases/$(database)/documents/workouts/$(workoutId)/participants/$(request.auth.uid)) && request.auth.uid == request.resource.id) || isAdmin() || isCoach();
+          allow update: if isAdmin() || isCoach();
         allow delete: if (isAuth() && request.auth.uid == resource.id)
         || isCoach()
         || isAdmin()

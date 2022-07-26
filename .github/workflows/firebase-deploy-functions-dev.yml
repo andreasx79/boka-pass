@@ -14,11 +14,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+      - name: Setup node version and caching for node modules
+        uses: actions/setup-node@v3
         with:
-          ref: 'dev'
+          node-version: '16'
+          cache: 'npm'
       - name: Install dependencies, choose firebase project and deploy functions
         working-directory: ./functions
         run: |
-          npm install -g firebase-tools && npm install
+          npm install -g firebase-tools
+          npm ci
+
+      - name: Test functions
+        working-directory: ./functions
+        run: npm run test
+
+      - name: Deploy functions
+        run: |
           firebase use dev-boka-pass
           firebase deploy --only functions

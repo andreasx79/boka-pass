@@ -2,19 +2,24 @@
 # https://github.com/firebase/firebase-tools
 
 name: Deploy preview of pullrequest to Firebase Hosting
-"on":
+'on':
   pull_request:
 
 permissions: write-all
 jobs:
   build_and_preview:
-    if: "${{ github.event.pull_request.head.repo.full_name == github.repository }}"
+    if: '${{ github.event.pull_request.head.repo.full_name == github.repository }}'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      - run: "npm ci && npm run build:dev"
+      - name: Setup node version and caching for node modules
+        uses: actions/setup-node@v3
+        with:
+          node-version: '16'
+          cache: 'npm'
+      - run: 'npm ci && npm run build:dev'
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
-          repoToken: "${{ secrets.GITHUB_TOKEN }}"
-          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_DEV_BOKA_PASS }}"
+          repoToken: '${{ secrets.GITHUB_TOKEN }}'
+          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_DEV_BOKA_PASS }}'
           projectId: dev-boka-pass
